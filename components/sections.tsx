@@ -2,10 +2,11 @@ import { Words } from "./words";
 import type { CSSProperties } from "react";
 import { copy, type InterestKey } from "@/content/copy";
 import type { Locale } from "@/lib/i18n";
-import { NotifyButton } from "./notify-button";
 import { Explore, type ExploreItem } from "./explore";
 import { JoinForm } from "./join-form";
 import { HeroBackdrop } from "./hero-backdrop";
+import { InstagramGrid, type Post } from "./instagram-grid";
+import { legal, pageUi, pages } from "@/content/pages";
 import { SeefMap } from "./seef-map";
 
 const alt = {
@@ -84,7 +85,7 @@ export function Hero({ lang }: { lang: Locale }) {
             <Words text={t.sub} />
           </p>
           <div className="hero-actions">
-            <a className="btn" href="#join">
+            <a className="btn" href={`/${lang}/book/`}>
               {t.primary}
             </a>
           </div>
@@ -100,8 +101,8 @@ export function Hero({ lang }: { lang: Locale }) {
 export function Statement({ lang }: { lang: Locale }) {
   const t = copy[lang].statement;
   return (
-    <section className="section page-dots pearl statement" id="about" aria-labelledby="statement-title">
-      <HeroBackdrop />
+    <section className="section section--roasted pearl pearl--dark page-dots statement" id="about" aria-labelledby="statement-title">
+      <HeroBackdrop tone="roasted" />
       <div className="wrap statement-grid">
         <figure className="frame dots">
           <Pic lang={lang} name="weave" />
@@ -134,43 +135,97 @@ export function Ways({ lang }: { lang: Locale }) {
   return <Explore title={t.title} items={items} />;
 }
 
-export function Lab({ lang }: { lang: Locale }) {
+// Brief p.7: clean three-column cards with a clear Book button, as in the Rouge reference
+export function PackageCards({ lang }: { lang: Locale }) {
   const t = copy[lang].lab;
   return (
-    <section className="section section--roasted pearl pearl--dark page-dots lab" id="lab" aria-labelledby="lab-title">
-      <HeroBackdrop tone="roasted" />
-      <div className="wrap lab-head">
-        <h2 id="lab-title" data-blur>
-          <Words text={copy[lang].nav.lab} />
-        </h2>
-        <p className="lead">{t.body}</p>
-      </div>
-      {/* Brief p.7: clean three-column cards with a clear button, as in the Rouge reference */}
-      <ul className="wrap lab-cards">
-        {t.packages.map((p, i) => (
-          <li key={p.name} className="lab-card">
-            <figure className="lab-card-pic">
-              <img
-                src={`/img/${["pkg-jar", "pkg-bike", "pkg-palm"][i]}.jpg`}
-                alt={p.alt}
-                width={900}
-                height={1350}
-                loading="lazy"
-                decoding="async"
-                style={i === 1 ? { objectPosition: "50% 80%" } : undefined}
-              />
-            </figure>
-            <h3>{p.name}</h3>
-            {p.text ? <p>{p.text}</p> : null}
-            <NotifyButton
-              className="btn lab-card-btn"
-              where={`lab_${i}`}
-              label={t.cardCta}
-              prefill={{ mode: "join", interest: "lab" }}
+    <ul className="lab-cards">
+      {t.packages.map((p, i) => (
+        <li key={p.name} className="lab-card">
+          <figure className="lab-card-pic">
+            <img
+              src={`/img/${["pkg-jar", "pkg-bike", "pkg-palm"][i]}.jpg`}
+              alt={p.alt}
+              width={900}
+              height={1350}
+              loading="lazy"
+              decoding="async"
+              style={i === 1 ? { objectPosition: "50% 80%" } : undefined}
             />
-          </li>
-        ))}
-      </ul>
+          </figure>
+          <h3>{p.name}</h3>
+          {p.text ? <p>{p.text}</p> : null}
+          <a className="btn lab-card-btn" href={`/${lang}/book/`}>
+            {t.cardCta}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Brief p.8: the next three upcoming courses and events. Sample entries until the first dates are set.
+export function UpcomingCards({ lang }: { lang: Locale }) {
+  const t = copy[lang].upcoming;
+  return (
+    <ul className="upcoming-cards">
+      {t.items.map((it) => (
+        <li key={it.title} className="upcoming-card">
+          <figure className="upcoming-pic">
+            <img src={`/img/${it.img}.jpg`} alt={it.alt} width={1600} height={1067} loading="lazy" decoding="async" />
+          </figure>
+          <p className="upcoming-type">
+            <span className="upcoming-dot" aria-hidden="true" />
+            {it.type}
+          </p>
+          <h3>{it.title}</h3>
+          <p className="upcoming-note">{it.note}</p>
+          <dl className="upcoming-meta">
+            <dd>{it.date}</dd>
+            <dd>{it.place}</dd>
+          </dl>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Upcoming({ lang }: { lang: Locale }) {
+  const t = copy[lang].upcoming;
+  return (
+    <section className="section page-dots pearl upcoming" id="upcoming" aria-labelledby="upcoming-title">
+      <HeroBackdrop />
+      <div className="wrap">
+        <h2 id="upcoming-title" data-blur>
+          <Words text={t.title} />
+        </h2>
+        <UpcomingCards lang={lang} />
+        <a className="link upcoming-link" href={`/${lang}/calendar/`}>
+          {t.cta}
+        </a>
+      </div>
+    </section>
+  );
+}
+
+// Brief p.8: an Instagram feed block. Her saved posts show first; the live feed replaces them once connected.
+export function InstagramFeed({ lang }: { lang: Locale }) {
+  const t = copy[lang].instagram;
+  const saved: Post[] = t.posts.map((p, i) => ({ id: p.id, src: `/img/ig/post-${i + 1}.jpg`, href: `https://www.instagram.com/p/${p.id}/`, alt: p.alt }));
+  return (
+    <section className="section page-dots pearl instagram" id="instagram" aria-labelledby="instagram-title">
+      <HeroBackdrop />
+      <div className="wrap">
+        <h2 id="instagram-title" data-blur>
+          <bdi dir="ltr">
+            <Words text={t.title} />
+          </bdi>
+        </h2>
+        <InstagramGrid saved={saved} />
+        <a className="link ig-link" href="https://www.instagram.com/nativenomad.lab/" target="_blank" rel="noopener">
+          {t.cta}
+        </a>
+      </div>
     </section>
   );
 }
@@ -212,6 +267,18 @@ export function Visit({ lang }: { lang: Locale }) {
               </dd>
             </div>
             <div>
+              <dt>{t.hoursLabel}</dt>
+              <dd>{t.hours}</dd>
+            </div>
+            <div>
+              <dt>{t.whatsappLabel}</dt>
+              <dd>
+                <a href={t.whatsappHref} target="_blank" rel="noopener" dir="ltr">
+                  {t.whatsapp}
+                </a>
+              </dd>
+            </div>
+            <div>
               <dt>{t.instagramLabel}</dt>
               <dd>
                 <a href="https://www.instagram.com/nativenomad.lab/" target="_blank" rel="noopener" dir="ltr">
@@ -229,6 +296,9 @@ export function Visit({ lang }: { lang: Locale }) {
 
 export function Footer({ lang }: { lang: Locale }) {
   const t = copy[lang];
+  const p = pages[lang];
+  const l = legal[lang];
+  const u = pageUi[lang];
   return (
     <footer className="site-footer">
       <div className="wrap footer-grid">
@@ -240,11 +310,21 @@ export function Footer({ lang }: { lang: Locale }) {
             connect@nativenomadlab.com
           </a>
         </p>
-        <nav aria-label="Footer">
-          <a href={`/${lang}/privacy/`}>{t.footer.privacy}</a>
+        <nav aria-label={u.footerMore} className="footer-links">
+          <a href={`/${lang}/contact/`}>{p.contact.title}</a>
+          <a href={`/${lang}/private-sessions/`}>{p["private-sessions"].title}</a>
+          <a href={`/${lang}/gift-cards/`}>{p["gift-cards"].title}</a>
+          <a href={`/${lang}/field-experiences/`}>{p["field-experiences"].title}</a>
+          <a href={`/${lang}/account/`}>{p.account.title}</a>
           <a href="https://www.instagram.com/nativenomad.lab/" target="_blank" rel="noopener">
             Instagram
           </a>
+        </nav>
+        <nav aria-label={u.footerLegal} className="footer-links">
+          <a href={`/${lang}/privacy/`}>{t.footer.privacy}</a>
+          <a href={`/${lang}/terms/`}>{l.terms.title}</a>
+          <a href={`/${lang}/cancellations/`}>{l.cancellations.title}</a>
+          <a href={`/${lang}/shipping/`}>{l.shipping.title}</a>
         </nav>
         <small>© 2026 {t.footer.rights}</small>
       </div>

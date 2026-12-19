@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { CartButton, CartDrawer } from "./cart";
 import { copy } from "@/content/copy";
 import { otherLocale, type Locale } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
@@ -92,13 +93,13 @@ export function Header({ lang }: { lang: Locale }) {
   }, [open]);
 
   const links = [
-    ["#courses", t.nav.courses],
-    ["#lab", t.nav.lab],
-    ["#shop", t.nav.shop],
-    ["#community", t.nav.community],
-    ["#services", t.nav.services],
-    ["#calendar", t.nav.calendar],
-    ["#about", t.nav.about],
+    ["courses/", t.nav.courses],
+    ["membership-lab/", t.nav.lab],
+    ["shop/", t.nav.shop],
+    ["community/", t.nav.community],
+    ["services/", t.nav.services],
+    ["calendar/", t.nav.calendar],
+    ["about/", t.nav.about],
   ] as const;
 
   const langSwitch = (
@@ -132,7 +133,8 @@ export function Header({ lang }: { lang: Locale }) {
         </nav>
         <div className="bar-actions">
           {langSwitch}
-          <a className="btn btn--sm header-cta" href={`${base}#join`} onClick={() => track("cta_click", { where: "header" })}>
+          <CartButton lang={lang} />
+          <a className="btn btn--sm header-cta" href={`${base}book/`} onClick={() => track("cta_click", { where: "header" })}>
             {t.cta.early}
           </a>
           <button
@@ -153,7 +155,7 @@ export function Header({ lang }: { lang: Locale }) {
               {l}
             </a>
           ))}
-          <a className="btn" href={`${base}#join`} onClick={() => setOpen(false)}>
+          <a className="btn" href={`${base}book/`} onClick={() => setOpen(false)}>
             {t.cta.early}
           </a>
         </nav>
@@ -185,9 +187,10 @@ export function Header({ lang }: { lang: Locale }) {
           </nav>
           <div className="island-actions">
             {langSwitch}
+            <CartButton lang={lang} onOpen={() => setIsland(false)} />
             <a
               className="btn btn--sm island-cta"
-              href={`${base}#join`}
+              href={`${base}book/`}
               onClick={() => {
                 setIsland(false);
                 track("cta_click", { where: "island" });
@@ -199,6 +202,7 @@ export function Header({ lang }: { lang: Locale }) {
         </div>
       </div>
     </div>
+    <CartDrawer lang={lang} />
     </>
   );
 }

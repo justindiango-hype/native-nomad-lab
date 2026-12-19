@@ -25,6 +25,9 @@ export default async function Privacy({ params }: { params: Promise<{ lang: stri
   const t = copy[lang].privacyPage;
   return (
     <div className="wrap doc">
+      <a className="link back back--top" href={`/${lang}/`}>
+        {t.back}
+      </a>
       <h1>{t.title}</h1>
       <p className="updated label">{t.updated}</p>
       {t.sections.map((s) => (
@@ -33,9 +36,6 @@ export default async function Privacy({ params }: { params: Promise<{ lang: stri
           <p>{s.p}</p>
         </section>
       ))}
-      <a className="link back" href={`/${lang}/`}>
-        {t.back}
-      </a>
     </div>
   );
 }

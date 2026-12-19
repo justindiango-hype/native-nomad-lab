@@ -1,0 +1,59 @@
+# Native Nomad Lab website
+
+Website for Native Nomad Lab (NNL), an independent perfumery, education and experimentation space in Al Seef, Dubai, founded by Mouza Al Mehairi. Justin builds it; Mouza is the client.
+
+The client's brief is `NNL_Website_Brief- final.pdf` (11 pages). Read it before changing content or design. **Follow what she says: she is the client.** Where the brief is silent, keep the existing site's choices.
+
+## Phase
+
+We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for the full site. Booking, payments, member login and the real shop are Phase 2. Placeholders must read as real content that can be swapped later (sample dates, prices, policy text), never "to follow", "coming soon", "sample" or "draft".
+
+## Rules from Justin (always apply)
+
+- **English and Arabic together.** Every change to English goes into Arabic in the same pass, without asking. Arabic is RTL, on its own URLs (`/en/`, `/ar/`), uses Arabic-Indic digits, and never gets letter-spacing or uppercase.
+- **No AI slop.** Never use: tags or pills, excessive italics, Instrument Serif, negative letter-spacing, over-detailed UI, too many dividers, extra colour shades and opacities, bordered containers (except the brief's Dune hairline cards with four-dot corners), detailed diagrams, verbose or redundant text, code breadcrumbs, section numbers, eyebrows, dithering, ASCII images, squircles, mono fonts, ALL CAPS subtitles, gradient backgrounds, periods at the end of titles.
+- **Wording:** use her words from the brief where she has them. Sentence case for headings and buttons. Small spaced capitals only for nav and small labels, as the brief specifies.
+- **No black text.** Text is Roasted `#5B493B`; Charcoal `#222014` is a background only. Logos are Caramel gold.
+- **Orange `#B65A2E` is for Book and the one main action only.** The orange button says "Book". Secondary steps use the quiet ivory button.
+- **Every section fills at least one full screen**, on every device. Mobile must look as good as desktop. Buttons stay small with negative space, never full width on phones.
+- **Motion stays gentle:** fades only. Keep the loading screen (her four wall shapes lighting up, then blurring into the hero) and the word-by-word blur-in on headings. No tilt, hover zoom, parallax or draw-in animations.
+- **Don't touch the hero** unless asked; Justin is happy with it.
+- **Don't end replies with suggestions** or "want me to…" offers. Ask a closing question only when the decision is genuinely Justin's.
+- **Commit and push only when asked.** Repo: `github.com/justindiango-hype/native-nomad-lab` (private), branch `main`. The saved GitHub login on this Mac works for that account.
+- Verify changes yourself in the built-in browser (desktop and phone, English and Arabic) before reporting.
+
+## Brand
+
+- Palette: Sand `#E9DDCD`, Dune `#CCC0A6`, Caramel `#BB9E6C`, Roasted `#5B493B`, Charcoal `#222014`, Ivory `#F4EEE3`, Burnt Orange `#B65A2E`, Grey-blue `#7C93A4` (hover and small markers only).
+- Font: Readex Pro (stand-in proposal; her Adobe fonts Grange Light Extended and Courier New need her Adobe account).
+- Logos are in `public/brand/` (`mark.png` is the NNL mark from her Instagram profile). Never retype the wordmark.
+- Backgrounds: the animated pearl shader (`components/iridescence.tsx`, via `HeroBackdrop`) in pearl, roasted and charcoal tones. Light and dark sections alternate down the page.
+
+## Navigation and pages
+
+- Hero header: NNL mark, the seven brief items (Courses, Membership Lab, Shop, Community, Services, Calendar, About), EN | AR, Cart, Book.
+- Past the hero: a glass island showing the full NATIVE NOMAD LAB wordmark; clicking it opens the menu.
+- Nav hover: the other links fade back and a small Caramel dot rises under the hovered link.
+- Round back-to-top button with the NNL mark, bottom right (bottom left in Arabic).
+- Homepage order: Loader, Hero, The Lab (six entry points, framed photo), Coming up (three events), About (roasted), Instagram, Sign-up, Visit (Sadu-style map), Footer.
+- Placeholder pages live in `app/[lang]/[slug]/` with content in `content/pages.ts` (including legal pages and checkout). Each has "Back to the homepage" at the top.
+
+## Where things are
+
+- Copy for both languages: `content/copy.ts`. Pages: `content/pages.ts`. Sample shop products and prices: `content/shop.ts`.
+- Cart: `components/cart.tsx` (localStorage, quantities, subtotal, checkout page; Pay now is disabled until Phase 2).
+- Instagram: her saved posts in `public/img/ig/`. The live feed is `functions/api/instagram.ts`; it switches on with `INSTAGRAM_TOKEN` on Cloudflare plus `NEXT_PUBLIC_INSTAGRAM_LIVE=1`.
+- Sign-up form: `components/join-form.tsx`, one question at a time (interests, name, email, language; no phone). Backend: `functions/api/join.ts` (Supabase + Resend; keys go on Cloudflare).
+- Placeholder contact details: WhatsApp +971 55 366 5526, hours 9 AM to 9 PM (to confirm with Mouza).
+- Raw photos are in `assets/` (not committed). Resized site photos are in `public/img/`.
+
+## Build and check
+
+- Static export: `npm run build` writes `out/`. Tests: `npm test` (12 tests).
+- Clean rebuild: `rm -rf .next out && npm run build`.
+- Preview: start `nnl-static` from `.claude/launch.json` (port 3055, serves `out/`). Add `?v=N` to bust the cache.
+- `/api/*` routes are Cloudflare Pages Functions and don't run on the local preview.
+
+## Still open (waiting on Mouza)
+
+Final English and Arabic copy, the Arabic logo lockup, real photography, opening times, package details and lab rules, the exact map pin, a mailing tool account (Brevo or MailerLite), her Instagram token, hosting and domain setup, analytics.

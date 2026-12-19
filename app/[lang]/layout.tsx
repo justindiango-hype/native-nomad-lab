@@ -8,6 +8,8 @@ import { INDEXABLE, SITE_URL, dirOf, isLocale, locales, type Locale } from "@/li
 import { Header } from "@/components/header";
 import { RevealController } from "@/components/reveal";
 import { Footer } from "@/components/sections";
+import { BackToTop } from "@/components/back-to-top";
+import { pageUi } from "@/content/pages";
 
 // Website text font (brief p.3: the designer proposes a clean, modern sans with Arabic coverage).
 // Readex Pro: SIL Open Font License, Latin and Arabic in one family, self-hosted at build time.
@@ -94,8 +96,9 @@ export default async function LangLayout({ children, params }: Props) {
           {t.skip}
         </a>
         <Header lang={lang} />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <Footer lang={lang} />
+        <BackToTop label={pageUi[lang].top} />
         <RevealController />
         {cfToken ? (
           <Script

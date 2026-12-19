@@ -355,16 +355,6 @@ h3 {
 .nav a {
   text-decoration: none;
   padding-block: 10px;
-  background: linear-gradient(var(--greyblue), var(--greyblue)) 0 100% / 0 2px no-repeat;
-  transition: background-size 0.3s var(--ease);
-}
-[dir="rtl"] .nav a {
-  background-position: 100% 100%;
-}
-@media (hover: hover) and (pointer: fine) {
-  .nav a:hover {
-    background-size: 100% 2px;
-  }
 }
 .bar-actions {
   display: flex;
@@ -817,7 +807,7 @@ h3 {
 }
 @media (min-width: 900px) {
   .footer-grid {
-    grid-template-columns: 1.2fr 1fr auto;
+    grid-template-columns: 1.2fr 1fr auto auto;
   }
   .footer-grid small {
     grid-column: 1 / -1;
@@ -1037,9 +1027,9 @@ h3 {
   margin-block-start: 8px;
   color: var(--roasted);
 }
-.doc .back {
+.back--top {
   display: inline-block;
-  margin-block-start: 48px;
+  margin-block-end: clamp(24px, 4vh, 40px);
 }
 
 .statement-frame {
@@ -1470,12 +1460,6 @@ h3 {
 @media (hover: hover) and (pointer: fine) {
   a:not(.btn):hover {
     text-decoration-color: var(--greyblue);
-  }
-  .nav a:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--greyblue);
-    text-underline-offset: 8px;
-    text-decoration-thickness: 1px;
   }
 }
 h3 {
@@ -2199,5 +2183,543 @@ main > .section {
   .explore-grid > .explore-details {
     order: 4;
     margin-block-start: 24px;
+  }
+}
+
+
+/* ── About on the roasted ground ── */
+.statement.section--roasted :is(h2, .lead) {
+  color: var(--ivory);
+}
+.statement.section--roasted .founder {
+  color: var(--sand);
+}
+
+/* ── Coming up: the next three courses and events (brief p.8) ── */
+.upcoming-cards {
+  display: grid;
+  gap: clamp(14px, 1.6vw, 24px);
+  margin-block-start: clamp(24px, 4vh, 48px);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .upcoming-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.upcoming-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px clamp(16px, 2.2vh, 24px);
+  background: var(--ivory);
+  border: 1px solid var(--dune);
+}
+.upcoming-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--caramel) 1.5px, transparent 2px) 0 0 / 6px 6px no-repeat,
+    radial-gradient(circle, var(--caramel) 1.5px, transparent 2px) 100% 0 / 6px 6px no-repeat,
+    radial-gradient(circle, var(--caramel) 1.5px, transparent 2px) 0 100% / 6px 6px no-repeat,
+    radial-gradient(circle, var(--caramel) 1.5px, transparent 2px) 100% 100% / 6px 6px no-repeat;
+  opacity: 0.7;
+}
+.upcoming-pic {
+  margin: 0;
+  overflow: hidden;
+}
+.upcoming-pic img {
+  width: 100%;
+  height: clamp(150px, 24vh, 260px);
+  object-fit: cover;
+}
+.upcoming-card > :not(.upcoming-pic) {
+  margin-inline: 12px;
+}
+/* event type: grey-blue marks the type, as the brief asks, with Roasted text beside it */
+.upcoming-type {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 18px;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variation-settings: "HEXP" 0;
+}
+:lang(ar) .upcoming-type {
+  font-size: 0.9rem;
+  letter-spacing: 0;
+}
+.upcoming-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--greyblue);
+}
+.upcoming-card h3 {
+  margin-block-start: 8px;
+}
+.upcoming-note {
+  margin-block-start: 4px;
+}
+.upcoming-meta {
+  display: grid;
+  gap: 2px;
+  margin-block: 14px 0;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--dune);
+  font-size: 0.95rem;
+}
+.upcoming-meta dd {
+  margin: 0;
+}
+.upcoming-link {
+  margin-block-start: clamp(20px, 3vh, 32px);
+}
+
+/* ── Instagram feed block (brief p.8) ── */
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 14px);
+  margin-block-start: clamp(24px, 4vh, 48px);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .ig-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .ig-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .ig-grid[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: min(100%, 72vh * 4 / 1.25);
+  }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .ig-grid[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ig-tile {
+  display: block;
+  padding: 6px;
+  background: var(--ivory);
+  border: 1px solid var(--dune);
+}
+.ig-tile img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.ig-tile:focus-visible {
+  outline: 2px solid var(--roasted);
+  outline-offset: 3px;
+}
+.ig-link {
+  margin-block-start: clamp(20px, 3vh, 32px);
+}
+
+/* ── Placeholder pages for the full site ── */
+.placeholder-body {
+  padding-block: calc(var(--header-h) + 32px) 64px;
+}
+.placeholder h1 {
+  font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.6rem);
+  line-height: 1.1;
+}
+.placeholder .lead {
+  margin-block-start: 18px;
+}
+.placeholder :is(.lab-cards, .upcoming-cards, .contacts, .placeholder-items, .placeholder-actions) {
+  margin-block-start: clamp(28px, 4vh, 48px);
+}
+.placeholder-items {
+  display: grid;
+  gap: clamp(20px, 3vw, 40px);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .placeholder-items {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+}
+.placeholder-items li {
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--dune);
+}
+.placeholder-items h2 {
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 2rem);
+}
+.placeholder-items p {
+  margin-block-start: 6px;
+}
+.placeholder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+
+/* A quiet button: the next step in a flow, so orange stays on Book and the final send */
+.btn--quiet {
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn--quiet:hover {
+    background: var(--sand);
+  }
+}
+.placeholder .btn--quiet {
+  background: transparent;
+  color: var(--roasted);
+  box-shadow: inset 0 0 0 1px var(--roasted);
+}
+
+/* ── Cart: a link in the bar, and a sample cart that slides in from the side ── */
+.cart-btn {
+  min-height: 38px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variation-settings: "HEXP" 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+:lang(ar) .cart-btn {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cart-btn:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--greyblue);
+    text-underline-offset: 8px;
+  }
+}
+.cart {
+  margin: 0;
+  margin-inline-start: auto;
+  width: min(420px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  background: var(--ivory);
+  color: var(--roasted);
+}
+.cart::backdrop {
+  background: rgba(34, 32, 20, 0.4);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cart[open] {
+    animation: cart-in 0.35s var(--ease);
+  }
+  .cart[open]::backdrop {
+    animation: cart-fade 0.35s ease;
+  }
+}
+@keyframes cart-in {
+  from {
+    translate: 24px 0;
+    opacity: 0;
+  }
+}
+[dir="rtl"] .cart[open] {
+  animation-name: cart-in-rtl;
+}
+@keyframes cart-in-rtl {
+  from {
+    translate: -24px 0;
+    opacity: 0;
+  }
+}
+@keyframes cart-fade {
+  from {
+    opacity: 0;
+  }
+}
+.cart-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px clamp(20px, 4vw, 32px) calc(28px + env(safe-area-inset-bottom));
+}
+.cart-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: 18px;
+  border-block-end: 1px solid var(--dune);
+}
+.cart-top h2 {
+  font-size: 1.6rem;
+}
+.cart-close {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--roasted);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+.cart-items {
+  flex: 1;
+  margin: 0;
+  padding: 20px 0;
+  list-style: none;
+}
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding-block: 16px;
+}
+.cart-item + .cart-item {
+  border-block-start: 1px solid rgba(204, 192, 166, 0.6);
+}
+.cart-name {
+  font-size: 1.05rem;
+}
+.cart-price {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cart-qty {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-block-start: 10px;
+}
+.cart-qty button {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  border: 1px solid var(--dune);
+  background: transparent;
+  color: var(--roasted);
+  font: inherit;
+  cursor: pointer;
+}
+.cart-qty span {
+  min-width: 28px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cart-qty .cart-remove {
+  margin-inline-start: 10px;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 0.9rem;
+}
+.cart-empty {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding-block: 24px;
+}
+.cart-checkout {
+  text-align: center;
+}
+.cart-detail,
+.cart-note {
+  font-size: 0.9rem;
+}
+.cart-foot {
+  display: grid;
+  gap: 14px;
+  padding-block-start: 18px;
+  border-block-start: 1px solid var(--dune);
+}
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+}
+.cart-checkout {
+  width: 100%;
+}
+
+/* Shop: sample products on the Shop page */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+  max-width: 1040px;
+  margin: clamp(28px, 5vh, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.product-card {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: clamp(18px, 2vw, 26px);
+  background: var(--ivory);
+  border: 1px solid var(--dune);
+}
+.product-kind {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.product-name {
+  margin: 6px 0 0;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  font-weight: 400;
+}
+.product-price {
+  margin-block: 8px 14px;
+  font-variant-numeric: tabular-nums;
+}
+.add-to-cart {
+  justify-self: start;
+}
+:lang(ar) .product-kind {
+  text-transform: none;
+}
+
+/* Back to top: a round glass button with the NNL mark, bottom right */
+.to-top {
+  position: fixed;
+  inset-block-end: max(20px, env(safe-area-inset-bottom));
+  inset-inline-end: max(20px, env(safe-area-inset-right));
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(204, 192, 166, 0.55);
+  border-radius: 50%;
+  background: rgba(34, 32, 20, 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  color: var(--caramel);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.to-top[data-show="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.to-top .brand-mark {
+  height: 24px;
+}
+.to-top:active {
+  transform: scale(0.96);
+}
+.to-top:focus-visible {
+  outline: 2px solid var(--caramel);
+  outline-offset: 3px;
+}
+#main:focus {
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .to-top {
+    transition: none;
+  }
+}
+.checkout {
+  max-width: 560px;
+  margin-block-start: clamp(24px, 4vh, 40px);
+  padding: clamp(18px, 2vw, 28px);
+  background: var(--ivory);
+  border: 1px solid var(--dune);
+}
+.checkout .cart-items {
+  padding-block: 0 8px;
+}
+.checkout .cart-checkout {
+  width: auto;
+  justify-self: start;
+}
+.checkout-empty {
+  margin-block-start: 24px;
+}
+@media (max-width: 899px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 479px) {
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Nav hover: the other links step back, and a small Caramel dot (from her four-dot mark) rises under the one in focus */
+.nav a,
+.island-nav a {
+  position: relative;
+  transition: opacity 0.35s ease, color 0.35s ease;
+}
+.nav a::after,
+.island-nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 0;
+  width: 4px;
+  height: 4px;
+  margin-inline-start: -2px;
+  border-radius: 50%;
+  background: var(--caramel);
+  opacity: 0;
+  transform: translateY(4px) scale(0.6);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav:has(a:hover) a:not(:hover),
+  .island-nav:has(a:hover) a:not(:hover) {
+    opacity: 0.45;
+  }
+  .nav a:hover::after,
+  .island-nav a:hover::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nav a:focus-visible::after,
+.island-nav a:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav a,
+  .island-nav a,
+  .nav a::after,
+  .island-nav a::after {
+    transition: none;
   }
 }

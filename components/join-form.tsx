@@ -253,7 +253,7 @@ export function JoinForm({ lang }: { lang: Locale }) {
           </div>
 
           <div className="flow-actions">
-            <button className="btn" type="submit" disabled={status === "sending"}>
+            <button className={last ? "btn" : "btn btn--quiet"} type="submit" disabled={status === "sending"}>
               {status === "sending" ? t.sending : last ? (mode === "join" ? t.submitJoin : t.submitEnquiry) : t.next}
             </button>
             {index > 0 ? (

@@ -1,0 +1,141 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { copy } from "@/content/copy";
+import { legal, legalKeys, pageKeys, pageUi, pages, type LegalKey, type PageKey } from "@/content/pages";
+import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { HeroBackdrop } from "@/components/hero-backdrop";
+import { Words } from "@/components/words";
+import { PackageCards, UpcomingCards } from "@/components/sections";
+import { CheckoutSample, ProductGrid } from "@/components/cart";
+
+// Placeholder pages for the full site, and placeholder legal pages. One route serves them all.
+const slugs = [...pageKeys, ...legalKeys] as const;
+type Slug = (typeof slugs)[number];
+const isSlug = (v: string): v is Slug => (slugs as readonly string[]).includes(v);
+const isLegal = (v: Slug): v is LegalKey => (legalKeys as readonly string[]).includes(v);
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return locales.flatMap((lang) => slugs.map((slug) => ({ lang, slug })));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
+  const { lang, slug } = await params;
+  if (!isLocale(lang) || !isSlug(slug)) return {};
+  const title = isLegal(slug) ? legal[lang][slug].title : pages[lang][slug].title;
+  return {
+    title: `${title} | ${copy[lang].brand}`,
+    alternates: {
+      canonical: `/${lang}/${slug}/`,
+      languages: { en: `/en/${slug}/`, ar: `/ar/${slug}/`, "x-default": `/en/${slug}/` },
+    },
+  };
+}
+
+function LegalPage({ lang, slug }: { lang: Locale; slug: LegalKey }) {
+  const t = legal[lang][slug];
+  const u = pageUi[lang];
+  return (
+    <div className="wrap doc">
+      <a className="link back back--top" href={`/${lang}/`}>
+        {u.back}
+      </a>
+      <h1>{t.title}</h1>
+      <p className="updated label">{u.updated}</p>
+      {t.sections.map(([h, text]) => (
+        <section key={h}>
+          <h2>{h}</h2>
+          <p>{text}</p>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function Extra({ lang, slug }: { lang: Locale; slug: PageKey }) {
+  const p = pages[lang][slug];
+  const u = pageUi[lang];
+  const v = copy[lang].visit;
+  if (slug === "membership-lab") return <PackageCards lang={lang} />;
+  if (slug === "calendar") return <UpcomingCards lang={lang} />;
+  if (slug === "shop") return <ProductGrid lang={lang} />;
+  if (p.items)
+    return (
+      <ul className="placeholder-items">
+        {p.items.map((it) => (
+          <li key={it.name}>
+            <h2 dir="auto">{it.name}</h2>
+            <p>{it.text}</p>
+          </li>
+        ))}
+      </ul>
+    );
+  if (slug === "contact")
+    return (
+      <dl className="contacts">
+        <div>
+          <dt>{v.emailLabel}</dt>
+          <dd>
+            <a href="mailto:connect@nativenomadlab.com" dir="ltr">
+              connect@nativenomadlab.com
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>{v.hoursLabel}</dt>
+          <dd>{v.hours}</dd>
+        </div>
+        <div>
+          <dt>{v.whatsappLabel}</dt>
+          <dd>
+            <a href={v.whatsappHref} target="_blank" rel="noopener" dir="ltr">
+              {v.whatsapp}
+            </a>
+          </dd>
+        </div>
+      </dl>
+    );
+  if (slug === "book")
+    return (
+      <div className="placeholder-actions">
+        <a className="btn" href={`/${lang}/courses/`}>
+          {u.bookCourse}
+        </a>
+        <a className="btn btn--quiet" href={`/${lang}/membership-lab/`}>
+          {u.bookLab}
+        </a>
+      </div>
+    );
+  if (slug === "checkout") return <CheckoutSample lang={lang} />;
+  if (slug === "field-experiences")
+    return (
+      <a className="link" href={`/${lang}/#join`}>
+        {u.interest}
+      </a>
+    );
+  return null;
+}
+
+export default async function Placeholder({ params }: { params: Promise<{ lang: string; slug: string }> }) {
+  const { lang, slug } = await params;
+  if (!isLocale(lang) || !isSlug(slug)) notFound();
+  if (isLegal(slug)) return <LegalPage lang={lang} slug={slug} />;
+  const p = pages[lang][slug];
+  const u = pageUi[lang];
+  return (
+    <section className="section page-dots pearl placeholder" aria-labelledby="page-title">
+      <HeroBackdrop lead />
+      <div className="wrap placeholder-body">
+        <a className="link back back--top" href={`/${lang}/`}>
+          {u.back}
+        </a>
+        <h1 id="page-title" data-blur-load>
+          <Words text={p.title} />
+        </h1>
+        <p className="lead">{p.lead}</p>
+        <Extra lang={lang} slug={slug} />
+      </div>
+    </section>
+  );
+}
