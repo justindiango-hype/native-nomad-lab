@@ -2265,12 +2265,13 @@ main > .section {
   margin-block-start: 8px;
 }
 .upcoming-note {
-  margin-block-start: 4px;
+  margin-block: 4px 14px;
 }
 .upcoming-meta {
   display: grid;
   gap: 2px;
-  margin-block: 14px 0;
+  /* pinned to the bottom, so date and place line up across the cards whatever the title length */
+  margin-block: auto 0;
   padding-block-start: 12px;
   border-block-start: 1px solid var(--dune);
   font-size: 0.95rem;

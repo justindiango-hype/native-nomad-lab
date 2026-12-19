@@ -51,7 +51,7 @@ const en = {
   },
   ways: {
     label: "What is coming",
-    title: "The Lab",
+    title: "What the Lab offers",
     notify: "Join the mailing list",
     enquire: "Enquire",
     items: [
@@ -297,7 +297,7 @@ const ar: Copy = {
   },
   ways: {
     label: "ما ينتظرك",
-    title: "المختبر",
+    title: "ما يقدّمه المختبر",
     notify: "انضم إلى القائمة البريدية",
     enquire: "استفسر",
     items: [
