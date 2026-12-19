@@ -6,21 +6,20 @@ import type { Locale } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 import type { Prefill } from "./notify-button";
 
-// A popup, centred on every screen, that asks one question at a time.
-// Early access: interests → name → email → phone → language. Enquiry: topic → name → email → phone → message.
-// Choices are large tap targets, never small checkboxes. Every link to #join on the page opens it.
+// Sits in the sign-up section and asks one question at a time.
+// Mailing list: interests → name → email → language. Enquiry: topic → name → email → message.
+// Choices are large tap targets, never small checkboxes. Links elsewhere on the page scroll here.
 type Mode = "join" | "enquiry";
 type Status = "idle" | "sending" | "ok" | "error";
-type Step = "interests" | "topic" | "name" | "email" | "phone" | "lang" | "message";
+type Step = "interests" | "topic" | "name" | "email" | "lang" | "message";
 
 const FLOWS: Record<Mode, Step[]> = {
-  join: ["interests", "name", "email", "phone", "lang"],
-  enquiry: ["topic", "name", "email", "phone", "message"],
+  join: ["interests", "name", "email", "lang"],
+  enquiry: ["topic", "name", "email", "message"],
 };
 const INTERESTS: InterestKey[] = ["courses", "lab", "shop", "community", "services", "calendar", "field"];
 const TOPICS: TopicKey[] = ["bespoke", "compounding", "private", "other"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_RE = /^\+?[\d\s()-]{7,20}$/;
 const ENDPOINT = "/api/join";
 const CONTACT = "connect@nativenomadlab.com";
 
@@ -29,10 +28,8 @@ export function JoinForm({ lang }: { lang: Locale }) {
   const uid = useId();
   const stepRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const moved = useRef(false);
 
-  const [started, setStarted] = useState(false);
   const [mode, setMode] = useState<Mode>("join");
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
@@ -40,7 +37,6 @@ export function JoinForm({ lang }: { lang: Locale }) {
   const [topic, setTopic] = useState<TopicKey>("bespoke");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [prefLang, setPrefLang] = useState<Locale>(lang);
   const [company, setCompany] = useState(""); // honeypot
@@ -55,7 +51,6 @@ export function JoinForm({ lang }: { lang: Locale }) {
     setIndex(at);
     setError("");
     setStatus("idle");
-    setStarted(true);
     moved.current = true;
     track("form_start", { mode: m });
   }
@@ -73,42 +68,12 @@ export function JoinForm({ lang }: { lang: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Open and close the native modal: centred, focus kept inside, Esc closes it.
-  useEffect(() => {
-    const d = dialogRef.current;
-    if (!d) return;
-    if (started && !d.open) d.showModal();
-    if (!started && d.open) d.close();
-    document.documentElement.classList.toggle("modal-open", started);
-  }, [started]);
-
-  function close() {
-    setStarted(false);
-    if (status === "ok") {
-      setStatus("idle");
-      setIndex(0);
-    }
-  }
-
-  // Every link to #join (hero, header, menu) opens the popup instead of scrolling.
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest?.("a[href$='#join']");
-      if (!a || a.hasAttribute("data-prefill")) return;
-      e.preventDefault();
-      begin("join");
-    };
-    window.addEventListener("click", onClick, true);
-    return () => window.removeEventListener("click", onClick, true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   // Each new question takes focus, so the keyboard flows straight through.
   useEffect(() => {
-    if (!moved.current || !started) return;
+    if (!moved.current) return;
     const el = stepRef.current?.querySelector<HTMLElement>("input:not([type=hidden]), textarea, [aria-pressed=true], .choice");
     window.setTimeout(() => el?.focus({ preventScroll: true }), 60);
-  }, [started, index, mode]);
+  }, [index, mode]);
 
   useEffect(() => {
     if (status === "ok") doneRef.current?.focus();
@@ -118,7 +83,6 @@ export function JoinForm({ lang }: { lang: Locale }) {
     if (step === "interests" && interests.length === 0) return t.errInterests;
     if (step === "name" && name.trim().length < 2) return t.errName;
     if (step === "email" && !EMAIL_RE.test(email.trim())) return t.errEmail;
-    if (step === "phone" && phone.trim() && !PHONE_RE.test(phone.trim())) return t.errPhone;
     if (step === "message" && message.trim().length < 10) return t.errMessage;
     return "";
   }
@@ -141,7 +105,6 @@ export function JoinForm({ lang }: { lang: Locale }) {
           kind: mode,
           name: name.trim(),
           email: email.trim(),
-          phone: phone.trim(),
           message: mode === "enquiry" ? message.trim() : "",
           topic: mode === "enquiry" ? topic : undefined,
           interests: mode === "join" ? interests : [],
@@ -162,8 +125,7 @@ export function JoinForm({ lang }: { lang: Locale }) {
 
   function back() {
     setError("");
-    if (index === 0) close();
-    else setIndex((i) => i - 1);
+    if (index > 0) setIndex((i) => i - 1);
   }
 
   const toggle = (k: InterestKey) => {
@@ -175,7 +137,6 @@ export function JoinForm({ lang }: { lang: Locale }) {
   const described = error ? errId : undefined;
   const invalid = error ? true : undefined;
   const fieldId = `${uid}-${step}`;
-  const titleId = `${uid}-title`;
 
   // Single-choice questions move on as soon as one is tapped.
   const pick = (fn: () => void) => {
@@ -193,155 +154,136 @@ export function JoinForm({ lang }: { lang: Locale }) {
           ? (["en", "ar"] as Locale[]).map((l) => ({ key: l, label: t.langs[l], on: prefLang === l, act: () => setPrefLang(l) }))
           : [];
 
-  return (
-    <>
-      <div className="flow flow--start">
-        <button type="button" className="btn" onClick={() => begin("join")}>
-          {t.start}
-        </button>
-        <button type="button" className="flow-switch" onClick={() => begin("enquiry")}>
-          {t.startEnquiry}
-        </button>
-      </div>
+  const restart = () => {
+    setStatus("idle");
+    setIndex(0);
+    setInterests([]);
+    setName("");
+    setEmail("");
+    setMessage("");
+  };
 
-      <dialog
-        ref={dialogRef}
-        className="join-modal"
-        aria-labelledby={titleId}
-        onCancel={(e) => {
-          e.preventDefault();
-          close();
-        }}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) close();
-        }}
-      >
-        <div className="modal-panel">
-          <div className="modal-top">
-            <p className="modal-title" id={titleId}>
-              {mode === "join" ? t.title : t.tabs.enquiry}
-            </p>
-            <button type="button" className="flow-switch modal-close" onClick={close}>
-              {t.close}
+  return (
+    <div className="flow-inline">
+      {status === "ok" ? (
+        <div className="flow-step" role="status">
+          <h3 ref={doneRef} tabIndex={-1} className="flow-q">
+            {t.okTitle}
+          </h3>
+          <p className="flow-note">{mode === "join" ? t.okJoin : t.okEnquiry}</p>
+          <div className="flow-actions">
+            <button type="button" className="flow-switch" onClick={restart}>
+              {t.back}
             </button>
           </div>
+        </div>
+      ) : (
+        <form className="flow" onSubmit={next} noValidate>
+          <div
+            className="flow-progress"
+            role="progressbar"
+            aria-label={t.progress}
+            aria-valuemin={1}
+            aria-valuemax={flow.length}
+            aria-valuenow={index + 1}
+          >
+            <span style={{ transform: `scaleX(${(index + 1) / flow.length})` }} />
+          </div>
 
-          {status === "ok" ? (
-            <div className="flow-step" role="status">
-              <h3 ref={doneRef} tabIndex={-1} className="flow-q">
-                {t.okTitle}
-              </h3>
-              <p className="flow-note">{mode === "join" ? t.okJoin : t.okEnquiry}</p>
-              <div className="flow-actions">
-                <button type="button" className="btn" onClick={close}>
-                  {t.done}
-                </button>
-              </div>
-            </div>
-          ) : started ? (
-            <form className="flow" onSubmit={next} noValidate>
-              <div
-                className="flow-progress"
-                role="progressbar"
-                aria-label={t.progress}
-                aria-valuemin={1}
-                aria-valuemax={flow.length}
-                aria-valuenow={index + 1}
-              >
-                <span style={{ transform: `scaleX(${(index + 1) / flow.length})` }} />
-              </div>
-
-              <div className="flow-step" key={`${mode}-${step}`} ref={stepRef}>
-                {choices.length ? (
-                  <div role="group" aria-labelledby={`${fieldId}-q`} aria-describedby={described}>
-                    <p className="flow-q" id={`${fieldId}-q`}>
-                      {step === "interests" ? t.qInterests : step === "topic" ? t.qTopic : t.qLang}
-                    </p>
-                    {step === "interests" ? <p className="flow-note flow-note--top">{t.pickMany}</p> : null}
-                    <div className={`choices${step === "topic" ? " choices--list" : ""}`}>
-                      {choices.map((c) => (
-                        <button key={c.key} type="button" className="choice" aria-pressed={c.on} onClick={c.act}>
-                          {c.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <>
-                    <label className="flow-q" htmlFor={fieldId}>
-                      {step === "name" ? t.qName : step === "email" ? t.qEmail : step === "phone" ? t.qPhone : t.qMessage}
-                    </label>
-                    {step === "message" ? (
-                      <textarea
-                        id={fieldId}
-                        className="textarea"
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        aria-invalid={invalid}
-                        aria-describedby={described}
-                      />
-                    ) : (
-                      <input
-                        id={fieldId}
-                        className="input"
-                        value={step === "name" ? name : step === "email" ? email : phone}
-                        onChange={(e) => (step === "name" ? setName : step === "email" ? setEmail : setPhone)(e.target.value)}
-                        type={step === "email" ? "email" : step === "phone" ? "tel" : "text"}
-                        inputMode={step === "email" ? "email" : step === "phone" ? "tel" : undefined}
-                        autoComplete={step === "name" ? "name" : step === "email" ? "email" : "tel"}
-                        dir={step === "name" ? undefined : "ltr"}
-                        aria-invalid={invalid}
-                        aria-describedby={described}
-                      />
-                    )}
-                    {step === "phone" ? <p className="flow-note">{t.phoneHint}</p> : null}
-                  </>
-                )}
-                <div aria-live="polite">
-                  {error ? (
-                    <span className="err" id={errId}>
-                      {error}
-                    </span>
-                  ) : null}
+          <div className="flow-step" key={`${mode}-${step}`} ref={stepRef}>
+            {choices.length ? (
+              <div role="group" aria-labelledby={`${fieldId}-q`} aria-describedby={described}>
+                <p className="flow-q" id={`${fieldId}-q`}>
+                  {step === "interests" ? t.qInterests : step === "topic" ? t.qTopic : t.qLang}
+                </p>
+                {step === "interests" ? <p className="flow-note flow-note--top">{t.pickMany}</p> : null}
+                <div className={`choices${step === "topic" ? " choices--list" : ""}`}>
+                  {choices.map((c) => (
+                    <button key={c.key} type="button" className="choice" aria-pressed={c.on} onClick={c.act}>
+                      {c.label}
+                    </button>
+                  ))}
                 </div>
               </div>
-
-              {/* Honeypot: people never see or fill this, bots do */}
-              <div className="hp" aria-hidden="true">
-                <label>
-                  Company
-                  <input name="company" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+            ) : (
+              <>
+                <label className="flow-q" htmlFor={fieldId}>
+                  {step === "name" ? t.qName : step === "email" ? t.qEmail : t.qMessage}
                 </label>
-              </div>
-
-              <div className="flow-actions">
-                <button className="btn" type="submit" disabled={status === "sending"}>
-                  {status === "sending" ? t.sending : last ? (mode === "join" ? t.submitJoin : t.submitEnquiry) : t.next}
-                </button>
-                <button type="button" className="flow-switch" onClick={back}>
-                  {index === 0 ? t.close : t.back}
-                </button>
-              </div>
-
-              {last ? (
-                <p className="consent">
-                  {t.consent} <a href={`/${lang}/privacy/`}>{t.privacy}</a>
-                </p>
+                {step === "message" ? (
+                  <textarea
+                    id={fieldId}
+                    className="textarea"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    aria-invalid={invalid}
+                    aria-describedby={described}
+                  />
+                ) : (
+                  <input
+                    id={fieldId}
+                    className="input"
+                    value={step === "name" ? name : email}
+                    onChange={(e) => (step === "name" ? setName : setEmail)(e.target.value)}
+                    type={step === "email" ? "email" : "text"}
+                    inputMode={step === "email" ? "email" : undefined}
+                    autoComplete={step === "name" ? "name" : "email"}
+                    dir={step === "name" ? undefined : "ltr"}
+                    aria-invalid={invalid}
+                    aria-describedby={described}
+                  />
+                )}
+              </>
+            )}
+            <div aria-live="polite">
+              {error ? (
+                <span className="err" id={errId}>
+                  {error}
+                </span>
               ) : null}
-              <div aria-live="polite">
-                {status === "error" ? (
-                  <p className="err">
-                    <strong>{t.errTitle}</strong> {t.errBody}{" "}
-                    <a href={`mailto:${CONTACT}`} dir="ltr">
-                      {CONTACT}
-                    </a>
-                  </p>
-                ) : null}
-              </div>
-            </form>
+            </div>
+          </div>
+
+          {/* Honeypot: people never see or fill this, bots do */}
+          <div className="hp" aria-hidden="true">
+            <label>
+              Company
+              <input name="company" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+            </label>
+          </div>
+
+          <div className="flow-actions">
+            <button className="btn" type="submit" disabled={status === "sending"}>
+              {status === "sending" ? t.sending : last ? (mode === "join" ? t.submitJoin : t.submitEnquiry) : t.next}
+            </button>
+            {index > 0 ? (
+              <button type="button" className="flow-switch" onClick={back}>
+                {t.back}
+              </button>
+            ) : (
+              <button type="button" className="flow-switch" onClick={() => begin(mode === "join" ? "enquiry" : "join")}>
+                {mode === "join" ? t.startEnquiry : t.start}
+              </button>
+            )}
+          </div>
+
+          {last ? (
+            <p className="consent">
+              {t.consent} <a href={`/${lang}/privacy/`}>{t.privacy}</a>
+            </p>
           ) : null}
-        </div>
-      </dialog>
-    </>
+          <div aria-live="polite">
+            {status === "error" ? (
+              <p className="err">
+                <strong>{t.errTitle}</strong> {t.errBody}{" "}
+                <a href={`mailto:${CONTACT}`} dir="ltr">
+                  {CONTACT}
+                </a>
+              </p>
+            ) : null}
+          </div>
+        </form>
+      )}
+    </div>
   );
 }

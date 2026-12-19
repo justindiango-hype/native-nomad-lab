@@ -121,7 +121,7 @@ export function Header({ lang }: { lang: Locale }) {
     <header className="site-header" data-scrolled={scrolled || open} data-hidden={hidden && !open} data-open={open} data-away={past && !open} inert={past && !open}>
       <div className="wrap bar">
         <a className="brand" href={base} aria-label={t.brand} onClick={() => setOpen(false)}>
-          <span className="mark" role="img" aria-label={t.brand} />
+          <span className="brand-mark" role="img" aria-label={t.brand} />
         </a>
         <nav className="nav" aria-label={t.nav.aria}>
           {links.map(([h, l]) => (

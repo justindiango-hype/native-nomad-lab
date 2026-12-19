@@ -7,7 +7,6 @@ import { Explore, type ExploreItem } from "./explore";
 import { JoinForm } from "./join-form";
 import { HeroBackdrop } from "./hero-backdrop";
 import { SeefMap } from "./seef-map";
-import { LabAccordion } from "./lab-accordion";
 
 const alt = {
   en: {
@@ -130,7 +129,7 @@ export function Ways({ lang }: { lang: Locale }) {
     alt: alt[lang][tileFor[it.key]],
     cta: it.key === "services" ? t.enquire : t.notify,
     prefill: it.key === "services" ? { mode: "enquiry", interest: "services" } : { mode: "join", interest: it.key as InterestKey },
-    anchor: ["courses", "shop", "calendar"].includes(it.key),
+    anchor: it.key !== "lab",
   }));
   return <Explore title={t.title} items={items} />;
 }
@@ -146,67 +145,32 @@ export function Lab({ lang }: { lang: Locale }) {
         </h2>
         <p className="lead">{t.body}</p>
       </div>
-      <LabAccordion items={t.packages} cta={t.cardCta} />
-    </section>
-  );
-}
-
-export function Community({ lang }: { lang: Locale }) {
-  const t = copy[lang].community;
-  const pics: Pic[] = ["gather", "net", "arcade"];
-  return (
-    <section className="section page-dots pearl community" id="community" aria-labelledby="community-title">
-      <HeroBackdrop />
-      <div className="wrap">
-        <h2 id="community-title" data-blur>
-          <Words text={t.title} />
-        </h2>
-        <ul className="strips">
-          {t.items.map((p, i) => (
-            <li key={p.name}>
-              <span className="strip-img">
-                <Pic lang={lang} name={pics[i]} />
-              </span>
-              <h3 dir="auto">{p.name}</h3>
-              <p>{p.text}</p>
-            </li>
-          ))}
-        </ul>
-        <NotifyButton where="community_cta" label={t.cta} prefill={{ mode: "join", interest: "community" }} />
-      </div>
-    </section>
-  );
-}
-
-export function Services({ lang }: { lang: Locale }) {
-  const t = copy[lang].services;
-  return (
-    <section className="section section--dark pearl pearl--dark page-dots services" id="services" aria-labelledby="services-title">
-      <HeroBackdrop tone="charcoal" />
-      <div className="wrap split split--flip">
-        <div>
-          <h2 id="services-title" data-blur>
-          <Words text={t.title} />
-        </h2>
-          <ul className="service-list">
-            {t.items.map((s) => (
-              <li key={s.key}>
-                <h3>{s.name}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="note">{t.note}</p>
-          <NotifyButton
-            where="services_cta"
-            label={t.cta}
-            prefill={{ mode: "enquiry", interest: "services", topic: "bespoke" }}
-          />
-        </div>
-        <figure className="frame dots">
-          <Pic lang={lang} name="services" />
-        </figure>
-      </div>
+      {/* Brief p.7: clean three-column cards with a clear button, as in the Rouge reference */}
+      <ul className="wrap lab-cards">
+        {t.packages.map((p, i) => (
+          <li key={p.name} className="lab-card">
+            <figure className="lab-card-pic">
+              <img
+                src={`/img/${["pkg-jar", "pkg-bike", "pkg-palm"][i]}.jpg`}
+                alt={p.alt}
+                width={900}
+                height={1350}
+                loading="lazy"
+                decoding="async"
+                style={i === 1 ? { objectPosition: "50% 80%" } : undefined}
+              />
+            </figure>
+            <h3>{p.name}</h3>
+            {p.text ? <p>{p.text}</p> : null}
+            <NotifyButton
+              className="btn lab-card-btn"
+              where={`lab_${i}`}
+              label={t.cardCta}
+              prefill={{ mode: "join", interest: "lab" }}
+            />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -220,7 +184,7 @@ export function JoinSection({ lang }: { lang: Locale }) {
         <h2 id="join-title" data-blur>
           <Words text={t.title} />
         </h2>
-        <p className="lead">{t.sub}</p>
+        {t.sub ? <p className="lead">{t.sub}</p> : null}
         <JoinForm lang={lang} />
       </div>
     </section>
@@ -237,7 +201,7 @@ export function Visit({ lang }: { lang: Locale }) {
           <h2 id="visit-title" data-blur>
           <Words text={t.title} />
         </h2>
-          <p className="lead">{t.body}</p>
+          {t.body ? <p className="lead">{t.body}</p> : null}
           <dl className="contacts">
             <div>
               <dt>{t.emailLabel}</dt>

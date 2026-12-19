@@ -66,7 +66,6 @@ export async function handle({ request, env }: Ctx, fetchImpl: typeof fetch = fe
   const kind = b.kind === "enquiry" ? "enquiry" : b.kind === "join" ? "join" : null;
   const name = clean(b.name, 120);
   const email = clean(b.email, 200).toLowerCase();
-  const phone = clean(b.phone, 40);
   const message = clean(b.message, 3000);
   const lang = b.lang === "ar" ? "ar" : "en";
   const pageLang = b.pageLang === "ar" ? "ar" : "en";
@@ -84,7 +83,6 @@ export async function handle({ request, env }: Ctx, fetchImpl: typeof fetch = fe
     kind,
     name,
     email,
-    phone: phone || null,
     topic,
     message: message || null,
     interests,
@@ -109,7 +107,7 @@ export async function handle({ request, env }: Ctx, fetchImpl: typeof fetch = fe
   if (env.RESEND_API_KEY && env.NOTIFY_TO && env.NOTIFY_FROM) {
     const subject = kind === "join" ? `New early-access sign-up: ${name}` : `New enquiry: ${name}`;
     const lines = [
-      `<p><strong>${esc(name)}</strong> &lt;${esc(email)}&gt;${phone ? ` &middot; ${esc(phone)}` : ""}</p>`,
+      `<p><strong>${esc(name)}</strong> &lt;${esc(email)}&gt;</p>`,
       topic ? `<p>Topic: ${esc(topic)}</p>` : "",
       interests.length ? `<p>Interests: ${esc(interests.join(", "))}</p>` : "",
       message ? `<p>${esc(message).replace(/\n/g, "<br>")}</p>` : "",
