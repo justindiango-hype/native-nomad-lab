@@ -1,0 +1,4 @@
+# PREVIEW: keep search engines out until the site is approved and the domain is connected.
+# At launch, replace this file with the one in docs/robots.launch.txt
+User-agent: *
+Disallow: /

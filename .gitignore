@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env*.local
+.DS_Store
+tsconfig.tsbuildinfo
+next-env.d.ts
+.wrangler
+
+# Raw photo and video drop from Google Drive (the site uses the resized copies in public/img)
+assets/

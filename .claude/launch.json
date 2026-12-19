@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "nnl-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "3055", "--directory", "out"],
+      "port": 3055
+    }
+  ]
+}
