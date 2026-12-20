@@ -8,6 +8,7 @@ import { Words } from "@/components/words";
 import { JoinSection, PackageCards, ServiceForms, UpcomingCards } from "@/components/sections";
 import type { FormSetup } from "@/components/join-form";
 import { CheckoutSample, ProductGrid } from "@/components/cart";
+import { withBase } from "@/lib/base";
 
 // Placeholder pages for the full site, and placeholder legal pages. One route serves them all.
 const slugs = [...pageKeys, ...legalKeys] as const;
@@ -39,7 +40,7 @@ function LegalPage({ lang, slug }: { lang: Locale; slug: LegalKey }) {
   const u = pageUi[lang];
   return (
     <div className="wrap doc">
-      <a className="link back back--top" href={`/${lang}/`}>
+      <a className="link back back--top" href={withBase(`/${lang}/`)}>
         {u.back}
       </a>
       <h1>{t.title}</h1>
@@ -100,10 +101,10 @@ function Extra({ lang, slug }: { lang: Locale; slug: PageKey }) {
   if (slug === "book")
     return (
       <div className="placeholder-actions">
-        <a className="btn" href={`/${lang}/courses/`}>
+        <a className="btn" href={withBase(`/${lang}/courses/`)}>
           {u.bookCourse}
         </a>
-        <a className="btn btn--quiet" href={`/${lang}/membership-lab/`}>
+        <a className="btn btn--quiet" href={withBase(`/${lang}/membership-lab/`)}>
           {u.bookLab}
         </a>
       </div>
@@ -145,7 +146,7 @@ export default async function Placeholder({ params }: { params: Promise<{ lang: 
     <section className="section page-dots pearl placeholder" aria-labelledby="page-title">
       <HeroBackdrop lead />
       <div className="wrap placeholder-body">
-        <a className="link back back--top" href={`/${lang}/`}>
+        <a className="link back back--top" href={withBase(`/${lang}/`)}>
           {u.back}
         </a>
         <h1 id="page-title" data-blur-load>

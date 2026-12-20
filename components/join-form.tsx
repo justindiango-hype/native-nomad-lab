@@ -5,6 +5,7 @@ import { copy, type InterestKey, type TopicKey } from "@/content/copy";
 import type { Locale } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 import type { Prefill } from "./notify-button";
+import { withBase } from "@/lib/base";
 
 // Sits in the sign-up section and asks one question at a time.
 // Mailing list: interests → name → email → language. Enquiry: topic → name → email → message.
@@ -20,7 +21,7 @@ const FLOWS: Record<Mode, Step[]> = {
 const INTERESTS: InterestKey[] = ["courses", "lab", "shop", "community", "services", "calendar", "field"];
 const TOPICS: TopicKey[] = ["bespoke", "compounding", "private", "other"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const ENDPOINT = "/api/join";
+const ENDPOINT = withBase("/api/join");
 const CONTACT = "connect@nativenomadlab.com";
 
 // On other pages the form can open already set up: the mailing list with that page's interest
@@ -278,7 +279,7 @@ export function JoinForm({ lang, setup = {} }: { lang: Locale; setup?: FormSetup
 
           {last ? (
             <p className="consent">
-              {t.consent} <a href={`/${lang}/privacy/`}>{t.privacy}</a>
+              {t.consent} <a href={withBase(`/${lang}/privacy/`)}>{t.privacy}</a>
             </p>
           ) : null}
           <div aria-live="polite">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { withBase } from "@/lib/base";
 
 export type Post = { id: string; src: string; href: string; alt: string };
 
@@ -12,7 +13,7 @@ export function InstagramGrid({ saved }: { saved: Post[] }) {
     // Switched on with NEXT_PUBLIC_INSTAGRAM_LIVE=1 once INSTAGRAM_TOKEN is set on Cloudflare
     if (process.env.NEXT_PUBLIC_INSTAGRAM_LIVE !== "1") return;
     let live = true;
-    fetch("/api/instagram")
+    fetch(withBase("/api/instagram"))
       .then((r) => (r.ok ? r.json() : null))
       .then((body: { ok?: boolean; posts?: Post[] } | null) => {
         if (live && body?.ok && body.posts && body.posts.length) setPosts(body.posts);

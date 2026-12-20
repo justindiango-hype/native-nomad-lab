@@ -9,6 +9,7 @@ import { HeroBackdrop } from "./hero-backdrop";
 import { InstagramGrid, type Post } from "./instagram-grid";
 import { legal, pageUi, pages } from "@/content/pages";
 import { SeefMap } from "./seef-map";
+import { withBase } from "@/lib/base";
 
 const alt = {
   en: {
@@ -51,7 +52,7 @@ const file: Record<Pic, [string, number, number]> = {
 };
 const Pic = ({ lang, name, eager }: { lang: Locale; name: Pic; eager?: boolean }) => (
   <img
-    src={`/img/${file[name][0]}.jpg`}
+    src={withBase(`/img/${file[name][0]}.jpg`)}
     width={file[name][1]}
     height={file[name][2]}
     alt={alt[lang][name]}
@@ -86,7 +87,7 @@ export function Hero({ lang }: { lang: Locale }) {
             <Words text={t.sub} />
           </p>
           <div className="hero-actions">
-            <a className="btn" href={`/${lang}/book/`}>
+            <a className="btn" href={withBase(`/${lang}/book/`)}>
               {t.primary}
             </a>
           </div>
@@ -127,10 +128,10 @@ export function Ways({ lang }: { lang: Locale }) {
     key: it.key,
     title: it.title,
     text: it.text,
-    src: `/img/bg-${tileFor[it.key]}.jpg`,
+    src: withBase(`/img/bg-${tileFor[it.key]}.jpg`),
     alt: alt[lang][tileFor[it.key]],
     cta: it.go,
-    href: `/${lang}/${it.href}/`,
+    href: withBase(`/${lang}/${it.href}/`),
     anchor: it.key !== "lab",
   }));
   return <Explore title={t.title} items={items} />;
@@ -145,7 +146,7 @@ export function PackageCards({ lang }: { lang: Locale }) {
         <li key={p.name} className="lab-card">
           <figure className="lab-card-pic">
             <img
-              src={`/img/${["pkg-jar", "pkg-bike", "pkg-palm"][i]}.jpg`}
+              src={withBase(`/img/${["pkg-jar", "pkg-bike", "pkg-palm"][i]}.jpg`)}
               alt={p.alt}
               width={900}
               height={1350}
@@ -172,13 +173,13 @@ export function UpcomingCards({ lang }: { lang: Locale }) {
       {t.items.map((it) => (
         <li key={it.title} className="upcoming-card">
           <figure className="upcoming-pic">
-            <img src={`/img/${it.img}.jpg`} alt={it.alt} width={1600} height={1067} loading="lazy" decoding="async" />
+            <img src={withBase(`/img/${it.img}.jpg`)} alt={it.alt} width={1600} height={1067} loading="lazy" decoding="async" />
           </figure>
           <p className="upcoming-type">
             <span className="upcoming-dot" aria-hidden="true" />
             {it.type}
           </p>
-          <h3>{it.href ? <a className="card-link" href={`/${lang}/${it.href}/`}>{it.title}</a> : it.title}</h3>
+          <h3>{it.href ? <a className="card-link" href={withBase(`/${lang}/${it.href}/`)}>{it.title}</a> : it.title}</h3>
           <p className="upcoming-note">{it.note}</p>
           <dl className="upcoming-meta">
             <dd>{it.date}</dd>
@@ -200,7 +201,7 @@ export function Upcoming({ lang }: { lang: Locale }) {
           <Words text={t.title} />
         </h2>
         <UpcomingCards lang={lang} />
-        <a className="link upcoming-link" href={`/${lang}/calendar/`}>
+        <a className="link upcoming-link" href={withBase(`/${lang}/calendar/`)}>
           {t.cta}
         </a>
       </div>
@@ -211,7 +212,7 @@ export function Upcoming({ lang }: { lang: Locale }) {
 // Brief p.8: an Instagram feed block. Her saved posts show first; the live feed replaces them once connected.
 export function InstagramFeed({ lang }: { lang: Locale }) {
   const t = copy[lang].instagram;
-  const saved: Post[] = t.posts.map((p, i) => ({ id: p.id, src: `/img/ig/post-${i + 1}.jpg`, href: `https://www.instagram.com/p/${p.id}/`, alt: p.alt }));
+  const saved: Post[] = t.posts.map((p, i) => ({ id: p.id, src: withBase(`/img/ig/post-${i + 1}.jpg`), href: `https://www.instagram.com/p/${p.id}/`, alt: p.alt }));
   return (
     <section className="section page-dots pearl instagram" id="instagram" aria-labelledby="instagram-title">
       <HeroBackdrop />
@@ -332,20 +333,20 @@ export function Footer({ lang }: { lang: Locale }) {
           </a>
         </p>
         <nav aria-label={u.footerMore} className="footer-links">
-          <a href={`/${lang}/contact/`}>{p.contact.title}</a>
-          <a href={`/${lang}/private-sessions/`}>{p["private-sessions"].title}</a>
-          <a href={`/${lang}/gift-cards/`}>{p["gift-cards"].title}</a>
-          <a href={`/${lang}/field-experiences/`}>{p["field-experiences"].title}</a>
-          <a href={`/${lang}/account/`}>{p.account.title}</a>
+          <a href={withBase(`/${lang}/contact/`)}>{p.contact.title}</a>
+          <a href={withBase(`/${lang}/private-sessions/`)}>{p["private-sessions"].title}</a>
+          <a href={withBase(`/${lang}/gift-cards/`)}>{p["gift-cards"].title}</a>
+          <a href={withBase(`/${lang}/field-experiences/`)}>{p["field-experiences"].title}</a>
+          <a href={withBase(`/${lang}/account/`)}>{p.account.title}</a>
           <a href="https://www.instagram.com/nativenomad.lab/" target="_blank" rel="noopener">
             Instagram
           </a>
         </nav>
         <nav aria-label={u.footerLegal} className="footer-links">
-          <a href={`/${lang}/privacy/`}>{t.footer.privacy}</a>
-          <a href={`/${lang}/terms/`}>{l.terms.title}</a>
-          <a href={`/${lang}/cancellations/`}>{l.cancellations.title}</a>
-          <a href={`/${lang}/shipping/`}>{l.shipping.title}</a>
+          <a href={withBase(`/${lang}/privacy/`)}>{t.footer.privacy}</a>
+          <a href={withBase(`/${lang}/terms/`)}>{l.terms.title}</a>
+          <a href={withBase(`/${lang}/cancellations/`)}>{l.cancellations.title}</a>
+          <a href={withBase(`/${lang}/shipping/`)}>{l.shipping.title}</a>
         </nav>
         <small>© 2026 {t.footer.rights}</small>
       </div>

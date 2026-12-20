@@ -10,6 +10,7 @@ import { RevealController } from "@/components/reveal";
 import { Footer } from "@/components/sections";
 import { BackToTop } from "@/components/back-to-top";
 import { pageUi } from "@/content/pages";
+import { withBase } from "@/lib/base";
 
 // Website text font (brief p.3: the designer proposes a clean, modern sans with Arabic coverage).
 // Readex Pro: SIL Open Font License, Latin and Arabic in one family, self-hosted at build time.
@@ -78,7 +79,14 @@ export default async function LangLayout({ children, params }: Props) {
   const cfToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 
   return (
-    <html lang={lang} dir={dirOf(lang)} className={readex.variable} suppressHydrationWarning>
+    <html
+      lang={lang}
+      dir={dirOf(lang)}
+      className={readex.variable}
+      // The logo masks in globals.css read these, so they follow the base path too
+      style={{ ["--logotype" as string]: `url(${withBase("/brand/logotype.png")})`, ["--mark" as string]: `url(${withBase("/brand/mark.png")})` }}
+      suppressHydrationWarning
+    >
       <head>
         {process.env.NEXT_PUBLIC_ADOBE_FONTS_KIT ? (
           <link rel="stylesheet" href={`https://use.typekit.net/${process.env.NEXT_PUBLIC_ADOBE_FONTS_KIT}.css`} />

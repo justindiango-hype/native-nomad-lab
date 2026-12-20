@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { copy } from "@/content/copy";
 import { findProduct, formatAED, numLocale, products } from "@/content/shop";
 import type { Locale } from "@/lib/i18n";
+import { withBase } from "@/lib/base";
 
 // A working cart for the demo: items live in this browser (localStorage) until checkout exists.
 type Lines = Record<string, number>;
@@ -153,7 +154,7 @@ export function CartDrawer({ lang }: { lang: Locale }) {
         ) : (
           <div className="cart-empty">
             <p>{t.empty}</p>
-            <a className="link" href={`/${lang}/shop/`} onClick={close}>
+            <a className="link" href={withBase(`/${lang}/shop/`)} onClick={close}>
               {t.browse}
             </a>
           </div>
@@ -165,7 +166,7 @@ export function CartDrawer({ lang }: { lang: Locale }) {
           </p>
           <p className="cart-note">{t.vat}</p>
           {rows.length ? (
-            <a className="btn cart-checkout" href={`/${lang}/checkout/`}>
+            <a className="btn cart-checkout" href={withBase(`/${lang}/checkout/`)}>
               {t.checkout}
             </a>
           ) : null}
@@ -203,7 +204,7 @@ export function CheckoutSample({ lang }: { lang: Locale }) {
     return (
       <div className="cart-empty checkout-empty">
         <p>{t.empty}</p>
-        <a className="link" href={`/${lang}/shop/`}>
+        <a className="link" href={withBase(`/${lang}/shop/`)}>
           {t.browse}
         </a>
       </div>

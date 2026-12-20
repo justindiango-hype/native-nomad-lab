@@ -342,8 +342,8 @@ h3 {
   width: 100%;
   aspect-ratio: 1400 / 90;
   background: currentColor;
-  -webkit-mask: url(/brand/logotype.png) center / contain no-repeat;
-  mask: url(/brand/logotype.png) center / contain no-repeat;
+  -webkit-mask: var(--logotype) center / contain no-repeat;
+  mask: var(--logotype) center / contain no-repeat;
 }
 .brand .logo {
   width: clamp(150px, 16vw, 200px);
@@ -2167,8 +2167,8 @@ main > .section {
   display: block;
   aspect-ratio: 500 / 533;
   background: currentColor;
-  -webkit-mask: url(/brand/mark.png) center / contain no-repeat;
-  mask: url(/brand/mark.png) center / contain no-repeat;
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
 }
 .brand .brand-mark {
   height: clamp(34px, 3vw, 40px);

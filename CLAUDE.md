@@ -57,6 +57,7 @@ We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for 
 - Clean rebuild: `rm -rf .next out && npm run build`.
 - Preview: start `nnl-static` from `.claude/launch.json` (port 3055, serves `out/`). Add `?v=N` to bust the cache.
 - `/api/*` routes are Cloudflare Pages Functions and don't run on the local preview.
+- Preview for Mouza: GitHub Pages at `https://justindiango-hype.github.io/native-nomad-lab/`, built by `.github/workflows/pages.yml` on every push to `main` with `NEXT_PUBLIC_BASE_PATH=/native-nomad-lab`. Root paths in links, images and fetches go through `withBase` (`lib/base.ts`); the logo masks use the `--logotype` and `--mark` variables set in the layout. Forms and the Instagram feed can't work there (no `/api`).
 
 ## Still open (waiting on Mouza)
 

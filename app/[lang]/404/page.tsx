@@ -5,6 +5,7 @@ import { pageUi } from "@/content/pages";
 import { isLocale } from "@/lib/i18n";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { Words } from "@/components/words";
+import { withBase } from "@/lib/base";
 
 // Page not found, in each language. The build copies it to out/en/404.html, out/ar/404.html and
 // out/404.html: Cloudflare Pages serves the nearest 404.html above a missing address.
@@ -27,7 +28,7 @@ export default async function NotFoundPage({ params }: { params: Promise<{ lang:
         </h1>
         <p className="lead">{u.notFoundLead}</p>
         <div className="placeholder-actions">
-          <a className="btn btn--quiet" href={`/${lang}/`}>
+          <a className="btn btn--quiet" href={withBase(`/${lang}/`)}>
             {u.back}
           </a>
         </div>

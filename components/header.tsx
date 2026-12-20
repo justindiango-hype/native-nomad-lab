@@ -6,6 +6,7 @@ import { CartButton, CartDrawer } from "./cart";
 import { copy } from "@/content/copy";
 import { otherLocale, type Locale } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
+import { withBase } from "@/lib/base";
 
 export function Header({ lang }: { lang: Locale }) {
   const t = copy[lang];
@@ -33,7 +34,7 @@ export function Header({ lang }: { lang: Locale }) {
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, [island]);
-  const base = `/${lang}/`;
+  const base = withBase(`/${lang}/`);
 
   useEffect(() => {
     let raf = 0;
@@ -105,7 +106,7 @@ export function Header({ lang }: { lang: Locale }) {
   const langSwitch = (
     <a
       className="lang-switch"
-      href={switchHref}
+      href={withBase(switchHref)}
       hrefLang={other}
       lang={other}
       aria-label={t.lang.switchAria}
