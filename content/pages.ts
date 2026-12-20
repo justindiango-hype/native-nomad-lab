@@ -264,24 +264,24 @@ export const community: Record<Locale, { programmes: Programme[]; nextLabel: str
 };
 
 // Courses (brief p.9): the course formats, each one a card with a Book button. Private sessions are by enquiry.
-type CourseFormat = { key: string; img: string; pic: "courses" | "arcade" | "lab" | "net"; name: string; length?: string; note?: string };
+type CourseFormat = { key: string; img: string; pic: "courses" | "arcade" | "full" | "net"; name: string; length?: string; note?: string };
 export const courses: Record<Locale, { formats: CourseFormat[]; privateTitle: string; privateText: string }> = {
   en: {
     formats: [
-      { key: "intro", img: "bg-courses", pic: "courses", name: "Introduction", length: "60 to 120 minutes", note: "Introduction to Technical Perfumery, in English or in Arabic" },
-      { key: "half", img: "arcade", pic: "arcade", name: "Half-Day Course" },
-      { key: "full", img: "bg-lab", pic: "lab", name: "Full-Day Course" },
-      { key: "series", img: "net", pic: "net", name: "Course Series", length: "Two to four sessions" },
+      { key: "intro", img: "course-intro", pic: "courses", name: "Introduction", length: "60 to 120 minutes", note: "Introduction to Technical Perfumery, in English or in Arabic" },
+      { key: "half", img: "course-half", pic: "arcade", name: "Half-Day Course" },
+      { key: "full", img: "course-full", pic: "full", name: "Full-Day Course" },
+      { key: "series", img: "course-series", pic: "net", name: "Course Series", length: "Two to four sessions" },
     ],
     privateTitle: "Private Sessions",
     privateText: "By enquiry.",
   },
   ar: {
     formats: [
-      { key: "intro", img: "bg-courses", pic: "courses", name: "مقدمة", length: "من ٦٠ إلى ١٢٠ دقيقة", note: "مقدمة في صناعة العطور التقنية، بالإنجليزية أو بالعربية" },
-      { key: "half", img: "arcade", pic: "arcade", name: "دورة نصف يوم" },
-      { key: "full", img: "bg-lab", pic: "lab", name: "دورة يوم كامل" },
-      { key: "series", img: "net", pic: "net", name: "سلسلة جلسات", length: "من جلستين إلى أربع جلسات" },
+      { key: "intro", img: "course-intro", pic: "courses", name: "مقدمة", length: "من ٦٠ إلى ١٢٠ دقيقة", note: "مقدمة في صناعة العطور التقنية، بالإنجليزية أو بالعربية" },
+      { key: "half", img: "course-half", pic: "arcade", name: "دورة نصف يوم" },
+      { key: "full", img: "course-full", pic: "full", name: "دورة يوم كامل" },
+      { key: "series", img: "course-series", pic: "net", name: "سلسلة جلسات", length: "من جلستين إلى أربع جلسات" },
     ],
     privateTitle: "الجلسات الخاصة",
     privateText: "عبر الاستفسار.",

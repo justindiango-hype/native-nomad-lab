@@ -15,41 +15,44 @@ import { withBase } from "@/lib/base";
 const alt = {
   en: {
     door: "A carved wooden door under a scalloped arch in Al Seef",
-    weave: "A palm leaf shadow across woven palm",
-    courses: "A stone doorway leading into a shaded passage",
+    weave: "Bowls of resin, citrus peel and wood chips beside a vial",
+    courses: "A teaching table set with vials, blotter strips and notebooks",
     lab: "A perfumery studio with four workstations along a wooden bench",
-    shop: "A lantern-lit alley ending at a shopfront of paintings and objects",
-    gather: "A lane in Al Seef with string lights overhead",
-    services: "Carved wooden doors with an iron latch",
-    calendar: "A wind tower against the sky",
-    net: "Rope netting over still water",
-    arcade: "A colonnade with a carved wooden door at its end",
+    full: "A bench of vials, used blotter strips and a finished bottle",
+    shop: "A small amber bottle on a stone ledge",
+    gather: "A perfume bottle, an open sketchbook, a clay pot and a roll of fabric on a table",
+    services: "Glass beakers and vials of perfume concentrate on a ledge",
+    calendar: "Perfume bottles and blotter strips spaced along a stone plinth",
+    net: "Four small bottles in a row, each a shade deeper",
+    arcade: "A workbench with a scale, beakers and a pipette on linen",
   },
   ar: {
     door: "باب خشبي منحوت تحت قوس مزخرف في السيف",
-    weave: "ظل سعفة نخيل على سعف منسوج",
-    courses: "مدخل حجري يؤدي إلى ممر ظليل",
+    weave: "أوعية فيها راتنج وقشر حمضيات ورقائق خشب بجانب قارورة",
+    courses: "طاولة تعليم عليها قوارير وشرائط اختبار ودفاتر",
     lab: "استوديو عطور فيه أربع محطات عمل على طاولة خشبية",
-    shop: "زقاق تضيئه الفوانيس ينتهي بواجهة متجر فيها لوحات وقطع",
-    gather: "زقاق في السيف تتدلى فوقه أضواء",
-    services: "أبواب خشبية منحوتة بمزلاج حديدي",
-    calendar: "برجيل أمام السماء",
-    net: "شبكة حبال فوق ماء هادئ",
-    arcade: "رواق أعمدة ينتهي بباب خشبي منحوت",
+    full: "طاولة عليها قوارير وشرائط اختبار مستعملة وزجاجة مكتملة",
+    shop: "زجاجة كهرمانية صغيرة على حافة حجرية",
+    gather: "زجاجة عطر ودفتر رسم مفتوح وإناء فخاري ولفة قماش على طاولة",
+    services: "أكواب وقوارير زجاجية فيها مركّزات عطرية على حافة",
+    calendar: "زجاجات عطر وشرائط اختبار على قاعدة حجرية طويلة",
+    net: "أربع زجاجات صغيرة في صف، كل واحدة أغمق قليلًا من التي قبلها",
+    arcade: "طاولة عمل عليها ميزان وأكواب وماصة على قماش كتان",
   },
 } as const;
 type Pic = keyof (typeof alt)["en"];
 const file: Record<Pic, [string, number, number]> = {
   door: ["hero-door", 900, 1600],
-  weave: ["weave", 900, 1600],
-  courses: ["courses", 1066, 1600],
+  weave: ["lab-materials", 1080, 1350],
+  courses: ["course-intro", 1080, 1350],
   lab: ["lab-studio", 1080, 1350],
-  shop: ["shop", 1066, 1600],
-  gather: ["gather", 900, 1600],
-  services: ["services", 1066, 1600],
-  calendar: ["calendar", 900, 1600],
-  net: ["net", 1066, 1600],
-  arcade: ["arcade", 900, 1600],
+  shop: ["shop/amber", 1080, 1350],
+  gather: ["community-between-notes", 1080, 1350],
+  services: ["service-compounding", 1080, 1350],
+  calendar: ["event-exhibition", 1080, 1350],
+  net: ["course-series", 1080, 1350],
+  full: ["course-full", 1080, 1350],
+  arcade: ["course-half", 1080, 1350],
 };
 const Pic = ({ lang, name, eager }: { lang: Locale; name: Pic; eager?: boolean }) => (
   <img
@@ -128,7 +131,7 @@ export function Ways({ lang }: { lang: Locale }) {
     key: it.key,
     title: it.title,
     text: it.text,
-    src: withBase(tileFor[it.key] === "lab" ? "/img/lab-studio.jpg" : `/img/bg-${tileFor[it.key]}.jpg`),
+    src: withBase(`/img/${file[tileFor[it.key]][0]}.jpg`),
     alt: alt[lang][tileFor[it.key]],
     cta: it.go,
     href: withBase(`/${lang}/${it.href}/`),
@@ -146,7 +149,7 @@ export function PackageCards({ lang }: { lang: Locale }) {
         <li key={p.name} className="lab-card">
           <figure className="lab-card-pic">
             <img
-              src={withBase(`/img/${["pkg-jar", "pkg-nomad", "pkg-daypass"][i]}.jpg`)}
+              src={withBase(`/img/${["lab-studio", "pkg-nomad", "pkg-daypass"][i]}.jpg`)}
               alt={p.alt}
               width={900}
               height={1350}
