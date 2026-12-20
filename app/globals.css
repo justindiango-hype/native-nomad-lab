@@ -3676,3 +3676,93 @@ main .product-card .product-pic {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* Calendar rows: the event's name in a heavier weight, and its note and place on one line */
+.cal-what h3 {
+  font-weight: 500;
+}
+.cal-what p:not(.upcoming-type) {
+  max-width: none;
+}
+@media (min-width: 640px) {
+  .cal-what p:not(.upcoming-type) {
+    white-space: nowrap;
+  }
+}
+
+/* Services: two photo cards side by side from tablet up */
+@media (min-width: 760px) {
+  .lab-cards.service-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 880px;
+  }
+}
+
+/* Course names in the same heavier weight as the calendar's event names */
+.course-card h3 {
+  font-weight: 500;
+}
+/* the actions column keeps one width, so every row's words start at the same place with or without Book */
+@media (min-width: 900px) {
+  .cal-entry {
+    grid-template-columns: minmax(150px, 0.6fr) minmax(0, 1.6fr) 230px;
+  }
+  .cal-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* ── Card titles clearly larger than the words under them ──
+   Each kind of card sizes its titles from its own longest name, so short names are not
+   shrunk to fit the longest title elsewhere. Words under titles share one small size. */
+main :is(.lab-card p, .upcoming-note, .course-length, .cal-what p:not(.upcoming-type), .cal-entry .cal-when) {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+main :lang(ar) :is(.lab-card p, .upcoming-note, .course-length, .cal-what p:not(.upcoming-type), .cal-entry .cal-when),
+:lang(ar) main :is(.lab-card p, .upcoming-note, .course-length, .cal-what p:not(.upcoming-type), .cal-entry .cal-when) {
+  font-size: 0.95rem;
+}
+main .product-card .product-price {
+  font-size: 0.95rem;
+}
+main ul.course-cards li.lab-card h3 {
+  font-size: min(1.5rem, calc(100cqi / 9.6));
+}
+main ul.lab-cards:not(.course-cards, .programme-cards, .service-cards) li.lab-card h3 {
+  font-size: min(1.5rem, calc(100cqi / 12));
+}
+main ul.programme-cards li.lab-card h3 {
+  font-size: min(1.5rem, calc(100cqi / 10.6));
+}
+main ul.service-cards li.lab-card h3 {
+  font-size: min(1.5rem, calc(100cqi / 10));
+}
+main ul.product-grid li.product-card .product-name {
+  font-size: min(1.5rem, calc(100cqi / 9));
+}
+:lang(ar) main ul.course-cards li.lab-card h3 {
+  font-size: min(1.6rem, calc(100cqi / 7.8));
+}
+:lang(ar) main ul.lab-cards:not(.course-cards, .programme-cards, .service-cards) li.lab-card h3 {
+  font-size: min(1.6rem, calc(100cqi / 9.8));
+}
+:lang(ar) main ul.programme-cards li.lab-card h3 {
+  font-size: min(1.6rem, calc(100cqi / 10.2));
+}
+:lang(ar) main ul.service-cards li.lab-card h3 {
+  font-size: min(1.6rem, calc(100cqi / 8.2));
+}
+:lang(ar) main ul.product-grid li.product-card .product-name {
+  font-size: min(1.6rem, calc(100cqi / 7.3));
+}
+/* Coming up names are events, so they take the same heavier weight as the calendar's */
+main .upcoming-card h3 {
+  font-weight: 500;
+}
+main .product-card :is(dt, dd, .product-price, .product-stock) {
+  font-size: 0.85rem;
+}
+:lang(ar) main .product-card :is(dt, dd, .product-price, .product-stock) {
+  font-size: 0.95rem;
+}

@@ -65,6 +65,26 @@ function Extra({ lang, slug }: { lang: Locale; slug: PageKey }) {
   if (slug === "calendar") return <CalendarView lang={lang} />;
   if (slug === "community") return <ProgrammeCards lang={lang} />;
   if (slug === "shop") return <ProductGrid lang={lang} />;
+  // Services: one photo card per service, each with an orange Enquire that opens the form below with that service chosen
+  if (slug === "services")
+    return (
+      <ul className="lab-cards service-cards">
+        {(p.items ?? []).map((it) => (
+          <li key={it.name} className="lab-card">
+            {it.img ? (
+              <figure className="lab-card-pic">
+                <img src={withBase(`/img/${it.img}.jpg`)} alt={it.alt ?? ""} width={1080} height={1350} loading="lazy" decoding="async" />
+              </figure>
+            ) : null}
+            <h3>{it.name}</h3>
+            <p>{it.text}</p>
+            {it.topic ? (
+              <NotifyButton className="btn lab-card-btn item-enquire" where={`service_${it.topic}`} label={u.enquire} prefill={{ mode: "enquiry", topic: it.topic }} />
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    );
   if (p.items)
     return (
       <ul className="placeholder-items">

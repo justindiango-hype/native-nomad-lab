@@ -92,7 +92,7 @@ const en = {
   lab: {
     packages: [
       { name: "Unlimited", text: "", alt: "A clay jar against a limewashed wall" },
-      { name: "Nomad", text: "A few hours", alt: "A bicycle leaning on a sand-coloured wall" },
+      { name: "Nomad (A few hours)", text: "", alt: "A bicycle leaning on a sand-coloured wall" },
       { name: "Day Pass", text: "", alt: "A palm tree against a limewashed wall in daylight" },
     ],
     cardCta: "Book",
@@ -307,7 +307,7 @@ const ar: Copy = {
   lab: {
     packages: [
       { name: "غير محدودة", text: "", alt: "جرّة فخارية أمام جدار مطلي بالجير" },
-      { name: "نوماد", text: "بضع ساعات", alt: "دراجة مستندة إلى جدار بلون الرمل" },
+      { name: "نوماد (بضع ساعات)", text: "", alt: "دراجة مستندة إلى جدار بلون الرمل" },
       { name: "تذكرة يوم", text: "", alt: "نخلة أمام جدار مطلي بالجير في ضوء النهار" },
     ],
     cardCta: "احجز",

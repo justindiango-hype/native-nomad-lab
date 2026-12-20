@@ -23,7 +23,7 @@ export type PageKey = (typeof pageKeys)[number];
 export const legalKeys = ["terms", "cancellations", "shipping"] as const;
 export type LegalKey = (typeof legalKeys)[number];
 
-type Item = { name: string; text: string; topic?: TopicKey };
+type Item = { name: string; text: string; topic?: TopicKey; img?: string; alt?: string };
 type Page = { title: string; lead: string; items?: Item[] };
 
 const en: Record<PageKey, Page> = {
@@ -52,8 +52,8 @@ const en: Record<PageKey, Page> = {
     title: "Services",
     lead: "By enquiry. No public fragrance releases.",
     items: [
-      { name: "Compounding", text: "For independent perfumers.", topic: "compounding" },
-      { name: "Bespoke Creation", text: "Fragrances composed from scratch, never from a fragrance library.", topic: "bespoke" },
+      { name: "Compounding", text: "For independent perfumers.", topic: "compounding", img: "service-compounding", alt: "Small glass beakers and vials of perfume concentrate on a limewashed ledge" },
+      { name: "Bespoke Creation", text: "Fragrances composed from scratch, never from a fragrance library.", topic: "bespoke", img: "service-bespoke", alt: "A clear glass perfume bottle and a blotter strip on a limewashed ledge" },
     ],
   },
   calendar: {
@@ -120,8 +120,8 @@ const ar: Record<PageKey, Page> = {
     title: "الخدمات",
     lead: "عبر الاستفسار. لا نطرح عطورًا للجمهور.",
     items: [
-      { name: "تركيب العطور", text: "لصانعي العطور المستقلين.", topic: "compounding" },
-      { name: "ابتكار عطر خاص", text: "عطور تُؤلَّف من الصفر، لا من مكتبة عطور جاهزة.", topic: "bespoke" },
+      { name: "تركيب العطور", text: "لصانعي العطور المستقلين.", topic: "compounding", img: "service-compounding", alt: "أكواب وقوارير زجاجية صغيرة فيها مركّزات عطرية على حافة مطلية بالجير" },
+      { name: "ابتكار عطر خاص", text: "عطور تُؤلَّف من الصفر، لا من مكتبة عطور جاهزة.", topic: "bespoke", img: "service-bespoke", alt: "زجاجة عطر شفافة وشريط اختبار على حافة مطلية بالجير" },
     ],
   },
   calendar: {
