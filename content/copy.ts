@@ -147,9 +147,9 @@ const en = {
     title: "Coming up",
     cta: "See the calendar",
     items: [
-      { type: "Course", href: "courses", title: "Introduction to technical perfumery", note: "In English", date: "28 March 2027, 6 PM", place: "The Lab, Al Seef", img: "bg-courses", alt: "A stone doorway leading into a shaded passage" },
+      { type: "Course", href: "courses", title: "Introduction to Technical Perfumery", note: "In English", date: "28 March 2027, 6 PM", place: "The Lab, Al Seef", img: "bg-courses", alt: "A stone doorway leading into a shaded passage" },
       { type: "Community", href: "community", title: "Nose to Nose Club", note: "Intimate and approachable", date: "3 April 2027, 7 PM", place: "The Lab, Al Seef", img: "bg-gather", alt: "A lane in Al Seef with string lights overhead" },
-      { type: "Exhibition", href: "", title: "Fragrance exhibition", note: "Regional", date: "15 to 17 April 2027", place: "Dubai", img: "bg-calendar", alt: "A wind tower against the sky" },
+      { type: "Exhibition", href: "", title: "Fragrance Exhibition", note: "Regional", date: "15 to 17 April 2027", place: "Dubai", img: "bg-calendar", alt: "A wind tower against the sky" },
     ],
   },
   instagram: {

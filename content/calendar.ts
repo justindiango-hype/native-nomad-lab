@@ -25,9 +25,9 @@ const base: Base[] = [
 
 const words: Record<Locale, Record<string, Pick<Entry, "title" | "note" | "when" | "place">>> = {
   en: {
-    "intro-tech-en": { title: "Introduction to technical perfumery", note: "In English", when: "28 March 2027, 6 PM", place: "The Lab, Al Seef" },
+    "intro-tech-en": { title: "Introduction to Technical Perfumery", note: "In English", when: "28 March 2027, 6 PM", place: "The Lab, Al Seef" },
     "nose-to-nose": { title: "Nose to Nose Club", note: "Intimate and approachable", when: "3 April 2027, 7 PM", place: "The Lab, Al Seef" },
-    "fragrance-exhibition": { title: "Fragrance exhibition", note: "Regional", when: "15 to 17 April 2027", place: "Dubai" },
+    "fragrance-exhibition": { title: "Fragrance Exhibition", note: "Regional", when: "15 to 17 April 2027", place: "Dubai" },
   },
   ar: {
     "intro-tech-en": { title: "مقدمة في صناعة العطور التقنية", note: "بالإنجليزية", when: "٢٨ مارس ٢٠٢٧، ٦ مساءً", place: "المختبر، السيف" },

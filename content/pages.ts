@@ -53,7 +53,7 @@ const en: Record<PageKey, Page> = {
     lead: "By enquiry. No public fragrance releases.",
     items: [
       { name: "Compounding", text: "For independent perfumers.", topic: "compounding" },
-      { name: "Bespoke creation", text: "Fragrances composed from scratch, never from a fragrance library.", topic: "bespoke" },
+      { name: "Bespoke Creation", text: "Fragrances composed from scratch, never from a fragrance library.", topic: "bespoke" },
     ],
   },
   calendar: {
@@ -268,12 +268,12 @@ type CourseFormat = { key: string; img: string; pic: "courses" | "arcade" | "lab
 export const courses: Record<Locale, { formats: CourseFormat[]; privateTitle: string; privateText: string }> = {
   en: {
     formats: [
-      { key: "intro", img: "bg-courses", pic: "courses", name: "Introduction", length: "60 to 120 minutes", note: "Introduction to technical perfumery, in English or in Arabic" },
-      { key: "half", img: "arcade", pic: "arcade", name: "Half-day course" },
-      { key: "full", img: "bg-lab", pic: "lab", name: "Full-day course" },
-      { key: "series", img: "net", pic: "net", name: "Course series", length: "Two to four sessions" },
+      { key: "intro", img: "bg-courses", pic: "courses", name: "Introduction", length: "60 to 120 minutes", note: "Introduction to Technical Perfumery, in English or in Arabic" },
+      { key: "half", img: "arcade", pic: "arcade", name: "Half-Day Course" },
+      { key: "full", img: "bg-lab", pic: "lab", name: "Full-Day Course" },
+      { key: "series", img: "net", pic: "net", name: "Course Series", length: "Two to four sessions" },
     ],
-    privateTitle: "Private sessions",
+    privateTitle: "Private Sessions",
     privateText: "By enquiry.",
   },
   ar: {

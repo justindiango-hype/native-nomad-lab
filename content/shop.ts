@@ -32,12 +32,12 @@ const base: Base[] = [
 type Words = { name: string; kind: string; sizes: string[]; alt: string; odour?: string; origin?: string };
 const words: Record<Locale, Record<string, Words>> = {
   en: {
-    bergamot: { name: "Bergamot oil", alt: "A small amber bottle with an aluminium cap on a limewashed ledge", kind: "Natural", sizes: ["10 ml", "30 ml"], odour: "Fresh, bright citrus", origin: "Italy" },
+    bergamot: { name: "Bergamot Oil", alt: "A small amber bottle with an aluminium cap on a limewashed ledge", kind: "Natural", sizes: ["10 ml", "30 ml"], odour: "Fresh, bright citrus", origin: "Italy" },
     "iso-e-super": { name: "Iso E Super", alt: "A small clear glass jar with an aluminium cap on a limewashed ledge", kind: "Synthetic", sizes: ["25 g", "100 g"], odour: "Soft, woody, velvety" },
-    blotters: { name: "Blotter strips", alt: "White perfume blotter strips on a limewashed ledge", kind: "Tool", sizes: ["Pack of 100"] },
-    pipettes: { name: "Glass pipettes", alt: "Three glass pipettes lying side by side on a stone surface", kind: "Tool", sizes: ["Pack of 10"] },
-    amber: { name: "Amber bottle", alt: "Two amber glass bottles on a stone surface", kind: "Bottle", sizes: ["30 ml", "50 ml"] },
-    tote: { name: "Lab tote", alt: "A natural cotton tote hanging on a limewashed wall", kind: "Accessory", sizes: ["Natural cotton"] },
+    blotters: { name: "Blotter Strips", alt: "White perfume blotter strips on a limewashed ledge", kind: "Tool", sizes: ["Pack of 100"] },
+    pipettes: { name: "Glass Pipettes", alt: "Three glass pipettes lying side by side on a stone surface", kind: "Tool", sizes: ["Pack of 10"] },
+    amber: { name: "Amber Bottle", alt: "Two amber glass bottles on a stone surface", kind: "Bottle", sizes: ["30 ml", "50 ml"] },
+    tote: { name: "Lab Tote", alt: "A natural cotton tote hanging on a limewashed wall", kind: "Accessory", sizes: ["Natural cotton"] },
   },
   ar: {
     bergamot: { name: "زيت البرغموت", alt: "زجاجة كهرمانية صغيرة بغطاء من الألمنيوم على حافة مطلية بالجير", kind: "طبيعية", sizes: ["١٠ مل", "٣٠ مل"], odour: "حمضي منعش ومشرق", origin: "إيطاليا" },
