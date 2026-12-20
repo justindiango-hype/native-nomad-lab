@@ -1,42 +1,78 @@
 // Sample shop products (brief p.9: raw materials, ingredients, tools, bottles and accessories).
-// Placeholder names and prices for the demo: replace with Mouza's real products and prices.
+// Placeholder names, sizes, prices and stock for the demo: replace with Mouza's real products.
+// Each size is its own cart line, so the cart and checkout need nothing else to know about sizes.
 import type { Locale } from "@/lib/i18n";
 
-export type Product = { id: string; price: number; name: string; detail: string; kind: string };
+export type Category = "raw" | "tools" | "bottles" | "accessories";
+export type Variant = { id: string; price: number; size: string };
+export type ShopItem = {
+  key: string;
+  category: Category;
+  name: string;
+  kind: string;
+  odour?: string;
+  origin?: string;
+  variants: Variant[];
+};
+// A cart line: one size of one product
+export type Product = { id: string; price: number; name: string; detail: string };
 
-const base = [
-  { id: "bergamot", price: 95 },
-  { id: "iso-e-super", price: 60 },
-  { id: "blotters", price: 30 },
-  { id: "pipettes", price: 25 },
-  { id: "amber-30", price: 18 },
-  { id: "tote", price: 75 },
-] as const;
+type Base = { key: string; category: Category; variants: { id: string; price: number }[] };
+const base: Base[] = [
+  { key: "bergamot", category: "raw", variants: [{ id: "bergamot", price: 95 }, { id: "bergamot-30", price: 240 }] },
+  { key: "iso-e-super", category: "raw", variants: [{ id: "iso-e-super", price: 60 }, { id: "iso-e-super-100", price: 190 }] },
+  { key: "blotters", category: "tools", variants: [{ id: "blotters", price: 30 }] },
+  { key: "pipettes", category: "tools", variants: [{ id: "pipettes", price: 25 }] },
+  { key: "amber", category: "bottles", variants: [{ id: "amber-30", price: 18 }, { id: "amber-50", price: 24 }] },
+  { key: "tote", category: "accessories", variants: [{ id: "tote", price: 75 }] },
+];
 
-const words: Record<Locale, Record<(typeof base)[number]["id"], [string, string, string]>> = {
+type Words = { name: string; kind: string; sizes: string[]; odour?: string; origin?: string };
+const words: Record<Locale, Record<string, Words>> = {
   en: {
-    bergamot: ["Bergamot oil", "10 ml", "Natural raw material"],
-    "iso-e-super": ["Iso E Super", "25 g", "Synthetic raw material"],
-    blotters: ["Blotter strips", "Pack of 100", "Tool"],
-    pipettes: ["Glass pipettes", "Pack of 10", "Tool"],
-    "amber-30": ["Amber bottle", "30 ml", "Bottle"],
-    tote: ["Lab tote", "Natural cotton", "Accessory"],
+    bergamot: { name: "Bergamot oil", kind: "Natural", sizes: ["10 ml", "30 ml"], odour: "Fresh, bright citrus", origin: "Italy" },
+    "iso-e-super": { name: "Iso E Super", kind: "Synthetic", sizes: ["25 g", "100 g"], odour: "Soft, woody, velvety" },
+    blotters: { name: "Blotter strips", kind: "Tool", sizes: ["Pack of 100"] },
+    pipettes: { name: "Glass pipettes", kind: "Tool", sizes: ["Pack of 10"] },
+    amber: { name: "Amber bottle", kind: "Bottle", sizes: ["30 ml", "50 ml"] },
+    tote: { name: "Lab tote", kind: "Accessory", sizes: ["Natural cotton"] },
   },
   ar: {
-    bergamot: ["زيت البرغموت", "١٠ مل", "مادة خام طبيعية"],
-    "iso-e-super": ["Iso E Super", "٢٥ غ", "مادة خام صناعية"],
-    blotters: ["شرائط اختبار العطر", "عبوة من ١٠٠", "أداة"],
-    pipettes: ["ماصّات زجاجية", "عبوة من ١٠", "أداة"],
-    "amber-30": ["زجاجة كهرمانية", "٣٠ مل", "زجاجة"],
-    tote: ["حقيبة المختبر", "قطن طبيعي", "إكسسوار"],
+    bergamot: { name: "زيت البرغموت", kind: "طبيعية", sizes: ["١٠ مل", "٣٠ مل"], odour: "حمضي منعش ومشرق", origin: "إيطاليا" },
+    "iso-e-super": { name: "Iso E Super", kind: "صناعية", sizes: ["٢٥ غ", "١٠٠ غ"], odour: "خشبي ناعم ومخملي" },
+    blotters: { name: "شرائط اختبار العطر", kind: "أداة", sizes: ["عبوة من ١٠٠"] },
+    pipettes: { name: "ماصّات زجاجية", kind: "أداة", sizes: ["عبوة من ١٠"] },
+    amber: { name: "زجاجة كهرمانية", kind: "زجاجة", sizes: ["٣٠ مل", "٥٠ مل"] },
+    tote: { name: "حقيبة المختبر", kind: "إكسسوار", sizes: ["قطن طبيعي"] },
   },
 };
 
-export const products = (lang: Locale): Product[] =>
-  base.map((p) => {
-    const [name, detail, kind] = words[lang][p.id];
-    return { ...p, name, detail, kind };
+export const categories: Record<Locale, Record<"all" | Category, string>> = {
+  en: { all: "All", raw: "Raw materials", tools: "Tools", bottles: "Bottles", accessories: "Accessories" },
+  ar: { all: "الكل", raw: "المواد الخام", tools: "الأدوات", bottles: "الزجاجات", accessories: "الإكسسوارات" },
+};
+
+export const shopUi = {
+  en: { search: "Search the shop", odour: "Odour", origin: "Origin", size: "Size", inStock: "In stock", none: "Nothing matches your search." },
+  ar: { search: "ابحث في المتجر", odour: "الرائحة", origin: "المنشأ", size: "الحجم", inStock: "متوفر", none: "لا توجد نتائج لبحثك." },
+} as const;
+
+export const shopItems = (lang: Locale): ShopItem[] =>
+  base.map((b) => {
+    const w = words[lang][b.key];
+    return {
+      key: b.key,
+      category: b.category,
+      name: w.name,
+      kind: w.kind,
+      odour: w.odour,
+      origin: w.origin,
+      variants: b.variants.map((v, i) => ({ ...v, size: w.sizes[i] })),
+    };
   });
+
+export const products = (lang: Locale): Product[] =>
+  shopItems(lang).flatMap((it) => it.variants.map((v) => ({ id: v.id, price: v.price, name: it.name, detail: v.size })));
 
 export const findProduct = (lang: Locale, id: string) => products(lang).find((p) => p.id === id);
 

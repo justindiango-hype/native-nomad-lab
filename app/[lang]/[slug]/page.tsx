@@ -5,10 +5,12 @@ import { legal, legalKeys, pageKeys, pageUi, pages, type LegalKey, type PageKey 
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { Words } from "@/components/words";
-import { JoinSection, PackageCards, ServiceForms, UpcomingCards } from "@/components/sections";
+import { AboutPage, CourseCards, JoinSection, PackageCards, UpcomingCards } from "@/components/sections";
+import { NotifyButton } from "@/components/notify-button";
 import type { FormSetup } from "@/components/join-form";
 import { CheckoutSample, ProductGrid } from "@/components/cart";
 import { withBase } from "@/lib/base";
+import { BackHome } from "@/components/back-home";
 
 // Placeholder pages for the full site, and placeholder legal pages. One route serves them all.
 const slugs = [...pageKeys, ...legalKeys] as const;
@@ -40,9 +42,7 @@ function LegalPage({ lang, slug }: { lang: Locale; slug: LegalKey }) {
   const u = pageUi[lang];
   return (
     <div className="wrap doc">
-      <a className="link back back--top" href={withBase(`/${lang}/`)}>
-        {u.back}
-      </a>
+      <BackHome lang={lang} />
       <h1>{t.title}</h1>
       <p className="updated label">{u.updated}</p>
       {t.sections.map(([h, text]) => (
@@ -59,6 +59,7 @@ function Extra({ lang, slug }: { lang: Locale; slug: PageKey }) {
   const p = pages[lang][slug];
   const u = pageUi[lang];
   const v = copy[lang].visit;
+  if (slug === "courses") return <CourseCards lang={lang} />;
   if (slug === "membership-lab") return <PackageCards lang={lang} />;
   if (slug === "calendar") return <UpcomingCards lang={lang} />;
   if (slug === "shop") return <ProductGrid lang={lang} />;
@@ -69,6 +70,10 @@ function Extra({ lang, slug }: { lang: Locale; slug: PageKey }) {
           <li key={it.name}>
             <h2 dir="auto">{it.name}</h2>
             <p>{it.text}</p>
+            {/* Services: each block opens the one enquiry form below with its service chosen */}
+            {it.topic ? (
+              <NotifyButton className="btn btn--quiet btn--sm item-enquire" where={`service_${it.topic}`} label={u.enquire} prefill={{ mode: "enquiry", topic: it.topic }} />
+            ) : null}
           </li>
         ))}
       </ul>
@@ -128,8 +133,8 @@ const forms: Partial<Record<PageKey, FormSetup>> = {
 
 function NextStep({ lang, slug }: { lang: Locale; slug: PageKey }) {
   if (slug === "services") {
-    const services = (pages[lang].services.items ?? []).flatMap((it) => (it.topic ? [{ name: it.name, topic: it.topic }] : []));
-    return <ServiceForms lang={lang} services={services} />;
+    const topics = (pages[lang].services.items ?? []).flatMap((it) => (it.topic ? [it.topic] : []));
+    return <JoinSection lang={lang} setup={{ mode: "enquiry", only: true, topics }} />;
   }
   const setup = forms[slug];
   return setup ? <JoinSection lang={lang} setup={setup} /> : null;
@@ -139,6 +144,13 @@ export default async function Placeholder({ params }: { params: Promise<{ lang: 
   const { lang, slug } = await params;
   if (!isLocale(lang) || !isSlug(slug)) notFound();
   if (isLegal(slug)) return <LegalPage lang={lang} slug={slug} />;
+  if (slug === "about")
+    return (
+      <>
+        <AboutPage lang={lang} />
+        <JoinSection lang={lang} />
+      </>
+    );
   const p = pages[lang][slug];
   const u = pageUi[lang];
   return (
@@ -146,9 +158,7 @@ export default async function Placeholder({ params }: { params: Promise<{ lang: 
     <section className="section pearl placeholder" aria-labelledby="page-title">
       <HeroBackdrop lead />
       <div className="wrap placeholder-body">
-        <a className="link back back--top" href={withBase(`/${lang}/`)}>
-          {u.back}
-        </a>
+        <BackHome lang={lang} />
         <h1 id="page-title" data-blur-load>
           <Words text={p.title} />
         </h1>

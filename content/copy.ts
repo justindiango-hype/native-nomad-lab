@@ -199,7 +199,6 @@ const en = {
   privacyPage: {
     title: "Privacy",
     updated: "Last updated: December 2026",
-    back: "Back to the homepage",
     sections: [
       {
         h: "What we collect",
@@ -417,7 +416,6 @@ const ar: Copy = {
   privacyPage: {
     title: "الخصوصية",
     updated: "آخر تحديث: ديسمبر ٢٠٢٦",
-    back: "العودة إلى الرئيسية",
     sections: [
       {
         h: "ما الذي نجمعه",

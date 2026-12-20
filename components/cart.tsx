@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { copy } from "@/content/copy";
-import { findProduct, formatAED, numLocale, products } from "@/content/shop";
+import { categories, findProduct, formatAED, numLocale, shopItems, shopUi, type Category, type ShopItem } from "@/content/shop";
 import type { Locale } from "@/lib/i18n";
 import { withBase } from "@/lib/base";
 
@@ -176,19 +176,100 @@ export function CartDrawer({ lang }: { lang: Locale }) {
   );
 }
 
+// Brief p.9, Online store: categories and search, then one card per product with its size options,
+// stock, and the odour, origin and natural-or-synthetic fields. With JavaScript off every product shows.
 export function ProductGrid({ lang }: { lang: Locale }) {
+  const t = shopUi[lang];
+  const cats = categories[lang];
+  const items = shopItems(lang);
+  const [cat, setCat] = useState<"all" | Category>("all");
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLocaleLowerCase(lang);
+  const shown = items.filter(
+    (it) =>
+      (cat === "all" || it.category === cat) &&
+      (!q || [it.name, it.kind, it.odour ?? "", it.origin ?? ""].some((f) => f.toLocaleLowerCase(lang).includes(q))),
+  );
   return (
-    <ul className="product-grid">
-      {products(lang).map((p) => (
-        <li key={p.id} className="product-card">
-          <p className="product-kind">{p.kind}</p>
-          <h2 className="product-name">{p.name}</h2>
-          <p className="product-detail">{p.detail}</p>
-          <p className="product-price">{formatAED(lang, p.price)}</p>
-          <AddToCart lang={lang} id={p.id} />
-        </li>
-      ))}
-    </ul>
+    <div className="shop">
+      <div className="shop-tools">
+        <div className="shop-cats" role="group" aria-label={cats.all}>
+          {(Object.keys(cats) as ("all" | Category)[]).map((k) => (
+            <button key={k} type="button" className="shop-cat" aria-pressed={cat === k} onClick={() => setCat(k)}>
+              {cats[k]}
+            </button>
+          ))}
+        </div>
+        <input
+          className="shop-search"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t.search}
+          aria-label={t.search}
+        />
+      </div>
+      {shown.length ? (
+        <ul className="product-grid">
+          {shown.map((it) => (
+            <ProductCard key={it.key} lang={lang} item={it} />
+          ))}
+        </ul>
+      ) : (
+        <p className="shop-none" role="status">
+          {t.none}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function ProductCard({ lang, item }: { lang: Locale; item: ShopItem }) {
+  const t = shopUi[lang];
+  const [pick, setPick] = useState(0);
+  const v = item.variants[pick];
+  return (
+    <li className="product-card">
+      <p className="product-kind">
+        <span className="upcoming-dot" aria-hidden="true" />
+        {item.kind}
+      </p>
+      <h2 className="product-name">{item.name}</h2>
+      {item.odour || item.origin ? (
+        <dl className="product-facts">
+          {item.odour ? (
+            <div>
+              <dt>{t.odour}</dt>
+              <dd>{item.odour}</dd>
+            </div>
+          ) : null}
+          {item.origin ? (
+            <div>
+              <dt>{t.origin}</dt>
+              <dd>{item.origin}</dd>
+            </div>
+          ) : null}
+        </dl>
+      ) : null}
+      <div className="product-foot">
+        {item.variants.length > 1 ? (
+          <div className="product-sizes" role="group" aria-label={`${t.size}: ${item.name}`}>
+            {item.variants.map((x, i) => (
+              <button key={x.id} type="button" className="product-size" aria-pressed={pick === i} onClick={() => setPick(i)}>
+                {x.size}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="product-detail">{v.size}</p>
+        )}
+        <p className="product-price">
+          <span>{formatAED(lang, v.price)}</span>
+          <span className="product-stock">{t.inStock}</span>
+        </p>
+        <AddToCart lang={lang} id={v.id} />
+      </div>
+    </li>
   );
 }
 

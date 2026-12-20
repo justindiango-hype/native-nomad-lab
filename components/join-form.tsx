@@ -67,7 +67,7 @@ export function JoinForm({ lang, setup = {} }: { lang: Locale; setup?: FormSetup
     const onPrefill = (e: Event) => {
       const p = (e as CustomEvent<Prefill>).detail;
       if (p.interest) setInterests((cur) => (cur.includes(p.interest!) ? cur : [...cur, p.interest!]));
-      if (p.topic && !setup.only) setTopic(p.topic);
+      if (p.topic && (!setup.only || topicList.includes(p.topic))) setTopic(p.topic);
       begin(setup.only ? (setup.mode ?? "join") : p.mode);
     };
     window.addEventListener("nnl:prefill", onPrefill);

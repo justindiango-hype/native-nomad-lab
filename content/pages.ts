@@ -29,7 +29,7 @@ type Page = { title: string; lead: string; items?: Item[] };
 const en: Record<PageKey, Page> = {
   courses: {
     title: "Courses",
-    lead: "Introductions of 60 to 120 minutes, half-day and full-day courses, series of two to four sessions, and private sessions. Introduction to technical perfumery runs separately in English and in Arabic.",
+    lead: "Small classes, up to 20 people.",
   },
   "membership-lab": {
     title: "Membership Lab",
@@ -62,12 +62,7 @@ const en: Record<PageKey, Page> = {
   },
   about: {
     title: "About",
-    lead: "A cultural and educational platform for exploring scent, inspired by Arabian Peninsula aromatic traditions with international perspectives.",
-    // Brief p.2 and p.8. The founder's story itself comes from Mouza.
-    items: [
-      { name: "Not a conventional perfume school", text: "It teaches, hosts a membership lab for independent perfumers, builds a community around scent, and creates fragrances." },
-      { name: "Mouza Al Mehairi", text: "Founder" },
-    ],
+    lead: "An independent perfumery, education and experimentation space in Al Seef, Dubai.",
   },
   contact: {
     title: "Contact and visit",
@@ -102,7 +97,7 @@ const en: Record<PageKey, Page> = {
 const ar: Record<PageKey, Page> = {
   courses: {
     title: "الدورات",
-    lead: "مقدمات مدتها من ٦٠ إلى ١٢٠ دقيقة، ودورات لنصف يوم أو يوم كامل، وسلاسل من جلستين إلى أربع جلسات، وجلسات خاصة. تُقدَّم مقدمة صناعة العطور التقنية بالإنجليزية وبالعربية كلٌّ على حدة.",
+    lead: "مجموعات صغيرة، حتى ٢٠ شخصًا.",
   },
   "membership-lab": {
     title: "مختبر العضوية",
@@ -135,11 +130,7 @@ const ar: Record<PageKey, Page> = {
   },
   about: {
     title: "عن المختبر",
-    lead: "منصة ثقافية وتعليمية لاستكشاف العطر، تستلهم تقاليد العطور في شبه الجزيرة العربية وتنفتح على المنظورات العالمية.",
-    items: [
-      { name: "ليست مدرسة عطور تقليدية", text: "يعلّم، ويستضيف مختبر عضوية لصانعي العطور المستقلين، ويبني مجتمعًا حول العطر، ويبتكر العطور." },
-      { name: "موزة المهيري", text: "المؤسِّسة" },
-    ],
+    lead: "مساحة مستقلة للعطور والتعليم والتجريب في السيف بدبي.",
   },
   contact: {
     title: "التواصل والزيارة",
@@ -230,12 +221,71 @@ const legalAr: Record<LegalKey, Legal> = {
 };
 
 export const pages: Record<Locale, Record<PageKey, Page>> = { en, ar };
+
+// About (brief p.2 and p.8): what the Lab is, the four things it does, and the founder.
+// Her founder's story comes from Mouza; until then the page carries the themes she named for it.
+type AboutWay = { key: "courses" | "lab" | "community" | "services"; text: string };
+export const about: Record<Locale, { body: string; doesTitle: string; does: AboutWay[]; founderName: string; founderRole: string; themes: string }> = {
+  en: {
+    body: "A cultural and educational platform for exploring scent, inspired by Arabian Peninsula aromatic traditions with international perspectives.",
+    doesTitle: "Not a conventional perfume school",
+    does: [
+      { key: "courses", text: "It teaches" },
+      { key: "lab", text: "It hosts a membership lab for independent perfumers" },
+      { key: "community", text: "It builds a community around scent" },
+      { key: "services", text: "It creates fragrances" },
+    ],
+    founderName: "Mouza Al Mehairi",
+    founderRole: "Founder",
+    themes: "Scent, memory, material, place and identity.",
+  },
+  ar: {
+    body: "منصة ثقافية وتعليمية لاستكشاف العطر، تستلهم تقاليد العطور في شبه الجزيرة العربية وتنفتح على المنظورات العالمية.",
+    doesTitle: "ليست مدرسة عطور تقليدية",
+    does: [
+      { key: "courses", text: "يعلّم" },
+      { key: "lab", text: "يستضيف مختبر عضوية لصانعي العطور المستقلين" },
+      { key: "community", text: "يبني مجتمعًا حول العطر" },
+      { key: "services", text: "يبتكر العطور" },
+    ],
+    founderName: "موزة المهيري",
+    founderRole: "المؤسِّسة",
+    themes: "العطر، والذاكرة، والمادة، والمكان، والهوية.",
+  },
+};
+
+// Courses (brief p.9): the course formats, each one a card with a Book button. Private sessions are by enquiry.
+type CourseFormat = { key: string; img: string; pic: "courses" | "arcade" | "lab" | "net"; name: string; length: string; note?: string };
+export const courses: Record<Locale, { formats: CourseFormat[]; privateTitle: string; privateText: string }> = {
+  en: {
+    formats: [
+      { key: "intro", img: "bg-courses", pic: "courses", name: "Introduction", length: "60 to 120 minutes", note: "Introduction to technical perfumery, in English or in Arabic" },
+      { key: "half", img: "arcade", pic: "arcade", name: "Half-day course", length: "Half a day" },
+      { key: "full", img: "bg-lab", pic: "lab", name: "Full-day course", length: "A full day" },
+      { key: "series", img: "net", pic: "net", name: "Course series", length: "Two to four sessions" },
+    ],
+    privateTitle: "Private sessions",
+    privateText: "By enquiry.",
+  },
+  ar: {
+    formats: [
+      { key: "intro", img: "bg-courses", pic: "courses", name: "مقدمة", length: "من ٦٠ إلى ١٢٠ دقيقة", note: "مقدمة في صناعة العطور التقنية، بالإنجليزية أو بالعربية" },
+      { key: "half", img: "arcade", pic: "arcade", name: "دورة نصف يوم", length: "نصف يوم" },
+      { key: "full", img: "bg-lab", pic: "lab", name: "دورة يوم كامل", length: "يوم كامل" },
+      { key: "series", img: "net", pic: "net", name: "سلسلة جلسات", length: "من جلستين إلى أربع جلسات" },
+    ],
+    privateTitle: "الجلسات الخاصة",
+    privateText: "عبر الاستفسار.",
+  },
+};
 export const legal: Record<Locale, Record<LegalKey, Legal>> = { en: legalEn, ar: legalAr };
 
 export const pageUi = {
   en: {
     updated: "Last updated: December 2026",
     back: "Back to the homepage",
+    home: "Home",
+    enquire: "Enquire",
     top: "Back to top",
     footerVisit: "Contact and visit",
     footerMore: "More",
@@ -248,6 +298,8 @@ export const pageUi = {
   ar: {
     updated: "آخر تحديث: ديسمبر ٢٠٢٦",
     back: "العودة إلى الصفحة الرئيسية",
+    home: "الرئيسية",
+    enquire: "استفسر",
     top: "العودة إلى الأعلى",
     footerVisit: "التواصل والزيارة",
     footerMore: "المزيد",

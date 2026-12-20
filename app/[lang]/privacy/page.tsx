@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { copy } from "@/content/copy";
 import { isLocale, locales } from "@/lib/i18n";
-import { withBase } from "@/lib/base";
+import { BackHome } from "@/components/back-home";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -26,9 +26,7 @@ export default async function Privacy({ params }: { params: Promise<{ lang: stri
   const t = copy[lang].privacyPage;
   return (
     <div className="wrap doc">
-      <a className="link back back--top" href={withBase(`/${lang}/`)}>
-        {t.back}
-      </a>
+      <BackHome lang={lang} />
       <h1>{t.title}</h1>
       <p className="updated label">{t.updated}</p>
       {t.sections.map((s) => (

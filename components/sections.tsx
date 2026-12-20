@@ -1,13 +1,14 @@
 import { Words } from "./words";
 import type { CSSProperties } from "react";
-import { copy, type TopicKey } from "@/content/copy";
+import { copy } from "@/content/copy";
 import type { Locale } from "@/lib/i18n";
 import { Explore, type ExploreItem } from "./explore";
 import { JoinForm, type FormSetup } from "./join-form";
 import { NotifyButton } from "./notify-button";
 import { HeroBackdrop } from "./hero-backdrop";
 import { InstagramGrid, type Post } from "./instagram-grid";
-import { legal, pageUi, pages } from "@/content/pages";
+import { about, courses, legal, pageUi, pages } from "@/content/pages";
+import { BackHome } from "./back-home";
 import { SeefMap } from "./seef-map";
 import { withBase } from "@/lib/base";
 
@@ -165,6 +166,96 @@ export function PackageCards({ lang }: { lang: Locale }) {
   );
 }
 
+// About (brief p.2 and p.8): what the Lab is, then the four things it does on Roasted, then the founder.
+// Light and dark sections alternate, and each one fills the screen.
+export function AboutPage({ lang }: { lang: Locale }) {
+  const p = pages[lang].about;
+  const t = about[lang];
+  const go = Object.fromEntries(copy[lang].ways.items.map((it) => [it.key, it])) as Record<string, { go: string; href: string }>;
+  return (
+    <>
+      <section className="section pearl placeholder about-intro" aria-labelledby="page-title">
+        <HeroBackdrop lead />
+        <div className="wrap placeholder-body">
+          <BackHome lang={lang} />
+          <div className="about-intro-grid">
+            <div>
+              <h1 id="page-title" data-blur-load>
+                <Words text={p.title} />
+              </h1>
+              <p className="lead">{p.lead}</p>
+              <p className="about-body">{t.body}</p>
+            </div>
+            <figure className="frame dots about-frame">
+              <Pic lang={lang} name="weave" eager />
+              <figcaption className="series">{copy[lang].statement.series}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section className="section section--roasted pearl pearl--dark about-does" aria-labelledby="about-does-title">
+        <HeroBackdrop tone="roasted" />
+        <div className="wrap">
+          <h2 id="about-does-title" data-blur>
+            <Words text={t.doesTitle} />
+          </h2>
+          <ul className="about-does-list">
+            {t.does.map((d) => (
+              <li key={d.key}>
+                <p>{d.text}</p>
+                <a className="link" href={withBase(`/${lang}/${go[d.key].href}/`)}>
+                  {go[d.key].go}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section className="section pearl about-founder" aria-labelledby="about-founder-title">
+        <HeroBackdrop />
+        <div className="wrap">
+          <p className="about-role">{t.founderRole}</p>
+          <h2 id="about-founder-title" data-blur>
+            <Words text={t.founderName} />
+          </h2>
+          <p className="lead about-themes">{t.themes}</p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+// Brief p.9, Courses: one card per course format, each with a Book button, and private sessions by enquiry.
+// Before opening, Book leads to the sign-up further down the page with Courses chosen.
+export function CourseCards({ lang }: { lang: Locale }) {
+  const t = courses[lang];
+  const u = pageUi[lang];
+  return (
+    <>
+      <ul className="lab-cards course-cards">
+        {t.formats.map((f, i) => (
+          <li key={f.key} className="lab-card course-card">
+            <figure className="lab-card-pic">
+              <img src={withBase(`/img/${f.img}.jpg`)} alt={alt[lang][f.pic]} width={900} height={1350} loading="lazy" decoding="async" />
+            </figure>
+            <h3>{f.name}</h3>
+            {f.note ? <p>{f.note}</p> : null}
+            <p className="course-length">{f.length}</p>
+            <NotifyButton className="btn lab-card-btn" where={`course_${i}`} label={copy[lang].lab.cardCta} prefill={{ mode: "join", interest: "courses" }} />
+          </li>
+        ))}
+      </ul>
+      <div className="course-private">
+        <h2>{t.privateTitle}</h2>
+        <p>{t.privateText}</p>
+        <a className="btn btn--quiet btn--sm" href={withBase(`/${lang}/private-sessions/`)}>
+          {u.enquire}
+        </a>
+      </div>
+    </>
+  );
+}
+
 // Brief p.8: the next three upcoming courses and events. Sample entries until the first dates are set.
 export function UpcomingCards({ lang }: { lang: Locale }) {
   const t = copy[lang].upcoming;
@@ -244,26 +335,6 @@ export function JoinSection({ lang, setup }: { lang: Locale; setup?: FormSetup }
           <Words text={title} />
         </h2>
         <JoinForm lang={lang} setup={setup} />
-      </div>
-    </section>
-  );
-}
-
-// Brief p.9, Services: an enquiry form for each service. One column per service, so a new service
-// is one more entry in content/pages.ts.
-export function ServiceForms({ lang, services }: { lang: Locale; services: { name: string; topic: TopicKey }[] }) {
-  return (
-    <section className="section section--dark pearl pearl--dark join" id="join" aria-label={copy[lang].join.enquiryTitle}>
-      <HeroBackdrop tone="charcoal" calm />
-      <div className="wrap service-forms">
-        {services.map((s) => (
-          <div key={s.topic} className="join-flow" id={`enquire-${s.topic}`}>
-            <h2 data-blur>
-              <Words text={s.name} />
-            </h2>
-            <JoinForm lang={lang} setup={{ mode: "enquiry", topic: s.topic, only: true }} />
-          </div>
-        ))}
       </div>
     </section>
   );

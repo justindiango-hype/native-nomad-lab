@@ -38,7 +38,8 @@ We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for 
 - Homepage order: Loader, Hero, What the Lab offers (six entry points, framed photo), Coming up (three events), About (roasted), Instagram, Sign-up, Visit (Sadu-style map), Footer.
 - Section headings come from her brief: "What the Lab offers" is from her Services purpose line ("Present what the Lab offers"). Don't invent section names.
 - Cards in a row line up: shared details such as date and place sit at the bottom of each card, so they align whatever the title length.
-- Placeholder pages live in `app/[lang]/[slug]/` with content in `content/pages.ts` (including legal pages and checkout). Each has "Back to the homepage" at the top, and most end in a next step (`forms` in that file): the sign-up with the page's interest chosen, or the enquiry forms (one per service on Services, private sessions, contact).
+- Placeholder pages live in `app/[lang]/[slug]/` with content in `content/pages.ts` (including legal pages and checkout). Each starts with an arrow and "Home" (`components/back-home.tsx`), and most end in a next step (`forms` in that file): the sign-up with the page's interest chosen, or an enquiry form (on Services one form whose first question is the service; each service block's Enquire opens it with that service chosen; also private sessions and contact).
+- Courses shows the brief's four formats as cards (`courses` in `content/pages.ts`); About has its own sections (`about` in that file, `AboutPage` in `components/sections.tsx`). The shop has categories, search and size options; each size is its own cart line (`content/shop.ts`).
 - The six homepage entry points link to their pages. Membership Lab's Book cards land on that page's sign-up until booking exists.
 - Page not found: `app/[lang]/404/`, copied to `out/404.html`, `out/en/404.html` and `out/ar/404.html` by `scripts/postbuild.mjs`.
 
