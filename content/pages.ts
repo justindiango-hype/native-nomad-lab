@@ -248,17 +248,17 @@ export const community: Record<Locale, { programmes: Programme[]; nextLabel: str
   en: {
     nextLabel: "Next session",
     programmes: [
-      { key: "nose", img: "bg-gather", alt: "A lane in Al Seef with string lights overhead", name: "Nose to Nose Club", text: "Intimate and approachable.", next: "3 April 2027, 7 PM" },
-      { key: "between", img: "community-between", alt: "Stone steps climbing beside a limewashed wall under a tree", name: "Between Notes", text: "Cross-disciplinary conversations." },
-      { key: "beyond", img: "community-beyond", alt: "Rope netting on a wooden post above the creek", name: "Beyond the Notes", text: "Expert-led exchange with industry specialists." },
+      { key: "nose", img: "community-nose", alt: "A small round table set with blotter strips and vials for an evening", name: "Nose to Nose Club", text: "Intimate and approachable.", next: "3 April 2027, 7 PM" },
+      { key: "between", img: "community-between-notes", alt: "A perfume bottle, an open sketchbook, a clay pot and a roll of fabric on a table", name: "Between Notes", text: "Cross-disciplinary conversations." },
+      { key: "beyond", img: "community-beyond-notes", alt: "Rows of wooden chairs facing a table set with vials", name: "Beyond the Notes", text: "Expert-led exchange with industry specialists." },
     ],
   },
   ar: {
     nextLabel: "الجلسة القادمة",
     programmes: [
-      { key: "nose", img: "bg-gather", alt: "زقاق في السيف تتدلى فوقه أضواء", name: "Nose to Nose Club", text: "لقاءات حميمة وقريبة من الجميع.", next: "٣ أبريل ٢٠٢٧، ٧ مساءً" },
-      { key: "between", img: "community-between", alt: "درجات حجرية تصعد بجانب جدار مطلي بالجير تحت شجرة", name: "Between Notes", text: "حوارات تجمع بين تخصصات مختلفة." },
-      { key: "beyond", img: "community-beyond", alt: "شبكة حبال على عمود خشبي فوق الخور", name: "Beyond the Notes", text: "تبادل معرفي يقوده متخصصون في هذا المجال." },
+      { key: "nose", img: "community-nose", alt: "طاولة صغيرة مستديرة عليها شرائط اختبار وقوارير لأمسية", name: "Nose to Nose Club", text: "لقاءات حميمة وقريبة من الجميع.", next: "٣ أبريل ٢٠٢٧، ٧ مساءً" },
+      { key: "between", img: "community-between-notes", alt: "زجاجة عطر ودفتر رسم مفتوح وإناء فخاري ولفة قماش على طاولة", name: "Between Notes", text: "حوارات تجمع بين تخصصات مختلفة." },
+      { key: "beyond", img: "community-beyond-notes", alt: "صفوف كراسٍ خشبية أمام طاولة عليها قوارير", name: "Beyond the Notes", text: "تبادل معرفي يقوده متخصصون في هذا المجال." },
     ],
   },
 };

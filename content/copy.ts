@@ -92,8 +92,8 @@ const en = {
   lab: {
     packages: [
       { name: "Unlimited", text: "", alt: "A clay jar against a limewashed wall" },
-      { name: "Nomad", length: "(A Few Hours)", text: "", alt: "A bicycle leaning on a sand-coloured wall" },
-      { name: "Day Pass", text: "", alt: "A palm tree against a limewashed wall in daylight" },
+      { name: "Nomad", length: "(A Few Hours)", text: "", alt: "A single perfumery workstation with a stool under a wooden bench" },
+      { name: "Day Pass", text: "", alt: "A perfumery bench with an apron, a water carafe and a notebook" },
     ],
     cardCta: "Book",
   },
@@ -148,7 +148,7 @@ const en = {
     cta: "See the calendar",
     items: [
       { type: "Course", href: "courses", title: "Introduction to Technical Perfumery", note: "In English", date: "28 March 2027, 6 PM", place: "The Lab, Al Seef", img: "bg-courses", alt: "A stone doorway leading into a shaded passage" },
-      { type: "Community", href: "community", title: "Nose to Nose Club", note: "Intimate and approachable", date: "3 April 2027, 7 PM", place: "The Lab, Al Seef", img: "bg-gather", alt: "A lane in Al Seef with string lights overhead" },
+      { type: "Community", href: "community", title: "Nose to Nose Club", note: "Intimate and approachable", date: "3 April 2027, 7 PM", place: "The Lab, Al Seef", img: "community-nose", alt: "A small round table set with blotter strips and vials for an evening" },
       { type: "Exhibition", href: "", title: "Fragrance Exhibition", note: "Regional", date: "15 to 17 April 2027", place: "Dubai", img: "bg-calendar", alt: "A wind tower against the sky" },
     ],
   },
@@ -307,8 +307,8 @@ const ar: Copy = {
   lab: {
     packages: [
       { name: "غير محدودة", text: "", alt: "جرّة فخارية أمام جدار مطلي بالجير" },
-      { name: "نوماد", length: "(بضع ساعات)", text: "", alt: "دراجة مستندة إلى جدار بلون الرمل" },
-      { name: "تذكرة يوم", text: "", alt: "نخلة أمام جدار مطلي بالجير في ضوء النهار" },
+      { name: "نوماد", length: "(بضع ساعات)", text: "", alt: "محطة عمل عطور واحدة ومقعد تحت طاولة خشبية" },
+      { name: "تذكرة يوم", text: "", alt: "طاولة عطور عليها مريلة وإبريق ماء ودفتر" },
     ],
     cardCta: "احجز",
   },
@@ -363,7 +363,7 @@ const ar: Copy = {
     cta: "اطّلع على التقويم",
     items: [
       { type: "دورة", href: "courses", title: "مقدمة في صناعة العطور التقنية", note: "بالإنجليزية", date: "٢٨ مارس ٢٠٢٧، ٦ مساءً", place: "المختبر، السيف", img: "bg-courses", alt: "مدخل حجري يؤدي إلى ممر ظليل" },
-      { type: "المجتمع", href: "community", title: "Nose to Nose Club", note: "لقاء حميم وقريب من الجميع", date: "٣ أبريل ٢٠٢٧، ٧ مساءً", place: "المختبر، السيف", img: "bg-gather", alt: "زقاق في السيف تتدلى فوقه أضواء" },
+      { type: "المجتمع", href: "community", title: "Nose to Nose Club", note: "لقاء حميم وقريب من الجميع", date: "٣ أبريل ٢٠٢٧، ٧ مساءً", place: "المختبر، السيف", img: "community-nose", alt: "طاولة صغيرة مستديرة عليها شرائط اختبار وقوارير لأمسية" },
       { type: "معرض", href: "", title: "معرض عطور", note: "إقليمي", date: "١٥ إلى ١٧ أبريل ٢٠٢٧", place: "دبي", img: "bg-calendar", alt: "برجيل أمام السماء" },
     ],
   },

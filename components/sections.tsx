@@ -17,7 +17,7 @@ const alt = {
     door: "A carved wooden door under a scalloped arch in Al Seef",
     weave: "A palm leaf shadow across woven palm",
     courses: "A stone doorway leading into a shaded passage",
-    lab: "A carved lattice screen with a courtyard behind it",
+    lab: "A perfumery studio with four workstations along a wooden bench",
     shop: "A lantern-lit alley ending at a shopfront of paintings and objects",
     gather: "A lane in Al Seef with string lights overhead",
     services: "Carved wooden doors with an iron latch",
@@ -29,7 +29,7 @@ const alt = {
     door: "باب خشبي منحوت تحت قوس مزخرف في السيف",
     weave: "ظل سعفة نخيل على سعف منسوج",
     courses: "مدخل حجري يؤدي إلى ممر ظليل",
-    lab: "شاشة خشبية منحوتة تظهر خلفها ساحة",
+    lab: "استوديو عطور فيه أربع محطات عمل على طاولة خشبية",
     shop: "زقاق تضيئه الفوانيس ينتهي بواجهة متجر فيها لوحات وقطع",
     gather: "زقاق في السيف تتدلى فوقه أضواء",
     services: "أبواب خشبية منحوتة بمزلاج حديدي",
@@ -43,7 +43,7 @@ const file: Record<Pic, [string, number, number]> = {
   door: ["hero-door", 900, 1600],
   weave: ["weave", 900, 1600],
   courses: ["courses", 1066, 1600],
-  lab: ["lab", 1066, 1600],
+  lab: ["lab-studio", 1080, 1350],
   shop: ["shop", 1066, 1600],
   gather: ["gather", 900, 1600],
   services: ["services", 1066, 1600],
@@ -128,7 +128,7 @@ export function Ways({ lang }: { lang: Locale }) {
     key: it.key,
     title: it.title,
     text: it.text,
-    src: withBase(`/img/bg-${tileFor[it.key]}.jpg`),
+    src: withBase(tileFor[it.key] === "lab" ? "/img/lab-studio.jpg" : `/img/bg-${tileFor[it.key]}.jpg`),
     alt: alt[lang][tileFor[it.key]],
     cta: it.go,
     href: withBase(`/${lang}/${it.href}/`),
@@ -146,7 +146,7 @@ export function PackageCards({ lang }: { lang: Locale }) {
         <li key={p.name} className="lab-card">
           <figure className="lab-card-pic">
             <img
-              src={withBase(`/img/${["pkg-jar", "pkg-bike", "pkg-palm"][i]}.jpg`)}
+              src={withBase(`/img/${["pkg-jar", "pkg-nomad", "pkg-daypass"][i]}.jpg`)}
               alt={p.alt}
               width={900}
               height={1350}
@@ -188,7 +188,7 @@ export function AboutPage({ lang }: { lang: Locale }) {
               <p className="about-body">{t.body}</p>
             </div>
             <figure className="frame dots about-frame">
-              <Pic lang={lang} name="weave" eager />
+              <Pic lang={lang} name="lab" eager />
             </figure>
           </div>
         </div>
