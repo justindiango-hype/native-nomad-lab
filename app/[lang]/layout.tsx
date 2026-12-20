@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Readex_Pro } from "next/font/google";
+import { Lexend_Exa, Noto_Naskh_Arabic, Readex_Pro } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { copy } from "@/content/copy";
@@ -16,6 +16,11 @@ import { BASE_PATH, withBase } from "@/lib/base";
 // Readex Pro: SIL Open Font License, Latin and Arabic in one family, self-hosted at build time.
 // Its HEXP axis widens the letters, which echoes the brand font Grange Light Extended.
 const readex = Readex_Pro({ subsets: ["latin", "arabic"], axes: ["HEXP"], variable: "--readex", display: "swap" });
+// Headings: the closest free fonts to her brand fonts (brief p.3), until her Adobe Fonts kit is connected.
+// Lexend Exa is wide, light and geometric like Grange Light Extended; Noto Naskh Arabic has the naskh
+// letter shapes of Courier New's Arabic. Both SIL Open Font License, self-hosted at build time.
+const lexendExa = Lexend_Exa({ subsets: ["latin"], variable: "--lexend-exa", display: "swap" });
+const naskh = Noto_Naskh_Arabic({ subsets: ["arabic"], variable: "--naskh", display: "swap" });
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -82,7 +87,7 @@ export default async function LangLayout({ children, params }: Props) {
     <html
       lang={lang}
       dir={dirOf(lang)}
-      className={readex.variable}
+      className={`${readex.variable} ${lexendExa.variable} ${naskh.variable}`}
       // The logo masks in globals.css read these, so they follow the base path too
       style={{ ["--logotype" as string]: `url(${withBase("/brand/logotype.png")})`, ["--mark" as string]: `url(${withBase("/brand/mark.png")})` }}
       suppressHydrationWarning

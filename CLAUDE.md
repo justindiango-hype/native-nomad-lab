@@ -25,7 +25,7 @@ We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for 
 ## Brand
 
 - Palette: Sand `#E9DDCD`, Dune `#CCC0A6`, Pebble `#AAA798` (muted text on dark, disabled, hairlines), Caramel `#BB9E6C`, Roasted `#5B493B`, Charcoal `#222014`, Ivory `#F4EEE3`, Burnt Orange `#B65A2E`, Grey-blue `#7C93A4` (hover and small markers only).
-- Font: Readex Pro (stand-in proposal; her Adobe fonts Grange Light Extended and Courier New need her Adobe account).
+- Fonts: headings use the closest free matches to her brand fonts, Lexend Exa (for Grange Light Extended) and Noto Naskh Arabic (for Courier New's Arabic). Body text is Readex Pro, Lexend's sister family with Arabic. Her real fonts are on Adobe Fonts: set `NEXT_PUBLIC_ADOBE_FONTS_KIT` to her web project ID and headings switch to Grange and Courier New.
 - Logos are in `public/brand/` (`mark.png` is the NNL mark from her Instagram profile). Never retype the wordmark.
 - Backgrounds: the animated pearl shader (`components/iridescence.tsx`, via `HeroBackdrop`) in pearl, roasted and charcoal tones. Light and dark sections alternate down the page.
 

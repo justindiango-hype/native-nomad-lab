@@ -4,8 +4,10 @@
    - Caramel is a fine highlight, never body text.
    - All text is Roasted on light grounds: no near-black type (Charcoal stays a background only).
    - Grange Light Extended (English) and Courier New (Arabic) are the brand and logo fonts.
-     Website text is Readex Pro (Latin + Arabic, open licence), set wide to sit with Grange.
-     Grange is an Adobe font: set NEXT_PUBLIC_ADOBE_FONTS_KIT and English headings switch to it.
+     Headings use the closest free fonts until her Adobe Fonts kit is connected: Lexend Exa
+     (wide, light, geometric, like Grange) and Noto Naskh Arabic (the naskh letter shapes of
+     Courier New's Arabic). Set NEXT_PUBLIC_ADOBE_FONTS_KIT and headings switch to Grange and
+     Courier New. Website text is Readex Pro (Latin + Arabic, open licence), Lexend's sister family.
    - Logical properties throughout, so Arabic (RTL) mirrors correctly. */
 
 :root {
@@ -20,8 +22,9 @@
   --greyblue: #7c93a4;
 
   --font: var(--readex), "Helvetica Neue", system-ui, sans-serif;
-  --font-display: "grange", var(--readex), "Helvetica Neue", system-ui, sans-serif;
+  --font-display: "grange", var(--lexend-exa), var(--readex), "Helvetica Neue", system-ui, sans-serif;
   --font-ar: var(--readex), "Geeza Pro", "Noto Naskh Arabic", system-ui, sans-serif;
+  --font-ar-display: "courier-new", var(--naskh), "Geeza Pro", serif;
   --gutter: clamp(20px, 5.5vw, 72px);
   --max: 1240px;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -1203,15 +1206,32 @@ html.had-intro { --wait: 0.2s; }
     grid-template-columns: 1fr;
     gap: 2px;
   }
+  /* The words and the photo sit together in the middle of the screen, with air above and
+     below. The photo grows with the screen's height so the hero fills tall phones too. */
   .hero {
-    padding-block: calc(var(--header-h) + 8px) 40px;
-    align-items: flex-start;
+    padding-block: calc(var(--header-h) + 32px) 56px;
+    align-items: center;
+  }
+  .hero-grid {
+    gap: 48px;
+  }
+  .hero .tagline {
+    margin-block-start: 26px;
+  }
+  .hero-sub {
+    margin-block-start: 16px;
+  }
+  .hero-actions {
+    margin-block-start: 32px;
   }
   .hero-photo {
     max-width: none;
   }
   .hero-photo img {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: auto;
+    width: 100%;
+    height: clamp(200px, 36svh, 440px);
+    object-fit: cover;
   }
 }
 
@@ -1398,16 +1418,14 @@ h2,
 .explore-name {
   font-family: var(--font-display);
   font-weight: 260;
-  font-variation-settings: "HEXP" 40;
   letter-spacing: 0;
 }
 :lang(ar) h1,
 :lang(ar) h2,
 :lang(ar) .tagline,
 :lang(ar) .explore-name {
-  font-family: var(--font-ar);
-  font-weight: 300;
-  font-variation-settings: "HEXP" 30;
+  font-family: var(--font-ar-display);
+  font-weight: 400;
 }
 h3 {
   font-weight: 400;
@@ -1677,7 +1695,6 @@ main > .section {
   margin-block-end: 18px;
   font-family: var(--font-display);
   font-weight: 260;
-  font-variation-settings: "HEXP" 40;
   font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
   line-height: 1.15;
   color: var(--ivory);
@@ -1685,8 +1702,8 @@ main > .section {
   letter-spacing: 0;
 }
 :lang(ar) .flow-q {
-  font-weight: 300;
-  font-variation-settings: "HEXP" 30;
+  font-family: var(--font-ar-display);
+  font-weight: 400;
 }
 .flow .input,
 .flow .textarea {
