@@ -3756,3 +3756,30 @@ main .upcoming-card h3 {
 main .product-card .product-name {
   font-weight: 500;
 }
+
+/* One gap between a card's last line and its button, on every card and screen.
+   The button still drops to the card's foot, so buttons in a row line up. */
+main .lab-card > :not(.lab-card-pic, .lab-card-btn):has(+ .lab-card-btn) {
+  margin-block-end: 24px;
+}
+main .lab-card .lab-card-btn {
+  margin-block-start: auto;
+}
+
+/* Card descriptions use the card's full width; only titles keep to one line */
+main :is(.lab-card p, .upcoming-card .upcoming-note, .upcoming-meta, .programme-next) {
+  max-width: none;
+}
+
+/* About: the founder's name stays on one line, sized to its column */
+.about-founder-grid > div {
+  min-width: 0;
+  container-type: inline-size;
+}
+.about-founder h2 {
+  white-space: nowrap;
+  font-size: min(clamp(2.4rem, 1.4rem + 3.6vw, 4.6rem), calc(100cqi / 10.6));
+}
+:lang(ar) .about-founder h2 {
+  font-size: min(clamp(2.4rem, 1.4rem + 3.6vw, 4.6rem), calc(100cqi / 7));
+}
