@@ -3794,3 +3794,25 @@ main .lab-card h3 {
   font-size: 0.55em;
   font-weight: 300;
 }
+
+/* Phones: a smaller Home link closer under the header, with the page title close after it */
+@media (max-width: 639px) {
+  .placeholder-body {
+    padding-block-start: calc(var(--header-h) + 20px);
+  }
+  .back--top {
+    gap: 8px;
+    min-height: 40px;
+    margin-block-end: 12px;
+    font-size: 0.9rem;
+  }
+  .back--top svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+@media (max-width: 639px) {
+  .doc {
+    padding-block-start: calc(var(--header-h) + 20px);
+  }
+}
