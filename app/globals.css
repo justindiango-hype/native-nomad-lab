@@ -1033,6 +1033,7 @@ h3 {
 }
 .back--top {
   display: inline-block;
+  margin-block-start: 0;
   margin-block-end: clamp(24px, 4vh, 40px);
 }
 
@@ -2366,8 +2367,17 @@ main > .section {
 }
 
 /* ── Placeholder pages for the full site ── */
+/* The page starts at the top, the same height on every page and on the legal pages: the header plus
+   56px. The section's own padding is dropped so the two don't add up. */
+main > .section.placeholder {
+  padding-block-start: 0;
+  justify-content: flex-start;
+}
+main > .section.not-found {
+  justify-content: center;
+}
 .placeholder-body {
-  padding-block: calc(var(--header-h) + 32px) 64px;
+  padding-block: calc(var(--header-h) + 56px) 64px;
 }
 .placeholder h1 {
   font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.6rem);
