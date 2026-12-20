@@ -12,6 +12,8 @@ export type ShopItem = {
   kind: string;
   odour?: string;
   origin?: string;
+  img: string; // sample photo in public/img/shop/, made for the demo: replace with her product shots
+  alt: string;
   variants: Variant[];
 };
 // A cart line: one size of one product
@@ -27,23 +29,23 @@ const base: Base[] = [
   { key: "tote", category: "accessories", variants: [{ id: "tote", price: 75 }] },
 ];
 
-type Words = { name: string; kind: string; sizes: string[]; odour?: string; origin?: string };
+type Words = { name: string; kind: string; sizes: string[]; alt: string; odour?: string; origin?: string };
 const words: Record<Locale, Record<string, Words>> = {
   en: {
-    bergamot: { name: "Bergamot oil", kind: "Natural", sizes: ["10 ml", "30 ml"], odour: "Fresh, bright citrus", origin: "Italy" },
-    "iso-e-super": { name: "Iso E Super", kind: "Synthetic", sizes: ["25 g", "100 g"], odour: "Soft, woody, velvety" },
-    blotters: { name: "Blotter strips", kind: "Tool", sizes: ["Pack of 100"] },
-    pipettes: { name: "Glass pipettes", kind: "Tool", sizes: ["Pack of 10"] },
-    amber: { name: "Amber bottle", kind: "Bottle", sizes: ["30 ml", "50 ml"] },
-    tote: { name: "Lab tote", kind: "Accessory", sizes: ["Natural cotton"] },
+    bergamot: { name: "Bergamot oil", alt: "A small amber bottle with an aluminium cap on a limewashed ledge", kind: "Natural", sizes: ["10 ml", "30 ml"], odour: "Fresh, bright citrus", origin: "Italy" },
+    "iso-e-super": { name: "Iso E Super", alt: "A small clear glass jar with an aluminium cap on a limewashed ledge", kind: "Synthetic", sizes: ["25 g", "100 g"], odour: "Soft, woody, velvety" },
+    blotters: { name: "Blotter strips", alt: "White perfume blotter strips on a limewashed ledge", kind: "Tool", sizes: ["Pack of 100"] },
+    pipettes: { name: "Glass pipettes", alt: "Three glass pipettes lying side by side on a stone surface", kind: "Tool", sizes: ["Pack of 10"] },
+    amber: { name: "Amber bottle", alt: "Two amber glass bottles on a stone surface", kind: "Bottle", sizes: ["30 ml", "50 ml"] },
+    tote: { name: "Lab tote", alt: "A natural cotton tote hanging on a limewashed wall", kind: "Accessory", sizes: ["Natural cotton"] },
   },
   ar: {
-    bergamot: { name: "زيت البرغموت", kind: "طبيعية", sizes: ["١٠ مل", "٣٠ مل"], odour: "حمضي منعش ومشرق", origin: "إيطاليا" },
-    "iso-e-super": { name: "Iso E Super", kind: "صناعية", sizes: ["٢٥ غ", "١٠٠ غ"], odour: "خشبي ناعم ومخملي" },
-    blotters: { name: "شرائط اختبار العطر", kind: "أداة", sizes: ["عبوة من ١٠٠"] },
-    pipettes: { name: "ماصّات زجاجية", kind: "أداة", sizes: ["عبوة من ١٠"] },
-    amber: { name: "زجاجة كهرمانية", kind: "زجاجة", sizes: ["٣٠ مل", "٥٠ مل"] },
-    tote: { name: "حقيبة المختبر", kind: "إكسسوار", sizes: ["قطن طبيعي"] },
+    bergamot: { name: "زيت البرغموت", alt: "زجاجة كهرمانية صغيرة بغطاء من الألمنيوم على حافة مطلية بالجير", kind: "طبيعية", sizes: ["١٠ مل", "٣٠ مل"], odour: "حمضي منعش ومشرق", origin: "إيطاليا" },
+    "iso-e-super": { name: "Iso E Super", alt: "برطمان زجاجي شفاف صغير بغطاء من الألمنيوم على حافة مطلية بالجير", kind: "صناعية", sizes: ["٢٥ غ", "١٠٠ غ"], odour: "خشبي ناعم ومخملي" },
+    blotters: { name: "شرائط اختبار العطر", alt: "شرائط بيضاء لاختبار العطر على حافة مطلية بالجير", kind: "أداة", sizes: ["عبوة من ١٠٠"] },
+    pipettes: { name: "ماصّات زجاجية", alt: "ثلاث ماصّات زجاجية متجاورة على سطح حجري", kind: "أداة", sizes: ["عبوة من ١٠"] },
+    amber: { name: "زجاجة كهرمانية", alt: "زجاجتان كهرمانيتان على سطح حجري", kind: "زجاجة", sizes: ["٣٠ مل", "٥٠ مل"] },
+    tote: { name: "حقيبة المختبر", alt: "حقيبة من القطن الطبيعي معلّقة على جدار مطلي بالجير", kind: "إكسسوار", sizes: ["قطن طبيعي"] },
   },
 };
 
@@ -67,6 +69,8 @@ export const shopItems = (lang: Locale): ShopItem[] =>
       kind: w.kind,
       odour: w.odour,
       origin: w.origin,
+      img: `/img/shop/${b.key}.jpg`,
+      alt: w.alt,
       variants: b.variants.map((v, i) => ({ ...v, size: w.sizes[i] })),
     };
   });

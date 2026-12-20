@@ -230,6 +230,9 @@ function ProductCard({ lang, item }: { lang: Locale; item: ShopItem }) {
   const v = item.variants[pick];
   return (
     <li className="product-card">
+      <figure className="product-pic">
+        <img src={withBase(item.img)} alt={item.alt} width={1080} height={1350} loading="lazy" decoding="async" />
+      </figure>
       <p className="product-kind">
         <span className="upcoming-dot" aria-hidden="true" />
         {item.kind}

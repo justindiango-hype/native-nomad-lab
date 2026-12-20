@@ -222,35 +222,44 @@ const legalAr: Record<LegalKey, Legal> = {
 
 export const pages: Record<Locale, Record<PageKey, Page>> = { en, ar };
 
-// About (brief p.2 and p.8): what the Lab is, the four things it does, and the founder.
+// About (brief p.2 and p.8): what the Lab is, and the founder.
 // Her founder's story comes from Mouza; until then the page carries the themes she named for it.
-type AboutWay = { key: "courses" | "lab" | "community" | "services"; text: string };
-export const about: Record<Locale, { body: string; doesTitle: string; does: AboutWay[]; founderName: string; founderRole: string; themes: string }> = {
+export const about: Record<Locale, { body: string; founderName: string; founderRole: string; founderAlt: string; themes: string }> = {
   en: {
     body: "A cultural and educational platform for exploring scent, inspired by Arabian Peninsula aromatic traditions with international perspectives.",
-    doesTitle: "Not a conventional perfume school",
-    does: [
-      { key: "courses", text: "It teaches" },
-      { key: "lab", text: "It hosts a membership lab for independent perfumers" },
-      { key: "community", text: "It builds a community around scent" },
-      { key: "services", text: "It creates fragrances" },
-    ],
     founderName: "Mouza Al Mehairi",
     founderRole: "Founder",
+    founderAlt: "A wrought-iron door set in a limewashed wall in Al Seef",
     themes: "Scent, memory, material, place and identity.",
   },
   ar: {
     body: "منصة ثقافية وتعليمية لاستكشاف العطر، تستلهم تقاليد العطور في شبه الجزيرة العربية وتنفتح على المنظورات العالمية.",
-    doesTitle: "ليست مدرسة عطور تقليدية",
-    does: [
-      { key: "courses", text: "يعلّم" },
-      { key: "lab", text: "يستضيف مختبر عضوية لصانعي العطور المستقلين" },
-      { key: "community", text: "يبني مجتمعًا حول العطر" },
-      { key: "services", text: "يبتكر العطور" },
-    ],
     founderName: "موزة المهيري",
     founderRole: "المؤسِّسة",
+    founderAlt: "باب من الحديد المشغول في جدار مطلي بالجير في السيف",
     themes: "العطر، والذاكرة، والمادة، والمكان، والهوية.",
+  },
+};
+
+// Community (brief p.9): the three programmes, each a card with its next session and a Book button.
+// Only Nose to Nose Club has a sample date so far; the others show theirs once Mouza sets them.
+type Programme = { key: string; img: string; alt: string; name: string; text: string; next?: string };
+export const community: Record<Locale, { programmes: Programme[]; nextLabel: string }> = {
+  en: {
+    nextLabel: "Next session",
+    programmes: [
+      { key: "nose", img: "bg-gather", alt: "A lane in Al Seef with string lights overhead", name: "Nose to Nose Club", text: "Intimate and approachable.", next: "3 April 2027, 7 PM" },
+      { key: "between", img: "community-between", alt: "Stone steps climbing beside a limewashed wall under a tree", name: "Between Notes", text: "Cross-disciplinary conversations." },
+      { key: "beyond", img: "community-beyond", alt: "Rope netting on a wooden post above the creek", name: "Beyond the Notes", text: "Expert-led exchange with industry specialists." },
+    ],
+  },
+  ar: {
+    nextLabel: "الجلسة القادمة",
+    programmes: [
+      { key: "nose", img: "bg-gather", alt: "زقاق في السيف تتدلى فوقه أضواء", name: "Nose to Nose Club", text: "لقاءات حميمة وقريبة من الجميع.", next: "٣ أبريل ٢٠٢٧، ٧ مساءً" },
+      { key: "between", img: "community-between", alt: "درجات حجرية تصعد بجانب جدار مطلي بالجير تحت شجرة", name: "Between Notes", text: "حوارات تجمع بين تخصصات مختلفة." },
+      { key: "beyond", img: "community-beyond", alt: "شبكة حبال على عمود خشبي فوق الخور", name: "Beyond the Notes", text: "تبادل معرفي يقوده متخصصون في هذا المجال." },
+    ],
   },
 };
 

@@ -5,7 +5,8 @@ import { legal, legalKeys, pageKeys, pageUi, pages, type LegalKey, type PageKey 
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { Words } from "@/components/words";
-import { AboutPage, CourseCards, JoinSection, PackageCards, UpcomingCards } from "@/components/sections";
+import { AboutPage, CourseCards, JoinSection, PackageCards, ProgrammeCards } from "@/components/sections";
+import { CalendarView } from "@/components/calendar-view";
 import { NotifyButton } from "@/components/notify-button";
 import type { FormSetup } from "@/components/join-form";
 import { CheckoutSample, ProductGrid } from "@/components/cart";
@@ -61,7 +62,8 @@ function Extra({ lang, slug }: { lang: Locale; slug: PageKey }) {
   const v = copy[lang].visit;
   if (slug === "courses") return <CourseCards lang={lang} />;
   if (slug === "membership-lab") return <PackageCards lang={lang} />;
-  if (slug === "calendar") return <UpcomingCards lang={lang} />;
+  if (slug === "calendar") return <CalendarView lang={lang} />;
+  if (slug === "community") return <ProgrammeCards lang={lang} />;
   if (slug === "shop") return <ProductGrid lang={lang} />;
   if (p.items)
     return (
@@ -144,13 +146,7 @@ export default async function Placeholder({ params }: { params: Promise<{ lang: 
   const { lang, slug } = await params;
   if (!isLocale(lang) || !isSlug(slug)) notFound();
   if (isLegal(slug)) return <LegalPage lang={lang} slug={slug} />;
-  if (slug === "about")
-    return (
-      <>
-        <AboutPage lang={lang} />
-        <JoinSection lang={lang} />
-      </>
-    );
+  if (slug === "about") return <AboutPage lang={lang} />;
   const p = pages[lang][slug];
   const u = pageUi[lang];
   return (

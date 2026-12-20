@@ -7,7 +7,7 @@ import { JoinForm, type FormSetup } from "./join-form";
 import { NotifyButton } from "./notify-button";
 import { HeroBackdrop } from "./hero-backdrop";
 import { InstagramGrid, type Post } from "./instagram-grid";
-import { about, courses, legal, pageUi, pages } from "@/content/pages";
+import { about, community, courses, legal, pageUi, pages } from "@/content/pages";
 import { BackHome } from "./back-home";
 import { SeefMap } from "./seef-map";
 import { withBase } from "@/lib/base";
@@ -166,12 +166,11 @@ export function PackageCards({ lang }: { lang: Locale }) {
   );
 }
 
-// About (brief p.2 and p.8): what the Lab is, then the four things it does on Roasted, then the founder.
+// About (brief p.2 and p.8): what the Lab is, then the founder on Roasted, then the visit details.
 // Light and dark sections alternate, and each one fills the screen.
 export function AboutPage({ lang }: { lang: Locale }) {
   const p = pages[lang].about;
   const t = about[lang];
-  const go = Object.fromEntries(copy[lang].ways.items.map((it) => [it.key, it])) as Record<string, { go: string; href: string }>;
   return (
     <>
       <section className="section pearl placeholder about-intro" aria-labelledby="page-title">
@@ -193,35 +192,51 @@ export function AboutPage({ lang }: { lang: Locale }) {
           </div>
         </div>
       </section>
-      <section className="section section--roasted pearl pearl--dark about-does" aria-labelledby="about-does-title">
+      {/* The founder. The photo is a stand-in from her Al Seef set: replace public/img/founder.jpg with her portrait,
+          and its alt text in content/pages.ts */}
+      <section className="section section--roasted pearl pearl--dark about-founder" aria-labelledby="about-founder-title">
         <HeroBackdrop tone="roasted" />
-        <div className="wrap">
-          <h2 id="about-does-title" data-blur>
-            <Words text={t.doesTitle} />
-          </h2>
-          <ul className="about-does-list">
-            {t.does.map((d) => (
-              <li key={d.key}>
-                <p>{d.text}</p>
-                <a className="link" href={withBase(`/${lang}/${go[d.key].href}/`)}>
-                  {go[d.key].go}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div className="wrap about-founder-grid">
+          <figure className="frame dots about-frame">
+            <img src={withBase("/img/founder.jpg")} alt={t.founderAlt} width={900} height={1600} loading="lazy" decoding="async" />
+          </figure>
+          <div>
+            <p className="about-role">{t.founderRole}</p>
+            <h2 id="about-founder-title" data-blur>
+              <Words text={t.founderName} />
+            </h2>
+            <p className="lead about-themes">{t.themes}</p>
+          </div>
         </div>
       </section>
-      <section className="section pearl about-founder" aria-labelledby="about-founder-title">
-        <HeroBackdrop />
-        <div className="wrap">
-          <p className="about-role">{t.founderRole}</p>
-          <h2 id="about-founder-title" data-blur>
-            <Words text={t.founderName} />
-          </h2>
-          <p className="lead about-themes">{t.themes}</p>
-        </div>
-      </section>
+      <Visit lang={lang} />
     </>
+  );
+}
+
+// Brief p.9, Community: the three programmes, each with its next session and a Book button.
+// Before opening, Book leads to the sign-up further down the page with Community chosen.
+export function ProgrammeCards({ lang }: { lang: Locale }) {
+  const t = community[lang];
+  return (
+    <ul className="lab-cards programme-cards">
+      {t.programmes.map((p, i) => (
+        <li key={p.key} className="lab-card">
+          <figure className="lab-card-pic">
+            <img src={withBase(`/img/${p.img}.jpg`)} alt={p.alt} width={900} height={1600} loading="lazy" decoding="async" />
+          </figure>
+          <h3 dir="auto">{p.name}</h3>
+          <p>{p.text}</p>
+          {p.next ? (
+            <dl className="programme-next">
+              <dt>{t.nextLabel}</dt>
+              <dd>{p.next}</dd>
+            </dl>
+          ) : null}
+          <NotifyButton className="btn lab-card-btn" where={`programme_${i}`} label={copy[lang].lab.cardCta} prefill={{ mode: "join", interest: "community" }} />
+        </li>
+      ))}
+    </ul>
   );
 }
 
