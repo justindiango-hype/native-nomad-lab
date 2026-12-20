@@ -15,6 +15,7 @@ We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for 
 - **Wording:** use her words from the brief where she has them. Sentence case for headings and buttons. Small spaced capitals only for nav and small labels, as the brief specifies.
 - **No black text.** Text is Roasted `#5B493B`; Charcoal `#222014` is a background only. Logos are Caramel gold.
 - **Orange `#B65A2E` is for Book and the one main action only.** The orange button says "Book". Secondary steps use the quiet ivory button.
+- **Card titles stay on one line**, sized to their card. **Phone spacing** (end of `app/globals.css`): 40px side margins, 64px clear above and below each section's content, 48px between cards. In every photo card the photo and the words share one inset (20px on phones, 16–22px wider), so the words line up with the photo's edges, with the same space under the last line.
 - **Every section fills at least one full screen**, on every device. Mobile must look as good as desktop. Buttons stay small with negative space, never full width on phones.
 - **Motion stays gentle:** fades only. Keep the loading screen (her four wall shapes lighting up, then blurring into the hero) on every arrival and reload of the homepage, not when coming back to it from another page of the site and the word-by-word blur-in on headings. No tilt, hover zoom, parallax or draw-in animations.
 - **Don't touch the hero** unless asked; Justin is happy with it.

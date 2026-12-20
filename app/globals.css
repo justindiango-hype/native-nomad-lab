@@ -3472,3 +3472,183 @@ main > .section.not-found {
     font-size: clamp(1.9rem, 1.2rem + 1.5vw, 2.8rem);
   }
 }
+
+/* ── Card titles stay on one line ──
+   Each card measures its own width, and the title's size follows it, so the longest title
+   ("Introduction to technical perfumery") still fits in one line on a phone. */
+.lab-card,
+.upcoming-card,
+.product-card,
+.cal-what {
+  container-type: inline-size;
+}
+.lab-card h3,
+.upcoming-card h3,
+.product-name,
+.cal-what h3 {
+  max-width: none;
+  white-space: nowrap;
+  font-size: clamp(0.95rem, 5.4cqi, 1.45rem);
+  line-height: 1.3;
+}
+:lang(ar) :is(.lab-card h3, .upcoming-card h3, .product-name, .cal-what h3) {
+  font-size: clamp(1rem, 6.4cqi, 1.6rem);
+}
+/* Coming up and the calendar carry the longest title, "Introduction to technical perfumery",
+   about 20 of its own letter heights wide (16.6 in Arabic): the size is the room it has divided by that */
+.upcoming-card h3 {
+  font-size: min(1.35rem, calc((100cqi - 2 * var(--card-in)) / 21));
+}
+:lang(ar) .upcoming-card h3 {
+  font-size: min(1.5rem, calc((100cqi - 2 * var(--card-in)) / 16.6));
+}
+.cal-what h3 {
+  font-size: min(1.5rem, calc(100cqi / 21));
+}
+:lang(ar) .cal-what h3 {
+  font-size: min(1.6rem, calc(100cqi / 16.6));
+}
+
+/* Coming up from tablet to small laptop (760–1199px): three columns leave its long titles no room,
+   so each card lies wide, photo beside the words, one card under another */
+@media (min-width: 760px) and (max-width: 1199px) {
+  .upcoming-cards {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 880px;
+  }
+  .upcoming-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 0;
+    padding: 10px;
+  }
+  .upcoming-card > .upcoming-pic {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  .upcoming-card > .upcoming-pic img {
+    height: clamp(190px, 26vh, 230px);
+  }
+  .upcoming-card > :not(.upcoming-pic) {
+    grid-column: 2;
+  }
+  .upcoming-card .upcoming-meta {
+    padding-block-end: 16px;
+  }
+  .upcoming-card h3 {
+    font-size: min(1.35rem, calc((58cqi - 2 * var(--card-in)) / 21));
+  }
+  :lang(ar) .upcoming-card h3 {
+    font-size: min(1.5rem, calc((58cqi - 2 * var(--card-in)) / 16.6));
+  }
+}
+
+/* ── Phones: one spacing system, measured, with the same room on every side ──
+   40px side margins on the page. Every section keeps 64px of clear space above its content
+   (below the header bar) and 64px below it. Every card keeps its photo 12px in from the edge,
+   and its words 40px in from the left, right and bottom. 48px between cards. */
+@media (max-width: 639px) {
+  :root {
+    --gutter: 40px;
+  }
+  main > .section:not(.hero),
+  .explore-grid {
+    padding-block: calc(var(--header-h) + 64px) 64px;
+  }
+  main > .section.placeholder {
+    padding-block: 0;
+  }
+  .placeholder-body {
+    padding-block: calc(var(--header-h) + 64px) 64px;
+  }
+
+  /* photo cards: photo 12px in, words 40px in on three sides */
+  .lab-card,
+  .upcoming-card {
+    --card-in: 28px;
+    padding: 12px 12px 40px;
+  }
+  .product-card {
+    --card-in: 40px;
+    padding: 40px;
+  }
+  .product-pic {
+    margin: -28px -28px 28px;
+  }
+  .lab-card h3,
+  .upcoming-card .upcoming-type {
+    margin-block-start: 28px;
+  }
+  .lab-card-btn {
+    margin-block-start: 28px;
+  }
+  /* calendar rows have no photo: 32px on every side */
+  .cal-entry {
+    padding: 32px;
+  }
+
+  /* 48px between cards, and between a heading or intro and the cards below it */
+  .lab-cards,
+  .upcoming-cards,
+  .product-grid,
+  .cal-list,
+  .ig-grid {
+    gap: 48px;
+  }
+  .ig-grid {
+    gap: 16px;
+  }
+  .lab-cards,
+  .upcoming-cards,
+  .product-grid,
+  .placeholder :is(.lab-cards, .upcoming-cards) {
+    margin-block-start: 48px;
+  }
+}
+
+/* English names (Nose to Nose Club, Iso E Super) on Arabic pages keep their own letter order
+   but sit on the right with the Arabic around them */
+[dir="rtl"] [dir="auto"] {
+  text-align: right;
+}
+
+/* ── Card words line up with the photo's edges ──
+   One inset for everything in a photo card: the photo and the words share the same left and right
+   edges (right and left in Arabic), and the same space sits under the last line. */
+.lab-card,
+.upcoming-card,
+.product-card {
+  --card-pad: clamp(16px, 1.6vw, 22px);
+  --card-in: 0px;
+  padding: var(--card-pad);
+}
+main .lab-card > :not(.lab-card-pic),
+main .upcoming-card > :not(.upcoming-pic) {
+  margin-inline: 0;
+}
+main .product-card .product-pic {
+  margin: 0 0 clamp(20px, 2.6vh, 26px);
+}
+@media (max-width: 639px) {
+  .lab-card,
+  .upcoming-card,
+  .product-card {
+    --card-pad: 20px;
+    padding: var(--card-pad);
+  }
+}
+@media (min-width: 760px) and (max-width: 1199px) {
+  main .upcoming-card {
+    column-gap: 28px;
+  }
+}
+@media (min-width: 760px) and (max-width: 1199px) {
+  /* wide cards: the words start level with the photo's top and end level with its bottom */
+  main .upcoming-card .upcoming-type {
+    margin-block-start: 0;
+  }
+  main .upcoming-card .upcoming-meta {
+    padding-block-end: 0;
+  }
+}
