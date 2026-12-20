@@ -3817,46 +3817,6 @@ main .lab-card h3 {
   }
 }
 
-/* ── Whole photos in every frame ──
-   The placeholder photos are 4:5 portraits with the subject low in the picture.
-   Frames take the same 4:5 shape, so nothing is cropped away. */
-main :is(.lab-card-pic, .upcoming-pic) img,
-main .course-card .lab-card-pic img,
-main .upcoming-card > .upcoming-pic img,
-.explore-frame img {
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-.explore-frame img:not(:first-child) {
-  aspect-ratio: auto;
-}
-/* Desktop: the offers photo stays within the screen's height */
-@media (min-width: 1024px) {
-  .explore-grid > .explore-frame {
-    max-width: min(100%, calc((100svh - var(--header-h) - 120px) * 0.8));
-    justify-self: center;
-  }
-}
-
-/* ── Hero photo shown whole: the frame takes the photo's tall 9:16 shape ── */
-.hero .hero-photo {
-  width: fit-content;
-  max-width: none;
-}
-.hero .hero-photo img {
-  display: block;
-  width: auto;
-  height: min(64svh, 600px);
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
-}
-@media (max-width: 899px) {
-  .hero .hero-photo img {
-    height: clamp(260px, 46svh, 500px);
-  }
-}
-
 /* ── Shop: three products to a row from tablet width up, two on phones ── */
 .product-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4047,4 +4007,26 @@ main .upcoming-card > .upcoming-pic img,
   main .upcoming-card h3 {
     font-size: min(1.35rem, calc((58cqi - 2 * var(--card-in)) / 21.8));
   }
+}
+
+/* ── Frames keep their size; each crop is aimed at the photo's subject ──
+   The placeholder photos have their table, bench or bottles in the lower part,
+   under a stretch of plain wall, so the crop sits low. */
+main :is(.lab-card-pic, .upcoming-pic) img,
+.explore-frame img,
+.about-frame img,
+.statement .frame img {
+  object-fit: cover;
+  object-position: 50% 80%;
+}
+main img[src*="service-"] {
+  object-position: 50% 68%;
+}
+/* the hero door: the whole doorway, from the arch to the step */
+.hero-photo img {
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+:is(main, .explore) img:is([src*="course-"], [src*="lab-"], [src*="pkg-"], [src*="community-"], [src*="event-"]) {
+  object-position: 50% 80%;
 }
