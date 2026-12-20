@@ -35,6 +35,8 @@ export function Header({ lang }: { lang: Locale }) {
     return () => window.removeEventListener("resize", measure);
   }, [island]);
   const base = withBase(`/${lang}/`);
+  // The island fades away while reading down, so it never sits over a heading, and comes back on the first scroll up
+  const islandShown = past && !open && (!hidden || island);
 
   useEffect(() => {
     let raf = 0;
@@ -165,7 +167,7 @@ export function Header({ lang }: { lang: Locale }) {
 
     {/* Past the hero only the wordmark stays, in a small glass island at the top.
         Clicking it morphs the island open to show the navigation. */}
-    <div className="island" ref={islandRef} data-show={past && !open} data-open={island} inert={!(past && !open)}>
+    <div className="island" ref={islandRef} data-show={islandShown} data-open={island} inert={!islandShown}>
       <button
         ref={islandBtn}
         type="button"

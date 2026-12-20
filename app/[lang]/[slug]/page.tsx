@@ -143,7 +143,7 @@ export default async function Placeholder({ params }: { params: Promise<{ lang: 
   const u = pageUi[lang];
   return (
     <>
-    <section className="section page-dots pearl placeholder" aria-labelledby="page-title">
+    <section className="section pearl placeholder" aria-labelledby="page-title">
       <HeroBackdrop lead />
       <div className="wrap placeholder-body">
         <a className="link back back--top" href={withBase(`/${lang}/`)}>

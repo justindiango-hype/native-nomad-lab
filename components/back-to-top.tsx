@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-// A small round button with the NNL mark that appears once the visitor is past the first screen.
+// A small round button with an up arrow that appears once the visitor is past the first screen.
 export function BackToTop({ label }: { label: string }) {
   const [show, setShow] = useState(false);
 
@@ -37,7 +37,9 @@ export function BackToTop({ label }: { label: string }) {
         document.getElementById("main")?.focus({ preventScroll: true });
       }}
     >
-      <span className="brand-mark" aria-hidden="true" />
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 19V5M6 11l6-6 6 6" />
+      </svg>
     </button>
   );
 }

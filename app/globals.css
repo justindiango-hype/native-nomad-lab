@@ -226,7 +226,6 @@ h3 {
 .frame {
   position: relative;
   padding: clamp(14px, 1.8vw, 24px);
-  background: var(--ivory);
   overflow: hidden;
 }
 .frame img {
@@ -242,8 +241,8 @@ h3 {
   inset-inline: 10px;
   height: 4px;
   background:
-    radial-gradient(circle, var(--roasted) 1.6px, transparent 2px) left / 4px 4px no-repeat,
-    radial-gradient(circle, var(--roasted) 1.6px, transparent 2px) right / 4px 4px no-repeat;
+    radial-gradient(circle, var(--dot, var(--roasted)) 1.6px, transparent 2px) left / 4px 4px no-repeat,
+    radial-gradient(circle, var(--dot, var(--roasted)) 1.6px, transparent 2px) right / 4px 4px no-repeat;
   pointer-events: none;
 }
 .dots::before {
@@ -1544,29 +1543,31 @@ h1, h2, h3, p, li, a, button, dt, dd, label, legend {
   color: var(--roasted);
 }
 
-/* Brief p.5: content blocks are ivory or stone panels with Dune hairlines */
-.frame {
-  border: 1px solid var(--dune);
+/* Photo frames and the Instagram tiles are frosted glass: translucent ivory over the
+   pearl ground, blurred behind, with a light edge and a Dune hairline */
+.frame,
+.ig-tile {
+  background: rgba(244, 238, 227, 0.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(204, 192, 166, 0.35),
+    0 24px 48px -32px rgba(34, 32, 20, 0.45);
 }
-
-/* Brief p.5: the four-dot corner mark as a section marker, like the corners of her brief's pages */
-.page-dots::before,
-.page-dots::after {
-  content: "";
-  position: absolute;
-  inset-inline: clamp(14px, 2.2vw, 32px);
-  height: 5px;
-  background:
-    radial-gradient(circle, currentColor 1.8px, transparent 2.3px) left / 5px 5px no-repeat,
-    radial-gradient(circle, currentColor 1.8px, transparent 2.3px) right / 5px 5px no-repeat;
-  opacity: 0.55;
-  pointer-events: none;
+/* on the dark sections the glass is smoky: a little ivory, a pale edge, sand dots */
+:is(.section--dark, .section--roasted, .explore) .frame .series {
+  color: var(--sand);
 }
-.page-dots::before {
-  top: clamp(14px, 2.2vw, 32px);
-}
-.page-dots::after {
-  bottom: clamp(14px, 2.2vw, 32px);
+:is(.section--dark, .section--roasted, .explore) .frame {
+  --dot: var(--sand);
+  color: var(--sand);
+  background: rgba(244, 238, 227, 0.1);
+  border-color: rgba(244, 238, 227, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 24px 48px -30px rgba(0, 0, 0, 0.55);
 }
 
 /* Brief p.5: the same four dots frame the loading state */
@@ -1880,8 +1881,15 @@ main > .section {
   display: flex;
   flex-direction: column;
   padding: 10px 10px clamp(18px, 2.4vh, 26px);
-  background: var(--ivory);
-  border: 1px solid var(--dune);
+  /* frosted glass over the pearl ground: translucent ivory, blurred behind, Dune hairline */
+  background: rgba(244, 238, 227, 0.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(204, 192, 166, 0.35),
+    0 24px 48px -32px rgba(34, 32, 20, 0.45);
   color: var(--roasted);
 }
 /* the four-dot corner mark */
@@ -2234,8 +2242,15 @@ main > .section {
   display: flex;
   flex-direction: column;
   padding: 10px 10px clamp(16px, 2.2vh, 24px);
-  background: var(--ivory);
-  border: 1px solid var(--dune);
+  /* frosted glass over the pearl ground: translucent ivory, blurred behind, Dune hairline */
+  background: rgba(244, 238, 227, 0.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(204, 192, 166, 0.35),
+    0 24px 48px -32px rgba(34, 32, 20, 0.45);
 }
 .upcoming-card::before {
   content: "";
@@ -2335,8 +2350,6 @@ main > .section {
 .ig-tile {
   display: block;
   padding: 6px;
-  background: var(--ivory);
-  border: 1px solid var(--dune);
 }
 .ig-tile img {
   width: 100%;
@@ -2654,8 +2667,9 @@ main > .section {
   transform: none;
   pointer-events: auto;
 }
-.to-top .brand-mark {
-  height: 24px;
+.to-top svg {
+  width: 20px;
+  height: 20px;
 }
 .to-top:active {
   transform: scale(0.96);
@@ -2844,5 +2858,49 @@ main > .section {
   }
   .service-forms {
     gap: 120px;
+  }
+  /* a smaller island on phones */
+  .island {
+    top: 10px;
+    padding: 3px;
+  }
+  .island-logo {
+    height: 34px;
+    padding: 0 16px;
+  }
+  .island-logo .logo {
+    width: 112px;
+  }
+  /* cards: more room around the words */
+  .upcoming-card,
+  .lab-card {
+    padding: 12px 12px 30px;
+  }
+  .upcoming-card > :not(.upcoming-pic) {
+    margin-inline: 18px;
+  }
+  .lab-card h3,
+  .lab-card p,
+  .lab-card-btn {
+    margin-inline: 18px;
+  }
+  .upcoming-type {
+    margin-block-start: 26px;
+  }
+  .upcoming-card h3 {
+    margin-block-start: 12px;
+  }
+  .upcoming-note {
+    margin-block: 8px 24px;
+  }
+  .upcoming-meta {
+    gap: 6px;
+    padding-block-start: 18px;
+  }
+  .lab-card h3 {
+    margin-block-start: 26px;
+  }
+  .lab-card p {
+    margin-block: 10px 28px;
   }
 }

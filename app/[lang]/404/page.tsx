@@ -20,7 +20,7 @@ export default async function NotFoundPage({ params }: { params: Promise<{ lang:
   if (!isLocale(lang)) notFound();
   const u = pageUi[lang];
   return (
-    <section className="section page-dots pearl placeholder not-found" aria-labelledby="page-title">
+    <section className="section pearl placeholder not-found" aria-labelledby="page-title">
       <HeroBackdrop lead />
       <div className="wrap placeholder-body">
         <h1 id="page-title" data-blur-load>

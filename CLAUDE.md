@@ -34,7 +34,7 @@ We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for 
 - Hero header: NNL mark, the seven brief items (Courses, Membership Lab, Shop, Community, Services, Calendar, About), EN | AR, Cart, Book.
 - Past the hero: a glass island showing the full NATIVE NOMAD LAB wordmark; clicking it opens the menu.
 - Nav hover: the other links fade back and a small Caramel dot rises under the hovered link.
-- Round back-to-top button with the NNL mark, bottom right (bottom left in Arabic).
+- Round back-to-top button with an up arrow, bottom right (bottom left in Arabic).
 - Homepage order: Loader, Hero, What the Lab offers (six entry points, framed photo), Coming up (three events), About (roasted), Instagram, Sign-up, Visit (Sadu-style map), Footer.
 - Section headings come from her brief: "What the Lab offers" is from her Services purpose line ("Present what the Lab offers"). Don't invent section names.
 - Cards in a row line up: shared details such as date and place sit at the bottom of each card, so they align whatever the title length.

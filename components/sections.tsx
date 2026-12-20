@@ -103,7 +103,7 @@ export function Hero({ lang }: { lang: Locale }) {
 export function Statement({ lang }: { lang: Locale }) {
   const t = copy[lang].statement;
   return (
-    <section className="section section--roasted pearl pearl--dark page-dots statement" id="about" aria-labelledby="statement-title">
+    <section className="section section--roasted pearl pearl--dark statement" id="about" aria-labelledby="statement-title">
       <HeroBackdrop tone="roasted" />
       <div className="wrap statement-grid">
         <figure className="frame dots">
@@ -194,7 +194,7 @@ export function UpcomingCards({ lang }: { lang: Locale }) {
 export function Upcoming({ lang }: { lang: Locale }) {
   const t = copy[lang].upcoming;
   return (
-    <section className="section page-dots pearl upcoming" id="upcoming" aria-labelledby="upcoming-title">
+    <section className="section pearl upcoming" id="upcoming" aria-labelledby="upcoming-title">
       <HeroBackdrop />
       <div className="wrap">
         <h2 id="upcoming-title" data-blur>
@@ -214,7 +214,7 @@ export function InstagramFeed({ lang }: { lang: Locale }) {
   const t = copy[lang].instagram;
   const saved: Post[] = t.posts.map((p, i) => ({ id: p.id, src: withBase(`/img/ig/post-${i + 1}.jpg`), href: `https://www.instagram.com/p/${p.id}/`, alt: p.alt }));
   return (
-    <section className="section page-dots pearl instagram" id="instagram" aria-labelledby="instagram-title">
+    <section className="section pearl instagram" id="instagram" aria-labelledby="instagram-title">
       <HeroBackdrop />
       <div className="wrap">
         <h2 id="instagram-title" data-blur>
@@ -237,7 +237,7 @@ export function JoinSection({ lang, setup }: { lang: Locale; setup?: FormSetup }
   const t = copy[lang].join;
   const title = setup?.mode === "enquiry" ? t.enquiryTitle : t.title;
   return (
-    <section className="section section--dark pearl pearl--dark page-dots join" id="join" aria-labelledby="join-title">
+    <section className="section section--dark pearl pearl--dark join" id="join" aria-labelledby="join-title">
       <HeroBackdrop tone="charcoal" calm />
       <div className="wrap join-flow">
         <h2 id="join-title" data-blur>
@@ -253,7 +253,7 @@ export function JoinSection({ lang, setup }: { lang: Locale; setup?: FormSetup }
 // is one more entry in content/pages.ts.
 export function ServiceForms({ lang, services }: { lang: Locale; services: { name: string; topic: TopicKey }[] }) {
   return (
-    <section className="section section--dark pearl pearl--dark page-dots join" id="join" aria-label={copy[lang].join.enquiryTitle}>
+    <section className="section section--dark pearl pearl--dark join" id="join" aria-label={copy[lang].join.enquiryTitle}>
       <HeroBackdrop tone="charcoal" calm />
       <div className="wrap service-forms">
         {services.map((s) => (
@@ -272,7 +272,7 @@ export function ServiceForms({ lang, services }: { lang: Locale; services: { nam
 export function Visit({ lang }: { lang: Locale }) {
   const t = copy[lang].visit;
   return (
-    <section className="section page-dots pearl visit" id="visit" aria-labelledby="visit-title">
+    <section className="section pearl visit" id="visit" aria-labelledby="visit-title">
       <HeroBackdrop />
       <div className="wrap split">
         <div>

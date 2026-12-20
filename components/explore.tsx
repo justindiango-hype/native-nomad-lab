@@ -32,7 +32,7 @@ export function Explore({ title, items }: { title: string; items: ExploreItem[] 
 
 
   return (
-    <section className="explore page-dots" id="explore" aria-labelledby="ways-title">
+    <section className="explore" id="explore" aria-labelledby="ways-title">
       {items.map((it) => (
         <span key={it.key} id={it.anchor ? it.key : undefined} className="explore-anchor" />
       ))}
