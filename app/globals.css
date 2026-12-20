@@ -2024,6 +2024,18 @@ main > .section {
   margin-block-start: 20px;
 }
 
+/* Services: the service switch above the enquiry form, in the small spaced capitals of the filters */
+.topic-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin-block-end: 18px;
+}
+.join .topic-switch .shop-cat {
+  color: var(--sand);
+  text-align: start;
+}
+
 /* ── Community: the three programmes as cards, the next session above Book ── */
 .programme-next {
   display: grid;
@@ -3332,5 +3344,64 @@ main > .section.not-found {
   }
   .lab-card p {
     margin-block: 10px 28px;
+  }
+}
+
+/* ── Card text: compact, set in from the card's edges, short lines, with air around it ──
+   Applies to the lab, course and programme cards, the Coming up cards, shop cards and calendar entries. */
+.lab-card,
+.upcoming-card {
+  --card-in: clamp(22px, 2.2vw, 30px);
+  padding-block-end: clamp(26px, 3.4vh, 36px);
+}
+.lab-card > :not(.lab-card-pic),
+.upcoming-card > :not(.upcoming-pic) {
+  margin-inline: var(--card-in);
+}
+.lab-card h3,
+.upcoming-card h3 {
+  max-width: 15ch;
+  margin-block-start: clamp(22px, 3vh, 30px);
+  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.55rem);
+  line-height: 1.25;
+}
+.lab-card p,
+.upcoming-card .upcoming-note,
+.upcoming-meta,
+.programme-next {
+  max-width: 24ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.lab-card p {
+  margin-block-start: 10px;
+}
+.product-card {
+  --card-in: clamp(24px, 2.6vw, 32px);
+  padding: var(--card-in) var(--card-in) clamp(28px, 3.6vh, 38px);
+}
+.product-pic {
+  margin: calc(var(--card-in) * -1 + 10px) calc(var(--card-in) * -1 + 10px) clamp(24px, 3vh, 30px);
+}
+.product-name {
+  max-width: 15ch;
+  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.55rem);
+  line-height: 1.25;
+}
+.product-facts {
+  max-width: 26ch;
+  font-size: 0.95rem;
+}
+.cal-what p:not(.upcoming-type) {
+  max-width: 34ch;
+  font-size: 0.95rem;
+}
+@media (max-width: 639px) {
+  .lab-card,
+  .upcoming-card {
+    --card-in: 28px;
+  }
+  .product-card {
+    --card-in: 28px;
   }
 }

@@ -26,12 +26,13 @@ const CONTACT = "connect@nativenomadlab.com";
 
 // On other pages the form can open already set up: the mailing list with that page's interest
 // chosen, or an enquiry with its topic. A fixed topic skips the topic question; `only` keeps one kind of form.
-export type FormSetup = { mode?: Mode; interests?: InterestKey[]; topic?: TopicKey; topics?: TopicKey[]; only?: boolean };
+// `topicSwitch` shows the topics as a small switch above the form, in place of a question of their own.
+export type FormSetup = { mode?: Mode; interests?: InterestKey[]; topic?: TopicKey; topics?: TopicKey[]; only?: boolean; topicSwitch?: boolean; topicNames?: Partial<Record<TopicKey, string>> };
 
 export function JoinForm({ lang, setup = {} }: { lang: Locale; setup?: FormSetup }) {
   const t = copy[lang].join;
   const topicList = setup.topics ?? TOPICS;
-  const fixedTopic = setup.only && setup.topic && !setup.topics;
+  const fixedTopic = (setup.only && setup.topic && !setup.topics) || setup.topicSwitch;
   const uid = useId();
   const stepRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
@@ -189,6 +190,15 @@ export function JoinForm({ lang, setup = {} }: { lang: Locale; setup?: FormSetup
         </div>
       ) : (
         <form className="flow" onSubmit={next} noValidate>
+          {setup.topicSwitch && mode === "enquiry" ? (
+            <div className="topic-switch" role="group" aria-label={t.qTopic}>
+              {topicList.map((k) => (
+                <button key={k} type="button" className="shop-cat" aria-pressed={topic === k} onClick={() => setTopic(k)}>
+                  {setup.topicNames?.[k] ?? t.topics[k]}
+                </button>
+              ))}
+            </div>
+          ) : null}
           <div
             className="flow-progress"
             role="progressbar"

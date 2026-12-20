@@ -99,8 +99,9 @@ export default async function LangLayout({ children, params }: Props) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              // The loader plays on the language home pages only, wherever the site's folder is
-              "var d=document.documentElement;d.classList.add('js');try{if(location.pathname.slice(" + JSON.stringify(BASE_PATH.length) + ").match(/^\\/(en|ar)\\/?$/)&&!sessionStorage.getItem('nnl-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');history.scrollRestoration='manual';scrollTo(0,0)}}catch(e){}",
+              // The loader plays on the language home pages, wherever the site's folder is: on every arrival
+              // and every reload, and not when the visitor comes back to the homepage from another page of the site
+              "var d=document.documentElement;d.classList.add('js');try{var b=" + JSON.stringify(BASE_PATH) + ",n=performance.getEntriesByType('navigation')[0],inside=false;try{var r=new URL(document.referrer);inside=r.origin===location.origin&&/^\\/(en|ar)\\//.test(r.pathname.slice(b.length))}catch(e){}if(location.pathname.slice(b.length).match(/^\\/(en|ar)\\/?$/)&&(!inside||(n&&n.type==='reload'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');history.scrollRestoration='manual';scrollTo(0,0)}}catch(e){}",
           }}
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

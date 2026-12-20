@@ -74,7 +74,7 @@ function Extra({ lang, slug }: { lang: Locale; slug: PageKey }) {
             <p>{it.text}</p>
             {/* Services: each block opens the one enquiry form below with its service chosen */}
             {it.topic ? (
-              <NotifyButton className="btn btn--quiet btn--sm item-enquire" where={`service_${it.topic}`} label={u.enquire} prefill={{ mode: "enquiry", topic: it.topic }} />
+              <NotifyButton className="btn btn--sm item-enquire" where={`service_${it.topic}`} label={u.enquire} prefill={{ mode: "enquiry", topic: it.topic }} />
             ) : null}
           </li>
         ))}
@@ -135,8 +135,10 @@ const forms: Partial<Record<PageKey, FormSetup>> = {
 
 function NextStep({ lang, slug }: { lang: Locale; slug: PageKey }) {
   if (slug === "services") {
-    const topics = (pages[lang].services.items ?? []).flatMap((it) => (it.topic ? [it.topic] : []));
-    return <JoinSection lang={lang} setup={{ mode: "enquiry", only: true, topics }} />;
+    const items = (pages[lang].services.items ?? []).flatMap((it) => (it.topic ? [{ topic: it.topic, name: it.name }] : []));
+    const topics = items.map((it) => it.topic);
+    const topicNames = Object.fromEntries(items.map((it) => [it.topic, it.name]));
+    return <JoinSection lang={lang} setup={{ mode: "enquiry", only: true, topics, topicSwitch: true, topicNames }} />;
   }
   const setup = forms[slug];
   return setup ? <JoinSection lang={lang} setup={setup} /> : null;

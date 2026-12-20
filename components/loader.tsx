@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
-// First-visit intro: the four marks carved into the wall at Al Seef light up one by one, then the
-// panel lifts away. Shown once per browser session, only on the home page, skipped for reduced
-// motion. The page underneath is already rendered, so nothing waits on it.
+// Intro: the four marks carved into the wall at Al Seef light up one by one, then the panel lifts
+// away. On the home page, on every arrival and reload (the script in the layout decides), skipped
+// for reduced motion. The page underneath is already rendered, so nothing waits on it.
 export function Loader() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -12,9 +12,6 @@ export function Loader() {
     const root = document.documentElement;
     if (!root.classList.contains("intro")) return;
     window.scrollTo(0, 0);
-    try {
-      sessionStorage.setItem("nnl-intro", "1");
-    } catch {}
 
     let t1 = 0;
     let t2 = 0;
