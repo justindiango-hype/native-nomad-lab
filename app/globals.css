@@ -3816,3 +3816,25 @@ main .lab-card h3 {
     padding-block-start: calc(var(--header-h) + 20px);
   }
 }
+
+/* ── Whole photos in every frame ──
+   The placeholder photos are 4:5 portraits with the subject low in the picture.
+   Frames take the same 4:5 shape, so nothing is cropped away. */
+main :is(.lab-card-pic, .upcoming-pic) img,
+main .course-card .lab-card-pic img,
+main .upcoming-card > .upcoming-pic img,
+.explore-frame img {
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.explore-frame img:not(:first-child) {
+  aspect-ratio: auto;
+}
+/* Desktop: the offers photo stays within the screen's height */
+@media (min-width: 1024px) {
+  .explore-grid > .explore-frame {
+    max-width: min(100%, calc((100svh - var(--header-h) - 120px) * 0.8));
+    justify-self: center;
+  }
+}
