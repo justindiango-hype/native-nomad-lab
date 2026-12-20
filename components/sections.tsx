@@ -155,7 +155,10 @@ export function PackageCards({ lang }: { lang: Locale }) {
               style={i === 1 ? { objectPosition: "50% 80%" } : undefined}
             />
           </figure>
-          <h3>{p.name}</h3>
+          <h3>
+            {p.name}
+            {"length" in p && p.length ? <span className="lab-card-length"> {p.length}</span> : null}
+          </h3>
           {p.text ? <p>{p.text}</p> : null}
           {/* Before opening, booking lab time starts with the sign-up form further down this page */}
           <NotifyButton className="btn lab-card-btn" where={`lab_${i}`} label={t.cardCta} prefill={{ mode: "join", interest: "lab" }} />

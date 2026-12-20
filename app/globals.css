@@ -3788,3 +3788,9 @@ main :is(.lab-card p, .upcoming-card .upcoming-note, .upcoming-meta, .programme-
 main .lab-card h3 {
   font-weight: 500;
 }
+
+/* Membership Lab: a package's length sits after its name, small and in the regular weight */
+.lab-card h3 .lab-card-length {
+  font-size: 0.55em;
+  font-weight: 300;
+}
