@@ -78,7 +78,7 @@ const en: Record<PageKey, Page> = {
   },
   "private-sessions": {
     title: "Private sessions and space hire",
-    lead: "Private sessions, and the teaching room for hire.",
+    lead: "The teaching room can be hired.",
   },
   "field-experiences": {
     title: "Field experiences",
@@ -146,7 +146,7 @@ const ar: Record<PageKey, Page> = {
   },
   "private-sessions": {
     title: "الجلسات الخاصة واستئجار المكان",
-    lead: "جلسات خاصة، وقاعة التعليم متاحة للاستئجار.",
+    lead: "يمكن استئجار قاعة التعليم.",
   },
   "field-experiences": {
     title: "التجارب الميدانية",
@@ -264,13 +264,13 @@ export const community: Record<Locale, { programmes: Programme[]; nextLabel: str
 };
 
 // Courses (brief p.9): the course formats, each one a card with a Book button. Private sessions are by enquiry.
-type CourseFormat = { key: string; img: string; pic: "courses" | "arcade" | "lab" | "net"; name: string; length: string; note?: string };
+type CourseFormat = { key: string; img: string; pic: "courses" | "arcade" | "lab" | "net"; name: string; length?: string; note?: string };
 export const courses: Record<Locale, { formats: CourseFormat[]; privateTitle: string; privateText: string }> = {
   en: {
     formats: [
       { key: "intro", img: "bg-courses", pic: "courses", name: "Introduction", length: "60 to 120 minutes", note: "Introduction to technical perfumery, in English or in Arabic" },
-      { key: "half", img: "arcade", pic: "arcade", name: "Half-day course", length: "Half a day" },
-      { key: "full", img: "bg-lab", pic: "lab", name: "Full-day course", length: "A full day" },
+      { key: "half", img: "arcade", pic: "arcade", name: "Half-day course" },
+      { key: "full", img: "bg-lab", pic: "lab", name: "Full-day course" },
       { key: "series", img: "net", pic: "net", name: "Course series", length: "Two to four sessions" },
     ],
     privateTitle: "Private sessions",
@@ -279,8 +279,8 @@ export const courses: Record<Locale, { formats: CourseFormat[]; privateTitle: st
   ar: {
     formats: [
       { key: "intro", img: "bg-courses", pic: "courses", name: "مقدمة", length: "من ٦٠ إلى ١٢٠ دقيقة", note: "مقدمة في صناعة العطور التقنية، بالإنجليزية أو بالعربية" },
-      { key: "half", img: "arcade", pic: "arcade", name: "دورة نصف يوم", length: "نصف يوم" },
-      { key: "full", img: "bg-lab", pic: "lab", name: "دورة يوم كامل", length: "يوم كامل" },
+      { key: "half", img: "arcade", pic: "arcade", name: "دورة نصف يوم" },
+      { key: "full", img: "bg-lab", pic: "lab", name: "دورة يوم كامل" },
       { key: "series", img: "net", pic: "net", name: "سلسلة جلسات", length: "من جلستين إلى أربع جلسات" },
     ],
     privateTitle: "الجلسات الخاصة",

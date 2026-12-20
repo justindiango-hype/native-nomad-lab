@@ -1529,8 +1529,7 @@ h1, h2, h3, p, li, a, button, dt, dd, label, legend {
 .site-footer nav a,
 .field-label,
 .tab,
-.contacts dt,
-.series {
+.contacts dt {
   font-size: 0.74rem;
   font-weight: 400;
   letter-spacing: 0.16em;
@@ -1547,21 +1546,13 @@ h1, h2, h3, p, li, a, button, dt, dd, label, legend {
 :lang(ar) .site-footer nav a,
 :lang(ar) .field-label,
 :lang(ar) .tab,
-:lang(ar) .contacts dt,
-:lang(ar) .series {
+:lang(ar) .contacts dt {
   font-size: 0.95rem;
   letter-spacing: 0;
   text-transform: none;
 }
 .lang-switch {
   font-size: 0.78rem;
-}
-
-/* Series label under a photo card, as on the Instagram cards */
-.series {
-  display: block;
-  margin-block-start: clamp(12px, 1.4vw, 18px);
-  color: var(--roasted);
 }
 
 /* Photo frames and the Instagram tiles are frosted glass: translucent ivory over the
@@ -1578,9 +1569,6 @@ h1, h2, h3, p, li, a, button, dt, dd, label, legend {
     0 24px 48px -32px rgba(34, 32, 20, 0.45);
 }
 /* on the dark sections the glass is smoky: a little ivory, a pale edge, sand dots */
-:is(.section--dark, .section--roasted, .explore) .frame .series {
-  color: var(--sand);
-}
 :is(.section--dark, .section--roasted, .explore) .frame {
   --dot: var(--sand);
   color: var(--sand);
@@ -2272,7 +2260,7 @@ main > .section {
   display: grid;
   gap: 2px;
   padding: 12px 16px;
-  min-width: 190px;
+  min-width: 0;
   background: var(--ivory);
   border: 1px solid var(--dune);
   color: var(--roasted);
@@ -2283,9 +2271,6 @@ main > .section {
 [dir="rtl"] .seef-card {
   inset-inline-start: auto;
   left: 50%;
-}
-.seef-place {
-  font-weight: 600;
 }
 .seef-open {
   font-size: 0.9rem;
@@ -3403,5 +3388,87 @@ main > .section.not-found {
   }
   .product-card {
     --card-in: 28px;
+  }
+}
+
+/* ── Homepage cards and entry text: as compact as the page cards ──
+   Coming up drops its hairline and sets date and place as quiet small lines under the note;
+   What the Lab offers keeps its description to short lines. */
+.upcoming-card .upcoming-type {
+  margin-block-start: clamp(22px, 3vh, 28px);
+}
+.upcoming-card h3 {
+  margin-block-start: 10px;
+}
+.upcoming-card .upcoming-note {
+  margin-block: 6px 0;
+}
+.upcoming-card .upcoming-meta {
+  gap: 2px;
+  padding-block-start: clamp(18px, 2.4vh, 24px);
+  border-block-start: 0;
+  font-size: 0.85rem;
+  color: var(--roasted);
+}
+.upcoming-pic img {
+  height: clamp(150px, 22vh, 230px);
+}
+.explore-text {
+  max-width: 28ch;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
+  line-height: 1.6;
+}
+@media (max-width: 639px) {
+  .upcoming-card .upcoming-type {
+    margin-block-start: 24px;
+  }
+  .upcoming-card .upcoming-note {
+    margin-block: 6px 0;
+  }
+  .upcoming-card .upcoming-meta {
+    gap: 2px;
+    padding-block-start: 20px;
+  }
+}
+
+/* ── What the Lab offers on wider screens: choices | description | photo ──
+   The heading runs across the top; the six choices stand in a column on the left, the chosen one's
+   words in the middle and its photo on the right. Hover or click swaps both (components/explore.tsx).
+   Phones keep the stacked order: choices, photo, words. */
+@media (min-width: 900px) {
+  .explore-grid {
+    grid-template-columns: minmax(150px, 0.5fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(32px, 4.5vw, 88px);
+  }
+  .explore-grid > h2:not(.explore-frame) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .explore-grid > .explore-list {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 2px;
+    margin-block-start: clamp(36px, 6vh, 64px);
+  }
+  .explore-grid > .explore-details {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    margin-block-start: clamp(36px, 6vh, 64px);
+  }
+  .explore-grid > .explore-frame {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: center;
+    justify-self: end;
+    margin: clamp(36px, 6vh, 64px) 0 0;
+    max-width: min(100%, calc((100svh - 300px) * 4 / 3));
+  }
+  .explore-name {
+    font-size: clamp(1.9rem, 1.2rem + 1.5vw, 2.8rem);
   }
 }

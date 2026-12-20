@@ -35,7 +35,7 @@ We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for 
 - Past the hero: a glass island showing the full NATIVE NOMAD LAB wordmark; clicking it opens the menu.
 - Nav hover: the other links fade back and a small Caramel dot rises under the hovered link.
 - Round back-to-top button with an up arrow, bottom right (bottom left in Arabic).
-- Homepage order: Loader, Hero, What the Lab offers (six entry points, framed photo), Coming up (three events), About (roasted), Instagram, Sign-up, Visit (Sadu-style map), Footer.
+- Homepage order: Loader, Hero, What the Lab offers (on desktop three columns: the six choices, the chosen one's words, its framed photo; hover or click swaps them; phones stack choices, photo, words), Coming up (three events), About (roasted), Instagram, Sign-up, Visit (Sadu-style map), Footer.
 - Section headings come from her brief: "What the Lab offers" is from her Services purpose line ("Present what the Lab offers"). Don't invent section names.
 - Cards in a row line up: shared details such as date and place sit at the bottom of each card, so they align whatever the title length.
 - Placeholder pages live in `app/[lang]/[slug]/` with content in `content/pages.ts` (including legal pages and checkout). Each starts with an arrow and "Home" (`components/back-home.tsx`), and most end in a next step (`forms` in that file): the sign-up with the page's interest chosen, or an enquiry form (on Services one form with a small switch between the services above it; each service block's orange Enquire opens it with that service chosen; also private sessions and contact).

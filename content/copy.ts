@@ -41,7 +41,6 @@ const en = {
     title: "Not a conventional perfume school",
     body: "A cultural and educational platform for exploring scent, inspired by Arabian Peninsula aromatic traditions with international perspectives.",
     founder: "Mouza Al Mehairi, Founder",
-    series: "Material / Studies",
   },
   ways: {
     title: "What the Lab offers",
@@ -92,9 +91,9 @@ const en = {
   },
   lab: {
     packages: [
-      { name: "Unlimited", text: "Unlimited lab time", alt: "A clay jar against a limewashed wall" },
+      { name: "Unlimited", text: "", alt: "A clay jar against a limewashed wall" },
       { name: "Nomad", text: "A few hours", alt: "A bicycle leaning on a sand-coloured wall" },
-      { name: "Day Pass", text: "A full day", alt: "A palm tree against a limewashed wall in daylight" },
+      { name: "Day Pass", text: "", alt: "A palm tree against a limewashed wall in daylight" },
     ],
     cardCta: "Book",
   },
@@ -184,7 +183,6 @@ const en = {
   visit: {
     title: "Al Seef, Dubai",
     emailLabel: "Email",
-    instagramLabel: "Instagram",
     hoursLabel: "Opening times",
     whatsappLabel: "WhatsApp",
     hours: "9 AM to 9 PM",
@@ -258,7 +256,6 @@ const ar: Copy = {
     title: "ليست مدرسة عطور تقليدية",
     body: "منصة ثقافية وتعليمية لاستكشاف العطر، تستلهم تقاليد العطور في شبه الجزيرة العربية وتنفتح على المنظورات العالمية.",
     founder: "موزة المهيري، المؤسِّسة",
-    series: "مادة / دراسات",
   },
   ways: {
     title: "ما يقدّمه المختبر",
@@ -309,9 +306,9 @@ const ar: Copy = {
   },
   lab: {
     packages: [
-      { name: "غير محدودة", text: "وقت غير محدود في المختبر", alt: "جرّة فخارية أمام جدار مطلي بالجير" },
+      { name: "غير محدودة", text: "", alt: "جرّة فخارية أمام جدار مطلي بالجير" },
       { name: "نوماد", text: "بضع ساعات", alt: "دراجة مستندة إلى جدار بلون الرمل" },
-      { name: "تذكرة يوم", text: "يوم كامل", alt: "نخلة أمام جدار مطلي بالجير في ضوء النهار" },
+      { name: "تذكرة يوم", text: "", alt: "نخلة أمام جدار مطلي بالجير في ضوء النهار" },
     ],
     cardCta: "احجز",
   },
@@ -401,7 +398,6 @@ const ar: Copy = {
   visit: {
     title: "السيف، دبي",
     emailLabel: "البريد الإلكتروني",
-    instagramLabel: "إنستغرام",
     hoursLabel: "مواعيد العمل",
     whatsappLabel: "واتساب",
     hours: "٩ صباحًا إلى ٩ مساءً",

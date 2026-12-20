@@ -13,7 +13,6 @@ const L = {
     deira: "DEIRA",
     fahidi: "AL FAHIDI",
     seef: "AL SEEF",
-    place: "Al Seef, Dubai",
     open: "Open in Google Maps",
     aria: "Map of Al Seef on the Bur Dubai side of Dubai Creek, opposite Deira, drawn in the style of Al Sadu weaving",
   },
@@ -22,7 +21,6 @@ const L = {
     deira: "ديرة",
     fahidi: "الفهيدي",
     seef: "السيف",
-    place: "السيف، دبي",
     open: "افتح في خرائط Google",
     aria: "خريطة للسيف على ضفة بر دبي من خور دبي، مقابل ديرة، مرسومة بأسلوب نسيج السدو",
   },
@@ -205,7 +203,6 @@ export function SeefMap({ lang }: { lang: Locale }) {
         </svg>
 
         <a className="seef-card" href={MAP_URL} target="_blank" rel="noopener">
-          <span className="seef-place">{t.place}</span>
           <span className="seef-open">{t.open}</span>
         </a>
       </div>

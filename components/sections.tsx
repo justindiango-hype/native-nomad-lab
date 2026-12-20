@@ -109,7 +109,6 @@ export function Statement({ lang }: { lang: Locale }) {
       <div className="wrap statement-grid">
         <figure className="frame dots">
           <Pic lang={lang} name="weave" />
-          <figcaption className="series">{t.series}</figcaption>
         </figure>
         <div>
           <h2 id="statement-title" data-blur>
@@ -187,7 +186,6 @@ export function AboutPage({ lang }: { lang: Locale }) {
             </div>
             <figure className="frame dots about-frame">
               <Pic lang={lang} name="weave" eager />
-              <figcaption className="series">{copy[lang].statement.series}</figcaption>
             </figure>
           </div>
         </div>
@@ -255,7 +253,7 @@ export function CourseCards({ lang }: { lang: Locale }) {
             </figure>
             <h3>{f.name}</h3>
             {f.note ? <p>{f.note}</p> : null}
-            <p className="course-length">{f.length}</p>
+            {f.length ? <p className="course-length">{f.length}</p> : null}
             <NotifyButton className="btn lab-card-btn" where={`course_${i}`} label={copy[lang].lab.cardCta} prefill={{ mode: "join", interest: "courses" }} />
           </li>
         ))}
@@ -383,14 +381,6 @@ export function Visit({ lang }: { lang: Locale }) {
               <dd>
                 <a href={t.whatsappHref} target="_blank" rel="noopener" dir="ltr">
                   {t.whatsapp}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt>{t.instagramLabel}</dt>
-              <dd>
-                <a href="https://www.instagram.com/nativenomad.lab/" target="_blank" rel="noopener" dir="ltr">
-                  @nativenomad.lab
                 </a>
               </dd>
             </div>
