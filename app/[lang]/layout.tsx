@@ -10,7 +10,7 @@ import { RevealController } from "@/components/reveal";
 import { Footer } from "@/components/sections";
 import { BackToTop } from "@/components/back-to-top";
 import { pageUi } from "@/content/pages";
-import { withBase } from "@/lib/base";
+import { BASE_PATH, withBase } from "@/lib/base";
 
 // Website text font (brief p.3: the designer proposes a clean, modern sans with Arabic coverage).
 // Readex Pro: SIL Open Font License, Latin and Arabic in one family, self-hosted at build time.
@@ -94,7 +94,8 @@ export default async function LangLayout({ children, params }: Props) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "var d=document.documentElement;d.classList.add('js');try{if(/^\\/(en|ar)\\/?$/.test(location.pathname)&&!sessionStorage.getItem('nnl-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');history.scrollRestoration='manual';scrollTo(0,0)}}catch(e){}",
+              // The loader plays on the language home pages only, wherever the site's folder is
+              "var d=document.documentElement;d.classList.add('js');try{if(location.pathname.slice(" + JSON.stringify(BASE_PATH.length) + ").match(/^\\/(en|ar)\\/?$/)&&!sessionStorage.getItem('nnl-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');history.scrollRestoration='manual';scrollTo(0,0)}}catch(e){}",
           }}
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

@@ -427,7 +427,8 @@ h3 {
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: 100svh;
+  min-height: 100vh;
+  min-height: 100lvh;
   padding-block: calc(var(--header-h) + 24px) 56px;
   display: flex;
   align-items: center;
@@ -1225,7 +1226,8 @@ html.had-intro { --wait: 0.2s; }
 .explore {
   position: relative;
   isolation: isolate;
-  min-height: 100svh;
+  min-height: 100vh;
+  min-height: 100lvh;
   display: flex;
   background: var(--charcoal);
   color: var(--ivory);
@@ -1596,10 +1598,11 @@ h1, h2, h3, p, li, a, button, dt, dd, label, legend {
 }
 
 /* Every section fills at least one full screen, on any device; content sits in its vertical middle.
-   svh follows the phone's visible area as the browser bars come and go; vh is the fallback. */
+   lvh is the screen with the browser bars tucked away (Safari on iPhone hides them as you scroll),
+   so a section is never shorter than the screen; vh is the fallback. */
 main > section {
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: 100lvh;
 }
 main > .section {
   display: flex;
@@ -2775,4 +2778,54 @@ main > .section {
 /* ── Page not found ── */
 .not-found .placeholder-actions {
   margin-block-start: clamp(28px, 4vh, 48px);
+}
+
+/* ── Phones: more air. Wider side margins, more room at the top and bottom of each section
+   and between its parts, so one idea sits on the screen at a time ── */
+@media (max-width: 639px) {
+  :root {
+    --gutter: clamp(28px, 8vw, 36px);
+  }
+  main > .section,
+  .explore-grid {
+    padding-block: calc(var(--header-h) + 48px) 104px;
+  }
+  .section h2 + .lead,
+  .section h2 + p,
+  .placeholder .lead {
+    margin-block-start: 24px;
+  }
+  .explore-list {
+    margin-block-start: 32px;
+  }
+  .explore-frame {
+    margin-block: 40px 8px;
+  }
+  .upcoming-cards,
+  .lab-cards,
+  .ig-grid,
+  .placeholder :is(.lab-cards, .upcoming-cards, .contacts, .placeholder-items, .placeholder-actions) {
+    margin-block-start: 44px;
+  }
+  .upcoming-cards,
+  .lab-cards {
+    gap: 44px;
+  }
+  .statement-grid,
+  .split {
+    gap: 56px;
+  }
+  .contacts {
+    margin-block-start: 40px;
+    gap: 26px;
+  }
+  .placeholder-items {
+    gap: 44px;
+  }
+  .flow {
+    margin-block-start: 44px;
+  }
+  .service-forms {
+    gap: 120px;
+  }
 }
