@@ -115,7 +115,18 @@ export function CalendarView({ lang }: { lang: Locale }) {
   return (
     <div className="cal">
       <div className="shop-tools">
-        <div className="shop-cats" role="group" aria-label={t.types.all}>
+        {/* Phones: the types in one dropdown */}
+        <label className="pick">
+          <span className="sr-only">{t.types.all}</span>
+          <select className="pick-select" value={type} onChange={(e) => setType(e.target.value as "all" | EntryType)}>
+            {TYPES.map((k) => (
+              <option key={k} value={k}>
+                {t.types[k]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <div className="shop-cats pick-wide" role="group" aria-label={t.types.all}>
           {TYPES.map((k) => (
             <button key={k} type="button" className="shop-cat" aria-pressed={type === k} onClick={() => setType(k)}>
               {t.types[k]}
@@ -167,6 +178,12 @@ function MonthGrid({ lang, ym, list, onPrev, onNext }: { lang: Locale; ym: strin
     return list.filter((e) => dayOf(e.start) <= day && day <= dayOf(e.end ?? e.start));
   };
   const num = (n: number) => n.toLocaleString(fmtLocale(lang));
+  // Tapping a day with something on shows its entries under the month; the first such day is shown to start
+  const firstOn = Array.from({ length: days }, (_, i) => i + 1).find((d) => on(d).length) ?? 0;
+  const [picked, setPicked] = useState<{ ym: string; d: number } | null>(null);
+  const day = picked && picked.ym === ym && on(picked.d).length ? picked.d : firstOn;
+  const dayLabel = (d: number) =>
+    new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(fmtLocale(lang), { day: "numeric", month: "long", timeZone: "UTC" });
   return (
     <div className="cal-grid-wrap">
       <div className="cal-grid-head">
@@ -195,18 +212,34 @@ function MonthGrid({ lang, ym, list, onPrev, onNext }: { lang: Locale; ym: strin
         {Array.from({ length: days }, (_, i) => {
           const items = on(i + 1);
           return (
-            <li key={i} className={`cal-day${items.length ? " cal-day--on" : ""}`}>
-              <span className="cal-num">{num(i + 1)}</span>
-              {items.map((e) => (
-                <span key={e.id} className="cal-chip" dir="auto">
-                  <span className="upcoming-dot" aria-hidden="true" />
-                  <span className="cal-chip-text">{e.title}</span>
-                </span>
-              ))}
+            <li key={i} className={`cal-day${items.length ? " cal-day--on" : ""}`} data-picked={items.length > 0 && day === i + 1}>
+              {items.length ? (
+                <button type="button" className="cal-day-btn" aria-pressed={day === i + 1} aria-label={`${dayLabel(i + 1)}: ${items.map((e) => e.title).join(", ")}`} onClick={() => setPicked({ ym, d: i + 1 })}>
+                  <span className="cal-num">{num(i + 1)}</span>
+                  {items.map((e) => (
+                    <span key={e.id} className="cal-chip" dir="auto">
+                      <span className="upcoming-dot" aria-hidden="true" />
+                      <span className="cal-chip-text">{e.title}</span>
+                    </span>
+                  ))}
+                </button>
+              ) : (
+                <span className="cal-num">{num(i + 1)}</span>
+              )}
             </li>
           );
         })}
       </ol>
+      {day ? (
+        <div className="cal-day-detail" aria-live="polite">
+          <h3>{dayLabel(day)}</h3>
+          <ul className="cal-list">
+            {on(day).map((e) => (
+              <EntryRow key={e.id} lang={lang} e={e} />
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -269,8 +269,8 @@ export const courses: Record<Locale, { formats: CourseFormat[]; privateTitle: st
   en: {
     formats: [
       { key: "intro", img: "course-intro", pic: "courses", name: "Introduction", length: "60 to 120 minutes", note: "Introduction to Technical Perfumery, in English or in Arabic" },
-      { key: "half", img: "course-half", pic: "arcade", name: "Half-Day Course" },
-      { key: "full", img: "course-full", pic: "full", name: "Full-Day Course" },
+      { key: "half", img: "course-half", pic: "arcade", name: "Half-Day Course", length: "About four hours", note: "Build a first accord from raw materials" },
+      { key: "full", img: "course-full", pic: "full", name: "Full-Day Course", length: "About seven hours", note: "Compose a finished fragrance to take home" },
       { key: "series", img: "course-series", pic: "net", name: "Course Series", length: "Two to four sessions" },
     ],
     privateTitle: "Private Sessions",
@@ -279,8 +279,8 @@ export const courses: Record<Locale, { formats: CourseFormat[]; privateTitle: st
   ar: {
     formats: [
       { key: "intro", img: "course-intro", pic: "courses", name: "مقدمة", length: "من ٦٠ إلى ١٢٠ دقيقة", note: "مقدمة في صناعة العطور التقنية، بالإنجليزية أو بالعربية" },
-      { key: "half", img: "course-half", pic: "arcade", name: "دورة نصف يوم" },
-      { key: "full", img: "course-full", pic: "full", name: "دورة يوم كامل" },
+      { key: "half", img: "course-half", pic: "arcade", name: "دورة نصف يوم", length: "نحو أربع ساعات", note: "ابنِ أول تركيبة عطرية من المواد الخام" },
+      { key: "full", img: "course-full", pic: "full", name: "دورة يوم كامل", length: "نحو سبع ساعات", note: "ركّب عطرًا مكتملًا تأخذه معك" },
       { key: "series", img: "course-series", pic: "net", name: "سلسلة جلسات", length: "من جلستين إلى أربع جلسات" },
     ],
     privateTitle: "الجلسات الخاصة",

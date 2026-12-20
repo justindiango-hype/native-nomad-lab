@@ -41,6 +41,17 @@ export function Explore({ title, items }: { title: string; items: ExploreItem[] 
         <h2 id="ways-title" data-blur>
           <Words text={title} />
         </h2>
+        {/* Phones and tablets: the six choices in one dropdown */}
+        <label className="pick explore-pick">
+          <span className="sr-only">{title}</span>
+          <select className="pick-select" value={on} onChange={(e) => setOn(Number(e.target.value))}>
+            {items.map((it, i) => (
+              <option key={it.key} value={i}>
+                {it.title}
+              </option>
+            ))}
+          </select>
+        </label>
         <ul className="explore-list">
           {items.map((it, i) => (
             <li key={it.key}>
