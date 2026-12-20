@@ -1,5 +1,6 @@
 // Placeholder pages for the full site (brief pp.8–10). Wording follows the brief; the rest comes from Mouza later.
 import type { Locale } from "@/lib/i18n";
+import type { TopicKey } from "@/content/copy";
 
 export const pageKeys = [
   "courses",
@@ -22,7 +23,7 @@ export type PageKey = (typeof pageKeys)[number];
 export const legalKeys = ["terms", "cancellations", "shipping"] as const;
 export type LegalKey = (typeof legalKeys)[number];
 
-type Item = { name: string; text: string };
+type Item = { name: string; text: string; topic?: TopicKey };
 type Page = { title: string; lead: string; items?: Item[] };
 
 const en: Record<PageKey, Page> = {
@@ -51,8 +52,8 @@ const en: Record<PageKey, Page> = {
     title: "Services",
     lead: "By enquiry. No public fragrance releases.",
     items: [
-      { name: "Compounding", text: "For independent perfumers." },
-      { name: "Bespoke creation", text: "Fragrances composed from scratch, never from a fragrance library." },
+      { name: "Compounding", text: "For independent perfumers.", topic: "compounding" },
+      { name: "Bespoke creation", text: "Fragrances composed from scratch, never from a fragrance library.", topic: "bespoke" },
     ],
   },
   calendar: {
@@ -62,6 +63,11 @@ const en: Record<PageKey, Page> = {
   about: {
     title: "About",
     lead: "A cultural and educational platform for exploring scent, inspired by Arabian Peninsula aromatic traditions with international perspectives.",
+    // Brief p.2 and p.8. The founder's story itself comes from Mouza.
+    items: [
+      { name: "Not a conventional perfume school", text: "It teaches, hosts a membership lab for independent perfumers, builds a community around scent, and creates fragrances." },
+      { name: "Mouza Al Mehairi", text: "Founder" },
+    ],
   },
   contact: {
     title: "Contact and visit",
@@ -119,8 +125,8 @@ const ar: Record<PageKey, Page> = {
     title: "الخدمات",
     lead: "عبر الاستفسار. لا نطرح عطورًا للجمهور.",
     items: [
-      { name: "تركيب العطور", text: "لصانعي العطور المستقلين." },
-      { name: "ابتكار عطر خاص", text: "عطور تُؤلَّف من الصفر، لا من مكتبة عطور جاهزة." },
+      { name: "تركيب العطور", text: "لصانعي العطور المستقلين.", topic: "compounding" },
+      { name: "ابتكار عطر خاص", text: "عطور تُؤلَّف من الصفر، لا من مكتبة عطور جاهزة.", topic: "bespoke" },
     ],
   },
   calendar: {
@@ -130,6 +136,10 @@ const ar: Record<PageKey, Page> = {
   about: {
     title: "عن المختبر",
     lead: "منصة ثقافية وتعليمية لاستكشاف العطر، تستلهم تقاليد العطور في شبه الجزيرة العربية وتنفتح على المنظورات العالمية.",
+    items: [
+      { name: "ليست مدرسة عطور تقليدية", text: "يعلّم، ويستضيف مختبر عضوية لصانعي العطور المستقلين، ويبني مجتمعًا حول العطر، ويبتكر العطور." },
+      { name: "موزة المهيري", text: "المؤسِّسة" },
+    ],
   },
   contact: {
     title: "التواصل والزيارة",
@@ -232,7 +242,8 @@ export const pageUi = {
     footerLegal: "Legal",
     bookCourse: "Book a course",
     bookLab: "Book lab time",
-    interest: "Join the interest list",
+    notFound: "Page not found",
+    notFoundLead: "This page does not exist or has moved.",
   },
   ar: {
     updated: "آخر تحديث: ديسمبر ٢٠٢٦",
@@ -243,6 +254,7 @@ export const pageUi = {
     footerLegal: "قانوني",
     bookCourse: "احجز دورة",
     bookLab: "احجز وقتًا في المختبر",
-    interest: "انضم إلى قائمة المهتمين",
+    notFound: "لم نجد هذه الصفحة",
+    notFoundLead: "هذه الصفحة غير موجودة أو نُقلت.",
   },
 } as const;

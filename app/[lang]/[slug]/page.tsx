@@ -5,7 +5,8 @@ import { legal, legalKeys, pageKeys, pageUi, pages, type LegalKey, type PageKey 
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { Words } from "@/components/words";
-import { PackageCards, UpcomingCards } from "@/components/sections";
+import { JoinSection, PackageCards, ServiceForms, UpcomingCards } from "@/components/sections";
+import type { FormSetup } from "@/components/join-form";
 import { CheckoutSample, ProductGrid } from "@/components/cart";
 
 // Placeholder pages for the full site, and placeholder legal pages. One route serves them all.
@@ -108,13 +109,29 @@ function Extra({ lang, slug }: { lang: Locale; slug: PageKey }) {
       </div>
     );
   if (slug === "checkout") return <CheckoutSample lang={lang} />;
-  if (slug === "field-experiences")
-    return (
-      <a className="link" href={`/${lang}/#join`}>
-        {u.interest}
-      </a>
-    );
   return null;
+}
+
+// The next step under each page (brief p.8 and p.11): before opening, the mailing list with the
+// page's interest chosen, or the enquiry forms for services, private sessions and contact.
+const forms: Partial<Record<PageKey, FormSetup>> = {
+  courses: { interests: ["courses"] },
+  "membership-lab": { interests: ["lab"] },
+  community: { interests: ["community"] },
+  calendar: { interests: ["calendar"] },
+  "field-experiences": { interests: ["field"] },
+  "gift-cards": { interests: ["courses", "lab"] },
+  "private-sessions": { mode: "enquiry", topic: "private", only: true },
+  contact: { mode: "enquiry", only: true },
+};
+
+function NextStep({ lang, slug }: { lang: Locale; slug: PageKey }) {
+  if (slug === "services") {
+    const services = (pages[lang].services.items ?? []).flatMap((it) => (it.topic ? [{ name: it.name, topic: it.topic }] : []));
+    return <ServiceForms lang={lang} services={services} />;
+  }
+  const setup = forms[slug];
+  return setup ? <JoinSection lang={lang} setup={setup} /> : null;
 }
 
 export default async function Placeholder({ params }: { params: Promise<{ lang: string; slug: string }> }) {
@@ -124,6 +141,7 @@ export default async function Placeholder({ params }: { params: Promise<{ lang: 
   const p = pages[lang][slug];
   const u = pageUi[lang];
   return (
+    <>
     <section className="section page-dots pearl placeholder" aria-labelledby="page-title">
       <HeroBackdrop lead />
       <div className="wrap placeholder-body">
@@ -137,5 +155,7 @@ export default async function Placeholder({ params }: { params: Promise<{ lang: 
         <Extra lang={lang} slug={slug} />
       </div>
     </section>
+    <NextStep lang={lang} slug={slug} />
+    </>
   );
 }

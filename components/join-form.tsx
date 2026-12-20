@@ -23,18 +23,24 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ENDPOINT = "/api/join";
 const CONTACT = "connect@nativenomadlab.com";
 
-export function JoinForm({ lang }: { lang: Locale }) {
+// On other pages the form can open already set up: the mailing list with that page's interest
+// chosen, or an enquiry with its topic. A fixed topic skips the topic question; `only` keeps one kind of form.
+export type FormSetup = { mode?: Mode; interests?: InterestKey[]; topic?: TopicKey; topics?: TopicKey[]; only?: boolean };
+
+export function JoinForm({ lang, setup = {} }: { lang: Locale; setup?: FormSetup }) {
   const t = copy[lang].join;
+  const topicList = setup.topics ?? TOPICS;
+  const fixedTopic = setup.only && setup.topic && !setup.topics;
   const uid = useId();
   const stepRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
 
-  const [mode, setMode] = useState<Mode>("join");
+  const [mode, setMode] = useState<Mode>(setup.mode ?? "join");
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
-  const [interests, setInterests] = useState<InterestKey[]>([]);
-  const [topic, setTopic] = useState<TopicKey>("bespoke");
+  const [interests, setInterests] = useState<InterestKey[]>(setup.interests ?? []);
+  const [topic, setTopic] = useState<TopicKey>(setup.topic ?? topicList[0]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -42,7 +48,7 @@ export function JoinForm({ lang }: { lang: Locale }) {
   const [company, setCompany] = useState(""); // honeypot
   const [error, setError] = useState("");
 
-  const flow = FLOWS[mode];
+  const flow = mode === "enquiry" && fixedTopic ? FLOWS.enquiry.slice(1) : FLOWS[mode];
   const step = flow[index];
   const last = index === flow.length - 1;
 
@@ -60,8 +66,8 @@ export function JoinForm({ lang }: { lang: Locale }) {
     const onPrefill = (e: Event) => {
       const p = (e as CustomEvent<Prefill>).detail;
       if (p.interest) setInterests((cur) => (cur.includes(p.interest!) ? cur : [...cur, p.interest!]));
-      if (p.topic) setTopic(p.topic);
-      begin(p.mode);
+      if (p.topic && !setup.only) setTopic(p.topic);
+      begin(setup.only ? (setup.mode ?? "join") : p.mode);
     };
     window.addEventListener("nnl:prefill", onPrefill);
     return () => window.removeEventListener("nnl:prefill", onPrefill);
@@ -93,6 +99,7 @@ export function JoinForm({ lang }: { lang: Locale }) {
     setError(problem);
     if (problem) return;
     if (!last) {
+      moved.current = true;
       setIndex((i) => i + 1);
       return;
     }
@@ -125,6 +132,7 @@ export function JoinForm({ lang }: { lang: Locale }) {
 
   function back() {
     setError("");
+    moved.current = true;
     if (index > 0) setIndex((i) => i - 1);
   }
 
@@ -142,6 +150,7 @@ export function JoinForm({ lang }: { lang: Locale }) {
   const pick = (fn: () => void) => {
     fn();
     setError("");
+    moved.current = true;
     window.setTimeout(() => setIndex((i) => Math.min(i + 1, flow.length - 1)), 220);
   };
 
@@ -149,7 +158,7 @@ export function JoinForm({ lang }: { lang: Locale }) {
     step === "interests"
       ? INTERESTS.map((k) => ({ key: k, label: t.interests[k], on: interests.includes(k), act: () => toggle(k) }))
       : step === "topic"
-        ? TOPICS.map((k) => ({ key: k, label: t.topics[k], on: topic === k, act: () => pick(() => setTopic(k)) }))
+        ? topicList.map((k) => ({ key: k, label: t.topics[k], on: topic === k, act: () => pick(() => setTopic(k)) }))
         : step === "lang"
           ? (["en", "ar"] as Locale[]).map((l) => ({ key: l, label: t.langs[l], on: prefLang === l, act: () => setPrefLang(l) }))
           : [];
@@ -157,7 +166,7 @@ export function JoinForm({ lang }: { lang: Locale }) {
   const restart = () => {
     setStatus("idle");
     setIndex(0);
-    setInterests([]);
+    setInterests(setup.interests ?? []);
     setName("");
     setEmail("");
     setMessage("");
@@ -260,7 +269,7 @@ export function JoinForm({ lang }: { lang: Locale }) {
               <button type="button" className="flow-switch" onClick={back}>
                 {t.back}
               </button>
-            ) : (
+            ) : setup.only ? null : (
               <button type="button" className="flow-switch" onClick={() => begin(mode === "join" ? "enquiry" : "join")}>
                 {mode === "join" ? t.startEnquiry : t.start}
               </button>

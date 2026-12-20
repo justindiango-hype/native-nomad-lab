@@ -1,9 +1,10 @@
 import { Words } from "./words";
 import type { CSSProperties } from "react";
-import { copy, type InterestKey } from "@/content/copy";
+import { copy, type TopicKey } from "@/content/copy";
 import type { Locale } from "@/lib/i18n";
 import { Explore, type ExploreItem } from "./explore";
-import { JoinForm } from "./join-form";
+import { JoinForm, type FormSetup } from "./join-form";
+import { NotifyButton } from "./notify-button";
 import { HeroBackdrop } from "./hero-backdrop";
 import { InstagramGrid, type Post } from "./instagram-grid";
 import { legal, pageUi, pages } from "@/content/pages";
@@ -128,8 +129,8 @@ export function Ways({ lang }: { lang: Locale }) {
     text: it.text,
     src: `/img/bg-${tileFor[it.key]}.jpg`,
     alt: alt[lang][tileFor[it.key]],
-    cta: it.key === "services" ? t.enquire : t.notify,
-    prefill: it.key === "services" ? { mode: "enquiry", interest: "services" } : { mode: "join", interest: it.key as InterestKey },
+    cta: it.go,
+    href: `/${lang}/${it.href}/`,
     anchor: it.key !== "lab",
   }));
   return <Explore title={t.title} items={items} />;
@@ -155,9 +156,8 @@ export function PackageCards({ lang }: { lang: Locale }) {
           </figure>
           <h3>{p.name}</h3>
           {p.text ? <p>{p.text}</p> : null}
-          <a className="btn lab-card-btn" href={`/${lang}/book/`}>
-            {t.cardCta}
-          </a>
+          {/* Before opening, booking lab time starts with the sign-up form further down this page */}
+          <NotifyButton className="btn lab-card-btn" where={`lab_${i}`} label={t.cardCta} prefill={{ mode: "join", interest: "lab" }} />
         </li>
       ))}
     </ul>
@@ -178,7 +178,7 @@ export function UpcomingCards({ lang }: { lang: Locale }) {
             <span className="upcoming-dot" aria-hidden="true" />
             {it.type}
           </p>
-          <h3>{it.title}</h3>
+          <h3>{it.href ? <a className="card-link" href={`/${lang}/${it.href}/`}>{it.title}</a> : it.title}</h3>
           <p className="upcoming-note">{it.note}</p>
           <dl className="upcoming-meta">
             <dd>{it.date}</dd>
@@ -230,17 +230,39 @@ export function InstagramFeed({ lang }: { lang: Locale }) {
   );
 }
 
-export function JoinSection({ lang }: { lang: Locale }) {
+// The sign-up section. On other pages it opens set up for that page: the mailing list with the
+// page's interest chosen, or an enquiry. The id stays "join" so links and Book buttons land on it.
+export function JoinSection({ lang, setup }: { lang: Locale; setup?: FormSetup }) {
   const t = copy[lang].join;
+  const title = setup?.mode === "enquiry" ? t.enquiryTitle : t.title;
   return (
     <section className="section section--dark pearl pearl--dark page-dots join" id="join" aria-labelledby="join-title">
       <HeroBackdrop tone="charcoal" calm />
       <div className="wrap join-flow">
         <h2 id="join-title" data-blur>
-          <Words text={t.title} />
+          <Words text={title} />
         </h2>
-        {t.sub ? <p className="lead">{t.sub}</p> : null}
-        <JoinForm lang={lang} />
+        <JoinForm lang={lang} setup={setup} />
+      </div>
+    </section>
+  );
+}
+
+// Brief p.9, Services: an enquiry form for each service. One column per service, so a new service
+// is one more entry in content/pages.ts.
+export function ServiceForms({ lang, services }: { lang: Locale; services: { name: string; topic: TopicKey }[] }) {
+  return (
+    <section className="section section--dark pearl pearl--dark page-dots join" id="join" aria-label={copy[lang].join.enquiryTitle}>
+      <HeroBackdrop tone="charcoal" calm />
+      <div className="wrap service-forms">
+        {services.map((s) => (
+          <div key={s.topic} className="join-flow" id={`enquire-${s.topic}`}>
+            <h2 data-blur>
+              <Words text={s.name} />
+            </h2>
+            <JoinForm lang={lang} setup={{ mode: "enquiry", topic: s.topic, only: true }} />
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -256,7 +278,6 @@ export function Visit({ lang }: { lang: Locale }) {
           <h2 id="visit-title" data-blur>
           <Words text={t.title} />
         </h2>
-          {t.body ? <p className="lead">{t.body}</p> : null}
           <dl className="contacts">
             <div>
               <dt>{t.emailLabel}</dt>

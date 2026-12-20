@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { NotifyButton, type Prefill } from "./notify-button";
 import { Words } from "./words";
 import { HeroBackdrop } from "./hero-backdrop";
 
@@ -12,7 +11,7 @@ export type ExploreItem = {
   src: string;
   alt: string;
   cta: string;
-  prefill: Prefill;
+  href: string;
   anchor?: boolean;
 };
 
@@ -68,13 +67,9 @@ export function Explore({ title, items }: { title: string; items: ExploreItem[] 
             <div key={it.key} className="explore-detail" data-on={i === on} aria-hidden={i !== on}>
               <p className="explore-name">{it.title}</p>
               <p className="explore-text">{it.text}</p>
-              <NotifyButton
-                className="explore-cta"
-                where={`explore_${it.key}`}
-                label={it.cta}
-                prefill={it.prefill}
-                tabIndex={i === on ? undefined : -1}
-              />
+              <a className="explore-cta" href={it.href} tabIndex={i === on ? undefined : -1}>
+                {it.cta}
+              </a>
             </div>
           ))}
         </div>

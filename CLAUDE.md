@@ -24,7 +24,7 @@ We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for 
 
 ## Brand
 
-- Palette: Sand `#E9DDCD`, Dune `#CCC0A6`, Caramel `#BB9E6C`, Roasted `#5B493B`, Charcoal `#222014`, Ivory `#F4EEE3`, Burnt Orange `#B65A2E`, Grey-blue `#7C93A4` (hover and small markers only).
+- Palette: Sand `#E9DDCD`, Dune `#CCC0A6`, Pebble `#AAA798` (muted text on dark, disabled, hairlines), Caramel `#BB9E6C`, Roasted `#5B493B`, Charcoal `#222014`, Ivory `#F4EEE3`, Burnt Orange `#B65A2E`, Grey-blue `#7C93A4` (hover and small markers only).
 - Font: Readex Pro (stand-in proposal; her Adobe fonts Grange Light Extended and Courier New need her Adobe account).
 - Logos are in `public/brand/` (`mark.png` is the NNL mark from her Instagram profile). Never retype the wordmark.
 - Backgrounds: the animated pearl shader (`components/iridescence.tsx`, via `HeroBackdrop`) in pearl, roasted and charcoal tones. Light and dark sections alternate down the page.
@@ -38,7 +38,9 @@ We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for 
 - Homepage order: Loader, Hero, What the Lab offers (six entry points, framed photo), Coming up (three events), About (roasted), Instagram, Sign-up, Visit (Sadu-style map), Footer.
 - Section headings come from her brief: "What the Lab offers" is from her Services purpose line ("Present what the Lab offers"). Don't invent section names.
 - Cards in a row line up: shared details such as date and place sit at the bottom of each card, so they align whatever the title length.
-- Placeholder pages live in `app/[lang]/[slug]/` with content in `content/pages.ts` (including legal pages and checkout). Each has "Back to the homepage" at the top.
+- Placeholder pages live in `app/[lang]/[slug]/` with content in `content/pages.ts` (including legal pages and checkout). Each has "Back to the homepage" at the top, and most end in a next step (`forms` in that file): the sign-up with the page's interest chosen, or the enquiry forms (one per service on Services, private sessions, contact).
+- The six homepage entry points link to their pages. Membership Lab's Book cards land on that page's sign-up until booking exists.
+- Page not found: `app/[lang]/404/`, copied to `out/404.html`, `out/en/404.html` and `out/ar/404.html` by `scripts/postbuild.mjs`.
 
 ## Where things are
 

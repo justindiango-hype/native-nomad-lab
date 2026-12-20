@@ -36,6 +36,10 @@ export default async function Privacy({ params }: { params: Promise<{ lang: stri
           <p>{s.p}</p>
         </section>
       ))}
+      <section>
+        <h2>{t.analytics.h}</h2>
+        <p>{process.env.NEXT_PUBLIC_GA_ID ? t.analytics.google : t.analytics.cookieless}</p>
+      </section>
     </div>
   );
 }
