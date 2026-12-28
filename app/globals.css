@@ -2,7 +2,7 @@
    Palette, fonts and rules come from the brand brief (December 2026):
    - Burnt Orange only on the main action button. Grey-Blue for hover.
    - Caramel is a fine highlight, never body text.
-   - All text is Roasted on light grounds: no near-black type (Charcoal stays a background only).
+   - All text is Roasted on light grounds: no near-black type.
    - Grange Light Extended (English) and Courier New (Arabic) are the brand and logo fonts.
      Headings use the closest free fonts until her Adobe Fonts kit is connected: Lexend Exa
      (wide, light, geometric, like Grange) and Noto Naskh Arabic (the naskh letter shapes of
@@ -16,7 +16,6 @@
   --pebble: #aaa798;
   --caramel: #bb9e6c;
   --roasted: #5b493b;
-  --charcoal: #222014;
   --ivory: #f4eee3;
   --orange: #b65a2e;
   --greyblue: #7c93a4;
@@ -114,7 +113,7 @@ textarea {
   inset-inline-start: 12px;
   top: -80px;
   z-index: 100;
-  background: var(--charcoal);
+  background: var(--roasted);
   color: var(--sand);
   padding: 12px 18px;
 }
@@ -189,7 +188,7 @@ h3 {
   padding-block: clamp(72px, 10vw, 150px);
 }
 .section--dark {
-  background: var(--charcoal);
+  background: var(--roasted);
   color: var(--sand);
 }
 .section--roasted {
@@ -1085,8 +1084,9 @@ h3 {
   z-index: 200;
   align-items: center;
   justify-content: center;
-  background: var(--charcoal);
-  color: var(--roasted);
+  background: var(--roasted);
+  color: var(--mark-off);
+  --mark-off: #705d4d;
   cursor: pointer;
   opacity: 1;
   transition: opacity 0.9s var(--ease);
@@ -1120,8 +1120,8 @@ html.intro {
 }
 @keyframes light {
   from {
-    color: var(--roasted);
-    fill: var(--roasted);
+    color: var(--mark-off);
+    fill: var(--mark-off);
   }
   to {
     color: var(--caramel);
@@ -1133,7 +1133,7 @@ html.intro {
 }
 @keyframes light-line {
   from {
-    stroke: var(--roasted);
+    stroke: var(--mark-off);
   }
   to {
     stroke: var(--caramel);
@@ -1269,7 +1269,7 @@ html.had-intro { --wait: 0.2s; }
   min-height: 100vh;
   min-height: 100lvh;
   display: flex;
-  background: var(--charcoal);
+  background: var(--roasted);
   color: var(--ivory);
   overflow: clip;
 }
@@ -1566,7 +1566,7 @@ h1, h2, h3, p, li, a, button, dt, dd, label, legend {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
     inset 0 0 0 1px rgba(204, 192, 166, 0.35),
-    0 24px 48px -32px rgba(34, 32, 20, 0.45);
+    0 24px 48px -32px rgba(91, 73, 59, 0.45);
 }
 /* on the dark sections the glass is smoky: a little ivory, a pale edge, sand dots */
 :is(.section--dark, .section--roasted, .explore) .frame {
@@ -1737,7 +1737,7 @@ main > .section {
 }
 .flow .check input:checked {
   background: var(--sand);
-  box-shadow: inset 0 0 0 3px var(--charcoal);
+  box-shadow: inset 0 0 0 3px var(--roasted);
 }
 .flow .check input:focus-visible {
   outline-color: var(--ivory);
@@ -1867,9 +1867,8 @@ main > .section {
 .hero-bg[data-tone="roasted"] {
   background-color: var(--roasted);
 }
-.pearl.section--dark,
-.hero-bg[data-tone="charcoal"] {
-  background-color: var(--charcoal);
+.pearl.section--dark {
+  background-color: var(--roasted);
 }
 
 /* ── Membership Lab: three cards, as in her Rouge reference (brief p.7) ── */
@@ -1898,7 +1897,7 @@ main > .section {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
     inset 0 0 0 1px rgba(204, 192, 166, 0.35),
-    0 24px 48px -32px rgba(34, 32, 20, 0.45);
+    0 24px 48px -32px rgba(91, 73, 59, 0.45);
   color: var(--roasted);
 }
 /* the four-dot corner mark */
@@ -2072,7 +2071,7 @@ main > .section {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
     inset 0 0 0 1px rgba(204, 192, 166, 0.35),
-    0 24px 48px -32px rgba(34, 32, 20, 0.45);
+    0 24px 48px -32px rgba(91, 73, 59, 0.45);
 }
 @media (min-width: 900px) {
   .cal-entry {
@@ -2265,7 +2264,7 @@ main > .section {
   border: 1px solid var(--dune);
   color: var(--roasted);
   text-decoration: none;
-  box-shadow: 0 10px 24px -14px rgba(34, 32, 20, 0.45);
+  box-shadow: 0 10px 24px -14px rgba(91, 73, 59, 0.45);
   transition: transform 0.2s var(--ease), border-color 0.2s ease;
 }
 [dir="rtl"] .seef-card {
@@ -2319,12 +2318,12 @@ main > .section {
   max-width: calc(100vw - 20px);
   padding: 4px;
   border-radius: 30px;
-  background: rgba(34, 32, 20, 0.66);
+  background: rgba(91, 73, 59, 0.94);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
   backdrop-filter: blur(14px) saturate(1.3);
   box-shadow:
     inset 0 0 0 1px rgba(244, 238, 227, 0.14),
-    0 14px 30px -16px rgba(34, 32, 20, 0.6);
+    0 14px 30px -16px rgba(91, 73, 59, 0.6);
   color: var(--sand);
   transform: translateY(-14px) scale(0.94);
   opacity: 0;
@@ -2338,7 +2337,7 @@ main > .section {
     background-color 0.4s ease;
 }
 .island[data-open="true"] {
-  background: rgba(34, 32, 20, 0.9);
+  background: rgba(91, 73, 59, 0.94);
 }
 .island[data-show="true"] {
   transform: none;
@@ -2549,7 +2548,7 @@ main > .section {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
     inset 0 0 0 1px rgba(204, 192, 166, 0.35),
-    0 24px 48px -32px rgba(34, 32, 20, 0.45);
+    0 24px 48px -32px rgba(91, 73, 59, 0.45);
 }
 .upcoming-card::before {
   content: "";
@@ -2780,7 +2779,7 @@ main > .section.not-found {
   color: var(--roasted);
 }
 .cart::backdrop {
-  background: rgba(34, 32, 20, 0.4);
+  background: rgba(91, 73, 59, 0.4);
 }
 @media (prefers-reduced-motion: no-preference) {
   .cart[open] {
@@ -3016,7 +3015,7 @@ main > .section.not-found {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
     inset 0 0 0 1px rgba(204, 192, 166, 0.35),
-    0 24px 48px -32px rgba(34, 32, 20, 0.45);
+    0 24px 48px -32px rgba(91, 73, 59, 0.45);
   color: var(--roasted);
 }
 .product-card::before {
@@ -3113,7 +3112,7 @@ main > .section.not-found {
   padding: 0;
   border: 1px solid rgba(204, 192, 166, 0.55);
   border-radius: 50%;
-  background: rgba(34, 32, 20, 0.62);
+  background: rgba(91, 73, 59, 0.94);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
   color: var(--caramel);
@@ -3849,7 +3848,7 @@ main .lab-card h3 {
 
 /* ── The phone and tablet menu: the island's dark glass, everything centred ── */
 .menu {
-  background: rgba(34, 32, 20, 0.66);
+  background: rgba(91, 73, 59, 0.94);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
   backdrop-filter: blur(14px) saturate(1.3);
 }

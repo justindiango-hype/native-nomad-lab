@@ -8,7 +8,6 @@ import Iridescence from "./iridescence";
 const TONES = {
   pearl: [1, 1, 1],
   roasted: [0.357, 0.286, 0.231],
-  charcoal: [0.2, 0.188, 0.122],
 } as const;
 
 // lead: the hero, drawn at once and at full frame rate. Every other section starts its

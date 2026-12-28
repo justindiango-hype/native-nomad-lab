@@ -151,12 +151,13 @@ void main() {
   vec2 toPointer = (vUv - uPointer.xy) * aspect;
   col = mix(col, WHITE, uPointer.z * uSheen * exp(-dot(toPointer, toPointer) / 0.09));
   // A section colour turns the same pearl into its own tone: the folds and glints stay,
-  // scaled around that colour, with a soft Caramel sheen where the pearl catches light.
+  // scaled around that colour, with a soft warm sheen where the pearl catches light.
   if (uColor.r < 0.99 || uColor.g < 0.99 || uColor.b < 0.99) {
-    vec3 rel = col / PEARL;
-    float lift = dot(rel, vec3(0.3333)) - 1.0;
-    vec3 tone = uColor * pow(rel, vec3(uDepth));
-    vec3 glint = vec3(0.733, 0.620, 0.424);
+    // light and shade only, never the pearl's own yellows and blues: on brown those read as olive
+    float rel = dot(col / PEARL, vec3(0.3333));
+    float lift = rel - 1.0;
+    vec3 tone = uColor * pow(rel, uDepth);
+    vec3 glint = vec3(0.780, 0.640, 0.525);
     tone = mix(tone, glint, clamp(lift * 2.4, 0.0, 0.16) * min(1.0, uDepth / 2.2));
     tone = mix(tone, uColor * 0.72, clamp(-lift * 3.0, 0.0, 0.45) * uDepth / 2.2);
     col = tone;
