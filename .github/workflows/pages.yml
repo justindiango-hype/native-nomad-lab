@@ -1,5 +1,6 @@
 # Preview of the site on GitHub Pages: https://justindiango-hype.github.io/native-nomad-lab/
 # Builds the static site with the repo name as its base path and publishes out/ on every push to main.
+# The full website, saved for Phase 2, is published beside it at /native-nomad-lab/full-site/.
 # The real site (nativenomadlab.com) goes on Cloudflare Pages with no base path.
 name: Deploy preview to GitHub Pages
 
@@ -31,6 +32,17 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /native-nomad-lab
+      # The full website (branch full-site-preview) at /native-nomad-lab/full-site/, built outside this checkout
+      - name: Build the full website
+        run: |
+          git fetch --depth 1 origin full-site-preview
+          git worktree add "$RUNNER_TEMP/full-site" FETCH_HEAD
+          cd "$RUNNER_TEMP/full-site"
+          npm ci
+          npm run build
+          cp -R out "$GITHUB_WORKSPACE/out/full-site"
+        env:
+          NEXT_PUBLIC_BASE_PATH: /native-nomad-lab/full-site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

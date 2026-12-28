@@ -13,6 +13,7 @@ Since 28 December 2026 the published site is one landing page in each language, 
 - **No olive green:** Charcoal `#222014` is used only as the footer's ground, as in the supplied page (Justin asked for it there). Other dark grounds, bars and the loader are Roasted. The footer is the small ivory wordmark, the four marks and one line, centred.
 - The orange buttons here say "Join the waitlist" and "Waitlist".
 - The full site as it last ran (navbar, cart, shop, courses, calendar and all pages) is saved on the branch `full-site` (commit `64a46ba`, also on GitHub). Don't change that branch.
+- The full site is also online for Mouza at `https://justindiango-hype.github.io/native-nomad-lab/full-site/`, from the branch `full-site-preview`: the same site with Roasted in place of the olive green. The Pages workflow on `main` builds both, so after changing that branch, run the workflow again.
 - The full site below (courses, shop, cart, calendar and the rest) is hidden for Phase 2, not deleted: its routes are in `app/[lang]/_phase2/` and `home.tsx` there says how to bring it back.
 - The project lives in `~/Projects/Native Nomad Lab`, outside iCloud. Don't move it back into Documents or Desktop: iCloud offloads its files, which breaks builds and Git.
 
