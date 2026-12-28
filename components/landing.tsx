@@ -24,14 +24,14 @@ function Photo({ img, alt }: { img: string; alt: string }) {
   );
 }
 
-// The four marks from the wall at Al Seef, small, in the three spots the supplied page has them
+// The four marks from the wall at Al Seef, the loader's exact shapes (components/loader.tsx), small, in the three spots the supplied page has them
 function Marks() {
   return (
-    <svg className="small-marks" viewBox="0 0 57 16" width="57" height="16" aria-hidden="true">
-      <path d="M0 15 6 1l6 14z" fill="currentColor" />
-      <path d="M16 1l6 14 6-14z" fill="currentColor" />
-      <path d="M32 15l6-14 6 14z" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="54" cy="8" r="3" fill="currentColor" />
+    <svg className="small-marks" viewBox="6 6 488 84" width="93" height="16" aria-hidden="true">
+      <path d="M50 6 L94 90 H6 Z" fill="currentColor" />
+      <path d="M146 6 H234 L190 90 Z" fill="currentColor" />
+      <path d="M330 8 L372 88 H288 Z" fill="none" stroke="currentColor" strokeWidth="7" />
+      <circle cx="470" cy="62" r="24" fill="currentColor" />
     </svg>
   );
 }
