@@ -62,7 +62,7 @@ export function HeroBackdrop({
           warp={1}
           saturation={1}
           brightness={1}
-          contrast={1}
+          contrast={tone === "pearl" ? 1.25 : 1}
           stir={0.25}
           sheen={0.15}
           clickSwirl={false}

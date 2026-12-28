@@ -6,14 +6,13 @@ const en = {
   meta: {
     title: "Native Nomad Lab | Create. Collect. Connect. Opening March 2027",
     description:
-      "An independent perfumery, education and experimentation space in Al Seef, Dubai. Opening mid-to-late March 2027. Join the waitlist.",
+      "An independent perfumery, education and experimentation space in Al Seef, Dubai. Opening in March 2027. Join the waitlist.",
   },
   waitlistCta: "Waitlist",
   hero: {
     title: "Create. Collect. Connect.",
-    second: "أبدِع. اقتنِ. تواصَل.", // the English page also carries the line in Arabic
     sub: "An independent perfumery, education and experimentation space in Al Seef, Dubai.",
-    opening: "Opening mid-to-late March 2027",
+    opening: "Opening in March",
     primary: "Join the waitlist",
     follow: "Follow on Instagram",
   },
@@ -39,13 +38,13 @@ const en = {
   opening: {
     title: "Opening",
     date: "03 / 2027",
-    body: "We are still setting up the Lab in Al Seef.\nCourses, the membership lab and the shop will open step by step.\nThe official opening is mid-to-late March 2027.",
+    body: "We are still setting up the Lab in Al Seef.\nCourses, the membership lab and the shop will open step by step.\nThe official opening is in March 2027.",
   },
   waitlist: {
     title: "Hear first",
     body: "Leave your name and email and tell us what you are curious about. We will write when doors and bookings open.",
     visit: { label: "Visit", main: "Al Seef, Dubai", note: "Opening times to be announced." },
-    write: { label: "Write to us", note: "We reply within a few days." },
+    write: { label: "Connect with us", note: "We will reply as soon as possible." },
     follow: { label: "Follow", note: "News, courses and behind the scenes." },
     name: "Name",
     email: "Email",
@@ -62,20 +61,19 @@ const en = {
     submit: "Join the waitlist",
     ok: "Thank you. You are on the list. We will be in touch.",
   },
-  footer: "Native Nomad Lab Trading · Al Seef, Dubai · 2027",
+  footer: "Native Nomad Lab · Al Seef, Dubai · 2027",
 };
 
 const ar: typeof en = {
   meta: {
     title: "نيتيف نوماد لاب | أبدِع. اقتنِ. تواصَل. الافتتاح مارس ٢٠٢٧",
-    description: "مختبر مستقل للعطور والتعليم والتجريب في السيف، دبي. الافتتاح منتصف إلى أواخر مارس ٢٠٢٧. انضم إلى قائمة الانتظار.",
+    description: "مختبر مستقل للعطور والتعليم والتجريب في السيف، دبي. الافتتاح في مارس ٢٠٢٧. انضم إلى قائمة الانتظار.",
   },
   waitlistCta: "القائمة",
   hero: {
     title: "أبدِع. اقتنِ. تواصَل.",
-    second: "",
     sub: "مختبر مستقل للعطور والتعليم والتجريب في السيف، دبي.",
-    opening: "الافتتاح منتصف إلى أواخر مارس ٢٠٢٧",
+    opening: "الافتتاح في مارس",
     primary: "انضم إلى قائمة الانتظار",
     follow: "تابعنا على إنستغرام",
   },
@@ -101,13 +99,13 @@ const ar: typeof en = {
   opening: {
     title: "الافتتاح",
     date: "٠٣ / ٢٠٢٧",
-    body: "ما زلنا نجهّز المختبر في السيف.\nستُفتح الدورات ومختبر العضوية والمتجر تدريجياً.\nالافتتاح الرسمي في منتصف إلى أواخر مارس ٢٠٢٧.",
+    body: "ما زلنا نجهّز المختبر في السيف.\nستُفتح الدورات ومختبر العضوية والمتجر تدريجياً.\nالافتتاح الرسمي في مارس ٢٠٢٧.",
   },
   waitlist: {
     title: "كن أول من يعلم",
     body: "اترك اسمك وبريدك وأخبرنا بما يثير فضولك. سنراسلك عند فتح الأبواب والحجوزات.",
     visit: { label: "زيارتنا", main: "السيف، دبي", note: "أوقات العمل ستُعلن قريباً." },
-    write: { label: "راسلنا", note: "نردّ خلال أيام قليلة." },
+    write: { label: "تواصل معنا", note: "سنردّ في أقرب وقت ممكن." },
     follow: { label: "تابعنا", note: "أخبار ودورات وكواليس." },
     name: "الاسم",
     email: "البريد الإلكتروني",
@@ -123,7 +121,7 @@ const ar: typeof en = {
     submit: "انضم إلى قائمة الانتظار",
     ok: "شكراً لك. أنت الآن في القائمة. سنتواصل معك.",
   },
-  footer: "نيتيف نوماد لاب للتجارة · السيف، دبي · ٢٠٢٧",
+  footer: "نيتيف نوماد لاب · السيف، دبي · ٢٠٢٧",
 };
 
 export const landing = { en, ar };

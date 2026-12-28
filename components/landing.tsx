@@ -47,11 +47,6 @@ export function LandingHero({ lang }: { lang: Locale }) {
           <h1 id="hero-title" data-blur-load>
             <Words text={t.title} />
           </h1>
-          {t.second ? (
-            <p className="landing-second" lang="ar" dir="rtl" data-blur-load style={{ ["--d" as string]: "0.3s" }}>
-              <Words text={t.second} />
-            </p>
-          ) : null}
           <p className="hero-sub" data-blur-load style={{ ["--d" as string]: "0.35s" }}>
             <Words text={t.sub} />
           </p>

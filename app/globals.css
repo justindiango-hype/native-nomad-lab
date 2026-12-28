@@ -4039,20 +4039,13 @@ main img[src*="service-"] {
   align-items: center;
 }
 .landing-hero h1 {
-  font-size: clamp(2.2rem, 1.15rem + 3.3vw, 3.6rem);
+  font-size: clamp(1rem, 5.3vw, 2.25rem); /* one line on every screen */
   line-height: 1.15;
   max-width: 100%;
 }
 :lang(ar) .landing-hero h1 {
-  font-size: clamp(2.6rem, 1.5rem + 3.9vw, 4.5rem);
+  font-size: clamp(1.25rem, 6.6vw, 2.8rem);
   line-height: 1.4;
-}
-.landing-second {
-  width: fit-content;
-  margin-block-start: 14px;
-  font-family: var(--font-ar-display);
-  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.3rem);
-  line-height: 1.5;
 }
 .landing-hero .hero-sub {
   margin-block-start: clamp(24px, 3vw, 36px);
@@ -4357,9 +4350,6 @@ main .lead,
 }
 /* phones: one word to a line in English, as before */
 @media (max-width: 639px) {
-  :lang(en) .landing-hero h1 {
-    max-width: 7em;
-  }
 }
 
 /* ── One edge down the page ──
@@ -4367,7 +4357,6 @@ main .lead,
    heading looks pushed in from the text under it. Each heading is pulled back by its own
    first letter's space (H more than A), so the visible edges meet. */
 #hero-title { margin-inline-start: -0.065em; }
-.landing-second { margin-left: -0.05em; } /* an Arabic line on the left edge */
 #offer-title { margin-inline-start: -0.037em; }
 #about-title { margin-inline-start: -0.07em; }
 #waitlist-title { margin-inline-start: -0.125em; }

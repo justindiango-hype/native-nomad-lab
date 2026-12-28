@@ -165,7 +165,8 @@ void main() {
   col = hueRotate(col, uHue);
   float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
   col = mix(vec3(luma), col, uSaturation);
-  col = (col - 0.5) * uContrast + 0.5;
+  // contrast turns around the pearl itself, so the folds deepen and the ground keeps its brightness
+  col = (col - PEARL) * uContrast + PEARL;
   col *= uBrightness;
   col += (hash(gl_FragCoord.xy + uSeed) - 0.5) * uGrain * 0.12;
   col = clamp(col, 0.0, 1.0);
