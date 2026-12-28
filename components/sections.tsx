@@ -348,7 +348,7 @@ export function JoinSection({ lang, setup }: { lang: Locale; setup?: FormSetup }
   const title = setup?.mode === "enquiry" ? t.enquiryTitle : t.title;
   return (
     <section className="section section--dark pearl pearl--dark join" id="join" aria-labelledby="join-title">
-      <HeroBackdrop tone="charcoal" calm />
+      <HeroBackdrop tone="roasted" calm />
       <div className="wrap join-flow">
         <h2 id="join-title" data-blur>
           <Words text={title} />

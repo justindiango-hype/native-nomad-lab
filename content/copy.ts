@@ -200,7 +200,7 @@ const en = {
     sections: [
       {
         h: "What we collect",
-        p: "When you join the mailing list or send an enquiry, we collect the details you give us: your name, email address, the topics you are interested in, your preferred language and any message you write.",
+        p: "When you join the waitlist, we collect your name, your email address and what you are curious about. We also record the language of the page and the browser you used.",
       },
       {
         h: "Why we collect it",
@@ -415,7 +415,7 @@ const ar: Copy = {
     sections: [
       {
         h: "ما الذي نجمعه",
-        p: "عند انضمامك إلى القائمة البريدية أو إرسالك استفسارًا، نجمع البيانات التي تقدمها: اسمك وبريدك الإلكتروني والموضوعات التي تهمك ولغتك المفضلة وأي رسالة تكتبها.",
+        p: "عند انضمامك إلى قائمة الانتظار، نجمع اسمك وبريدك الإلكتروني وما يثير فضولك. ونسجّل أيضًا لغة الصفحة والمتصفح الذي استخدمته.",
       },
       {
         h: "لماذا نجمعه",

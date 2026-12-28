@@ -15,7 +15,7 @@ export type ExploreItem = {
   anchor?: boolean;
 };
 
-// Six choices beside one framed photograph, on the charcoal pearl ground. Choosing one swaps the photograph and the words.
+// Six choices beside one framed photograph, on the Roasted pearl ground. Choosing one swaps the photograph and the words.
 export function Explore({ title, items }: { title: string; items: ExploreItem[] }) {
   const [on, setOn] = useState(0);
 
@@ -36,7 +36,7 @@ export function Explore({ title, items }: { title: string; items: ExploreItem[] 
       {items.map((it) => (
         <span key={it.key} id={it.anchor ? it.key : undefined} className="explore-anchor" />
       ))}
-      <HeroBackdrop tone="charcoal" />
+      <HeroBackdrop tone="roasted" />
       <div className="wrap explore-grid">
         <h2 id="ways-title" data-blur>
           <Words text={title} />

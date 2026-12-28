@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, locales } from "@/lib/i18n";
-import { legalKeys, pageKeys } from "@/content/pages";
 
 export const dynamic = "force-static";
 
-const pages = ["", "privacy/", ...[...pageKeys, ...legalKeys].map((k) => `${k}/`)];
+// The full site's pages join this list in Phase 2
+const pages = ["", "privacy/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.flatMap((page) =>

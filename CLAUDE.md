@@ -4,17 +4,30 @@ Website for Native Nomad Lab (NNL), an independent perfumery, education and expe
 
 The client's brief is `NNL_Website_Brief- final.pdf` (11 pages). Read it before changing content or design. **Follow what she says: she is the client.** Where the brief is silent, keep the existing site's choices.
 
+## The live site now: the pre-opening landing page
+
+Since 28 December 2026 the published site is one landing page in each language, plus Privacy and the not-found page. Its wording and photos come from the landing page Justin supplied (`nnl-landing`).
+- Copy: `content/landing.ts`. Sections: `components/landing.tsx`. Form: `components/waitlist-form.tsx` (sends to `/api/join`). Photos: `public/img/landing/`, those files only, no AI photos.
+- Order: Loader, Hero (pearl ground, no photo; the wordmark above the headline, the NNL mark in the navbar), five offer cards (Roasted), About with three tall photos, Opening 03 / 2027 (Roasted), Waitlist and contact, Footer (Charcoal).
+- The four marks sit small under the hero buttons, under 03 / 2027 and in the footer; a short Caramel line sits under the About heading.
+- **No olive green:** Charcoal `#222014` is used only as the footer's ground, as in the supplied page (Justin asked for it there). Other dark grounds, bars and the loader are Roasted. The footer is the small ivory wordmark, the four marks and one line, centred.
+- The orange buttons here say "Join the waitlist" and "Waitlist".
+- The full site as it last ran (navbar, cart, shop, courses, calendar and all pages) is saved on the branch `full-site` (commit `64a46ba`, also on GitHub). Don't change that branch.
+- The full site below (courses, shop, cart, calendar and the rest) is hidden for Phase 2, not deleted: its routes are in `app/[lang]/_phase2/` and `home.tsx` there says how to bring it back.
+- `Documents` syncs to iCloud, which can offload `node_modules` and make a build hang at 0% CPU. If so, copy the source outside iCloud, run `npm ci --offline` there and build.
+
 ## Phase
 
-We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for the full site. Booking, payments, member login and the real shop are Phase 2. Placeholders must read as real content that can be swapped later (sample dates, prices, policy text), never "to follow", "coming soon", "sample" or "draft".
+We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for the full site. Booking, payments, member login, the real shop and a way for her team to edit everything on the site (including uploading Instagram posts) are Phase 2. Placeholders must read as real content that can be swapped later (sample dates, prices, policy text), never "to follow", "coming soon", "sample" or "draft".
 
 ## Rules from Justin (always apply)
 
 - **English and Arabic together.** Every change to English goes into Arabic in the same pass, without asking. Arabic is RTL, on its own URLs (`/en/`, `/ar/`), uses Arabic-Indic digits, and never gets letter-spacing or uppercase.
 - **No AI slop.** Never use: tags or pills, excessive italics, Instrument Serif, negative letter-spacing, over-detailed UI, too many dividers, extra colour shades and opacities, bordered containers (except the brief's Dune hairline cards with four-dot corners), detailed diagrams, verbose or redundant text, code breadcrumbs, section numbers, eyebrows, dithering, ASCII images, squircles, mono fonts, ALL CAPS subtitles, gradient backgrounds, periods at the end of titles.
 - **Wording:** use her words from the brief where she has them. Sentence case for section headings and buttons. Names of courses, events, programmes, packages, products and services are in Title Case wherever they appear as a title ("Introduction to Technical Perfumery", "Fragrance Exhibition", "Bergamot Oil"). Small spaced capitals only for nav and small labels, as the brief specifies.
-- **No black text.** Text is Roasted `#5B493B`; Charcoal `#222014` is a background only. Logos are Caramel gold.
+- **No black text.** Text is Roasted `#5B493B`; Charcoal `#222014` is used only for the footer's ground: elsewhere Justin sees it as olive green. Logos are Caramel gold, except the ivory footer wordmark.
 - **Orange `#B65A2E` is for Book and the one main action only.** The orange button says "Book". Secondary steps use the quiet ivory button.
+- **One edge:** logos, headings, text, form and buttons share the same visible edge, right in Arabic. Large headings are pulled back by their first letter's side space ("One edge down the page" in `app/globals.css`): if a heading's first letter changes, adjust its value.
 - **Card titles stay on one line**, sized to their card. **Phone spacing** (end of `app/globals.css`): 40px side margins, 64px clear above and below each section's content, 48px between cards. In every photo card the photo and the words share one inset (20px on phones, 16–22px wider), so the words line up with the photo's edges, with the same space under the last line.
 - **Every section fills at least one full screen**, on every device. Mobile must look as good as desktop. Buttons stay small with negative space, never full width on phones.
 - **Motion stays gentle:** fades only. Keep the loading screen (her four wall shapes lighting up, then blurring into the hero) on every arrival and reload of the homepage, not when coming back to it from another page of the site and the word-by-word blur-in on headings. No tilt, hover zoom, parallax or draw-in animations.
@@ -28,7 +41,7 @@ We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for 
 - Palette: Sand `#E9DDCD`, Dune `#CCC0A6`, Pebble `#AAA798` (muted text on dark, disabled, hairlines), Caramel `#BB9E6C`, Roasted `#5B493B`, Charcoal `#222014`, Ivory `#F4EEE3`, Burnt Orange `#B65A2E`, Grey-blue `#7C93A4` (hover and small markers only).
 - Fonts: headings use the closest free matches to her brand fonts, Lexend Exa (for Grange Light Extended) and Noto Naskh Arabic (for Courier New's Arabic). Body text is Readex Pro, Lexend's sister family with Arabic. Her real fonts are on Adobe Fonts: set `NEXT_PUBLIC_ADOBE_FONTS_KIT` to her web project ID and headings switch to Grange and Courier New.
 - Logos are in `public/brand/` (`mark.png` is the NNL mark from her Instagram profile). Never retype the wordmark.
-- Backgrounds: the animated pearl shader (`components/iridescence.tsx`, via `HeroBackdrop`) in pearl, roasted and charcoal tones. Light and dark sections alternate down the page.
+- Backgrounds: the animated pearl shader (`components/iridescence.tsx`, via `HeroBackdrop`) in pearl and roasted tones. Light and dark sections alternate down the page.
 
 ## Navigation and pages
 
@@ -49,7 +62,7 @@ We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for 
 
 - Copy for both languages: `content/copy.ts`. Pages: `content/pages.ts`. Sample shop products and prices: `content/shop.ts`.
 - Cart: `components/cart.tsx` (localStorage, quantities, subtotal, checkout page; Pay now is disabled until Phase 2).
-- Instagram: her saved posts in `public/img/ig/`. The live feed is `functions/api/instagram.ts`; it switches on with `INSTAGRAM_TOKEN` on Cloudflare plus `NEXT_PUBLIC_INSTAGRAM_LIVE=1`.
+- Instagram: her saved posts in `public/img/ig/`. The live feed is `functions/api/instagram.ts`; it switches on with `INSTAGRAM_TOKEN` on Cloudflare plus `NEXT_PUBLIC_INSTAGRAM_LIVE=1`. We won't get access to her Instagram account: in Phase 2 her team uploads the posts themselves.
 - Sign-up form: `components/join-form.tsx`, one question at a time (interests, name, email, language; no phone). Backend: `functions/api/join.ts` (Supabase + Resend; keys go on Cloudflare).
 - Placeholder contact details: WhatsApp +971 55 366 5526, hours 9 AM to 9 PM (to confirm with Mouza).
 - Raw photos are in `assets/` (not committed). Resized site photos are in `public/img/`.
@@ -64,4 +77,4 @@ We are in **Phase 1: the pre-opening landing page**, plus placeholder pages for 
 
 ## Still open (waiting on Mouza)
 
-Final English and Arabic copy, the Arabic logo lockup, real photography, opening times, package details and lab rules, the exact map pin, a mailing tool account (Brevo or MailerLite), her Instagram token, hosting and domain setup, analytics.
+Final English and Arabic copy, the Arabic logo lockup, real photography, opening times, package details and lab rules, the exact map pin, a mailing tool account (Brevo or MailerLite), hosting and domain setup, and access to her Google Analytics (GA4) property. Analytics is GA4: set `NEXT_PUBLIC_GA_ID` to its measurement ID, and the Privacy page switches to its Google Analytics paragraph on its own.

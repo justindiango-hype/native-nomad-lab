@@ -33,7 +33,7 @@ const SAND = "#e9ddcd";
 const DUNE = "#ccc0a6";
 const IVORY = "#f4eee3";
 const BLUE = "#7c93a4";
-const CHARCOAL = "#222014";
+const INK = "#5b493b";
 
 const CREEK = "M -20 92 C 140 140, 250 186, 360 262 S 560 404, 820 470";
 const BANK_S = "M -10 140 C 130 186, 236 232, 334 308 S 548 452, 810 518";
@@ -187,7 +187,7 @@ export function SeefMap({ lang }: { lang: Locale }) {
           <g className="m-pin">
             <circle className="m-ring" cx="356" cy="318" r="17" fill="none" stroke={ORANGE} strokeWidth="2" />
             <circle cx="356" cy="318" r="8" fill={ORANGE} />
-            <path d="M 356 286 L 364 300 L 348 300 Z" fill={CHARCOAL} />
+            <path d="M 356 286 L 364 300 L 348 300 Z" fill={INK} />
             <text x="378" y="350" fill={ROASTED} fontSize="15" fontWeight="600" letterSpacing={caps}>
               {t.seef}
             </text>

@@ -4,11 +4,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CartButton, CartDrawer } from "./cart";
 import { copy } from "@/content/copy";
+import { landing as landingCopy } from "@/content/landing";
 import { otherLocale, type Locale } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 import { withBase } from "@/lib/base";
 
-export function Header({ lang }: { lang: Locale }) {
+// `landing`: the pre-opening page. No menu, cart or Book; the N mark, the language and the waitlist stay.
+export function Header({ lang, landing = false }: { lang: Locale; landing?: boolean }) {
   const t = copy[lang];
   const other = otherLocale(lang);
   const pathname = usePathname() ?? `/${lang}/`;
@@ -95,7 +97,7 @@ export function Header({ lang }: { lang: Locale }) {
     return () => window.removeEventListener("keydown", esc);
   }, [open]);
 
-  const links = [
+  const all = [
     ["courses/", t.nav.courses],
     ["membership-lab/", t.nav.lab],
     ["shop/", t.nav.shop],
@@ -104,6 +106,8 @@ export function Header({ lang }: { lang: Locale }) {
     ["calendar/", t.nav.calendar],
     ["about/", t.nav.about],
   ] as const;
+  const links = landing ? [] : all;
+  const cta = landing ? { href: `${base}#waitlist`, label: landingCopy[lang].waitlistCta } : { href: `${base}book/`, label: t.cta.early };
 
   const langSwitch = (
     <a
@@ -136,10 +140,11 @@ export function Header({ lang }: { lang: Locale }) {
         </nav>
         <div className="bar-actions">
           {langSwitch}
-          <CartButton lang={lang} />
-          <a className="btn btn--sm header-cta" href={`${base}book/`} onClick={() => track("cta_click", { where: "header" })}>
-            {t.cta.early}
+          {landing ? null : <CartButton lang={lang} />}
+          <a className={`btn btn--sm header-cta${landing ? " header-cta--always" : ""}`} href={cta.href} onClick={() => track("cta_click", { where: "header" })}>
+            {cta.label}
           </a>
+          {landing ? null : (
           <button
             type="button"
             className="menu-btn"
@@ -149,8 +154,10 @@ export function Header({ lang }: { lang: Locale }) {
           >
             {open ? t.cta.close : t.cta.menu}
           </button>
+          )}
         </div>
       </div>
+      {landing ? null : (
       <div id="menu" className="menu" hidden={!open}>
         <nav className="wrap menu-nav" aria-label={t.nav.aria}>
           {links.map(([h, l]) => (
@@ -158,11 +165,12 @@ export function Header({ lang }: { lang: Locale }) {
               {l}
             </a>
           ))}
-          <a className="btn" href={`${base}book/`} onClick={() => setOpen(false)}>
-            {t.cta.early}
+          <a className="btn" href={cta.href} onClick={() => setOpen(false)}>
+            {cta.label}
           </a>
         </nav>
       </div>
+      )}
     </header>
 
     {/* Past the hero only the wordmark stays, in a small glass island at the top.
@@ -181,6 +189,7 @@ export function Header({ lang }: { lang: Locale }) {
       </button>
       <div className="island-panel" id="island-panel" inert={!island} style={{ width: size.w, height: size.h }}>
         <div className="island-inner" ref={islandInner}>
+          {landing ? null : (
           <nav className="island-nav" aria-label={t.nav.aria}>
             {links.map(([h, l]) => (
               <a key={h} href={`${base}${h}`} onClick={() => setIsland(false)}>
@@ -188,24 +197,25 @@ export function Header({ lang }: { lang: Locale }) {
               </a>
             ))}
           </nav>
+          )}
           <div className="island-actions">
             {langSwitch}
-            <CartButton lang={lang} onOpen={() => setIsland(false)} />
+            {landing ? null : <CartButton lang={lang} onOpen={() => setIsland(false)} />}
             <a
               className="btn btn--sm island-cta"
-              href={`${base}book/`}
+              href={cta.href}
               onClick={() => {
                 setIsland(false);
                 track("cta_click", { where: "island" });
               }}
             >
-              {t.cta.early}
+              {cta.label}
             </a>
           </div>
         </div>
       </div>
     </div>
-    <CartDrawer lang={lang} />
+    {landing ? null : <CartDrawer lang={lang} />}
     </>
   );
 }

@@ -7,7 +7,8 @@ import { copy } from "@/content/copy";
 import { INDEXABLE, SITE_URL, dirOf, isLocale, locales, type Locale } from "@/lib/i18n";
 import { Header } from "@/components/header";
 import { RevealController } from "@/components/reveal";
-import { Footer } from "@/components/sections";
+import { LandingFooter } from "@/components/landing";
+import { landing } from "@/content/landing";
 import { BackToTop } from "@/components/back-to-top";
 import { pageUi } from "@/content/pages";
 import { BASE_PATH, withBase } from "@/lib/base";
@@ -35,8 +36,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const t = copy[lang];
   return {
     metadataBase: new URL(SITE_URL),
-    title: t.meta.title,
-    description: t.meta.description,
+    title: landing[lang].meta.title,
+    description: landing[lang].meta.description,
     robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
     alternates: {
       canonical: `/${lang}/`,
@@ -47,11 +48,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       siteName: "Native Nomad Lab",
       locale: lang === "ar" ? "ar_AE" : "en_AE",
       url: `/${lang}/`,
-      title: t.meta.title,
-      description: t.meta.description,
+      title: landing[lang].meta.title,
+      description: landing[lang].meta.description,
       images: [{ url: "/og.jpg", width: 1200, height: 630, alt: t.meta.ogAlt }],
     },
-    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: ["/og.jpg"] },
+    twitter: { card: "summary_large_image", title: landing[lang].meta.title, description: landing[lang].meta.description, images: ["/og.jpg"] },
   };
 }
 
@@ -72,7 +73,7 @@ export default async function LangLayout({ children, params }: Props) {
         name: "Native Nomad Lab",
         url: SITE_URL,
         email: "connect@nativenomadlab.com",
-        description: t.meta.description,
+        description: landing[lang].meta.description,
         address: { "@type": "PostalAddress", addressLocality: "Al Seef, Dubai", addressCountry: "AE" },
         sameAs: ["https://www.instagram.com/nativenomad.lab/"],
         slogan: "Create. Collect. Connect.",
@@ -110,9 +111,9 @@ export default async function LangLayout({ children, params }: Props) {
         <a className="skip" href="#main">
           {t.skip}
         </a>
-        <Header lang={lang} />
+        <Header lang={lang} landing />
         <main id="main" tabIndex={-1}>{children}</main>
-        <Footer lang={lang} />
+        <LandingFooter lang={lang} />
         <BackToTop label={pageUi[lang].top} />
         <RevealController />
         {cfToken ? (
