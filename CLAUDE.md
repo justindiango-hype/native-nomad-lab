@@ -14,7 +14,7 @@ Since 28 December 2026 the published site is one landing page in each language, 
 - The orange buttons here say "Join the waitlist" and "Waitlist".
 - The full site as it last ran (navbar, cart, shop, courses, calendar and all pages) is saved on the branch `full-site` (commit `64a46ba`, also on GitHub). Don't change that branch.
 - The full site below (courses, shop, cart, calendar and the rest) is hidden for Phase 2, not deleted: its routes are in `app/[lang]/_phase2/` and `home.tsx` there says how to bring it back.
-- `Documents` syncs to iCloud, which can offload `node_modules` and make a build hang at 0% CPU. If so, copy the source outside iCloud, run `npm ci --offline` there and build.
+- The project lives in `~/Projects/Native Nomad Lab`, outside iCloud. Don't move it back into Documents or Desktop: iCloud offloads its files, which breaks builds and Git.
 
 ## Phase
 

@@ -4438,19 +4438,21 @@ main .lead,
     min-height: 44px;
   }
 }
-/* desktop: the section still fits one screen with the pills */
+
+/* room around the pills, between the form's rows, and above and below the section */
+.landing-waitlist .waitlist {
+  gap: 34px;
+  margin-block-start: 44px;
+}
+.landing-waitlist .pick-pills {
+  gap: 14px 10px;
+  margin-block: 20px 10px;
+}
 @media (min-width: 900px) {
   .section.landing-waitlist {
-    padding-block: 52px;
-  }
-  .landing-waitlist .waitlist {
-    gap: 18px;
-    margin-block-start: 28px;
+    padding-block: 104px;
   }
   .landing-waitlist .contacts {
-    margin-block-start: 28px;
-  }
-  .pick-pill {
-    min-height: 36px;
+    margin-block-start: 44px;
   }
 }
