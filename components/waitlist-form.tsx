@@ -10,7 +10,7 @@ import { withBase } from "@/lib/base";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const CONTACT = "connect@nativenomadlab.com";
 
-// Name, email and one choice, saved through functions/api/join.ts as a mailing-list sign-up.
+// Name, email and any number of choices, saved through functions/api/join.ts as a mailing-list sign-up.
 export function WaitlistForm({ lang }: { lang: Locale }) {
   const t = landing[lang].waitlist;
   const c = copy[lang].join;
@@ -18,7 +18,7 @@ export function WaitlistForm({ lang }: { lang: Locale }) {
   const doneRef = useRef<HTMLParagraphElement>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [interest, setInterest] = useState<InterestKey>(t.options[0][0]);
+  const [interests, setInterests] = useState<InterestKey[]>([]);
   const [company, setCompany] = useState(""); // honeypot
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
@@ -43,11 +43,11 @@ export function WaitlistForm({ lang }: { lang: Locale }) {
       const res = await fetch(withBase("/api/join"), {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ kind: "join", name: name.trim(), email: email.trim(), interests: [interest], lang, pageLang: lang, company }),
+        body: JSON.stringify({ kind: "join", name: name.trim(), email: email.trim(), interests, lang, pageLang: lang, company }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
       if (!res.ok || !data.ok) throw new Error("bad response");
-      track("form_submit", { mode: "join", interests: interest });
+      track("form_submit", { mode: "join", interests: interests.join(",") });
       setStatus("ok");
     } catch {
       track("form_error", { mode: "join" });
@@ -92,18 +92,22 @@ export function WaitlistForm({ lang }: { lang: Locale }) {
     <form className="waitlist" onSubmit={submit} noValidate>
       {field("name", name, setName)}
       {field("email", email, setEmail)}
-      <div>
-        <label className="field-label" htmlFor={`${id}-interest`}>
+      <div role="group" aria-labelledby={`${id}-interests`}>
+        <span className="field-label" id={`${id}-interests`}>
           {t.curious}
-        </label>
-        <div className="waitlist-pick">
-          <select id={`${id}-interest`} className="select" value={interest} onChange={(e) => setInterest(e.target.value as InterestKey)}>
-            {t.options.map(([k, label]) => (
-              <option key={k} value={k}>
-                {label}
-              </option>
-            ))}
-          </select>
+        </span>
+        <div className="pick-pills">
+          {t.options.map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              className="pick-pill"
+              aria-pressed={interests.includes(k)}
+              onClick={() => setInterests((v) => (v.includes(k) ? v.filter((x) => x !== k) : [...v, k]))}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </div>
       {/* Honeypot: people never see or fill this, bots do */}
